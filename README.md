@@ -1,158 +1,244 @@
 p05_lou_polk_skouras_2019
 =========================
 
-## About this project
+Replication, update and extension of **Lou, Polk and Skouras (2019), "A Tug of War:
+Overnight versus Intraday Expected Returns," *Journal of Financial Economics* 134(1),
+192-213** ([doi](https://doi.org/10.1016/j.jfineco.2019.03.011)), built as a reproducible
+PyDoit pipeline on the ChartBook cookiecutter template.
 
-Automated data replication pipeline for A tug of war: Overnight versus intraday expected returns (https://www.sciencedirect.com/science/article/abs/pii/S0304405X19300650?via%3Dihub)
+| Exhibit | What it shows | Windows |
+|---|---|---|
+| Decomposition | Daily and monthly overnight/intraday returns for every CRSP common stock | 1991-2025 |
+| Table 1 | Overnight/intraday persistence and reversal (deciles, excess/CAPM/FF3, NW-12) | paper, full, post |
+| Figure 2 | 4 tests x 60 lags = 240 t-statistics | paper, full, post |
+| Table 2 | Overnight/intraday CAPM alphas of CRSP + 13 strategies | paper, full, post |
+| Volume | Figure 1 half-hour dollar-volume profile, plus a modern small vs large trade comparison | October 2003 onward (Figure 1); October 2019 onward (trade size) |
+| Validation | Identities and reconciliations with independent sources, one table and one figure | full |
+| Extension | Factor library, out-of-sample TugOfWar test, regime tests, monitor | full |
 
-## Quick Start
+Windows: **paper** = 1993-01..2013-12, **full** = 1993-01..2025-12, **post** = 2014-01..2025-12.
 
-The quickest way to run code in this repo is to use the following steps.
+## Quick start
 
-You must have TexLive (or another LaTeX distribution) installed on your computer and available in your path.
-You can do this by downloading and installing it from here ([windows](https://tug.org/texlive/windows.html#install)
-and [mac](https://tug.org/mactex/mactex-download.html) installers).
+Use Python 3.12, a WRDS account with CRSP, Compustat, I/B/E/S and TAQ access, and a LaTeX
+engine (`latexmk` or Tectonic).
 
-
-First, create a virtual environment and activate it:
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-```
-Then install the dependencies:
-```bash
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env               # then set WRDS_USERNAME
+python -c "import wrds; wrds.Connection()"   # first login only: saves ~/.pgpass
+doit                               # run the whole pipeline
 ```
 
-Finally, run the project tasks:
+With Tectonic instead of `latexmk`, set `P5_LATEX_ENGINE=tectonic` in the
+shell before running `doit`. The pipeline records the dates and fingerprints
+of the public factor inputs in `_data/french_manifest.json`. File sizes
+and run time depend on subscription coverage and network throughput.
+
+`doit list` shows every task; `doit <task>` runs one with its prerequisites. The first full
+run pulls about 35 years of CRSP daily data (by year, cached) and 534 sampled TAQ days at the default date settings
+aggregated inside WRDS. Expect several hours on a laptop. Later runs only redo what changed.
+
+**Run `doit inspect_wrds` first** and read `_output/wrds_schema_report.md`. Every WRDS
+table and column name lives in `src/wrds_sources.py`. Names marked `VERIFY` were written from
+documentation and must be confirmed against the report before the large pulls.
+
+## Pipeline
+
+```
+inspect_wrds ─┐
+pull_crsp ────┼─> clean_crsp ─┬─> table1:{paper,full,post} ─┐
+pull_compustat ─> clean_compustat ─┐                         ├─> extension ─┐
+pull_ibes ─────────> clean_ibes ───┼─> build_characteristics ─> table2:{…} ┘   │
+pull_fama_french ──────────────────┘    figure2:{paper,full,post}             ├─> report_stats ─> compile_latex_docs
+pull_taq (needs CRSP tickers/calendar) ─> taq_figures:{…}                      │                 run_notebooks ─> build_chartbook_site
+                                        validation ─────────────────────────────┤
+                                        replication_checks ─────────────────────┘
+run_pytest (unit tests)        empirical_tests (replication + validation on real data)
+```
+
+Every task declares `file_dep` and `targets`. Tasks that depend on committed settings also
+declare `uptodate=[config_changed(...)]`. **If you change `END_DATE`**, `pull_crsp`,
+`pull_compustat`, `pull_ibes` and `pull_taq` rerun (the `END_DATE` year of CRSP is always
+re-pulled). Every downstream task then reruns because its input files changed.
+
+| Layer | Files |
+|---|---|
+| Configuration | `src/settings.py` (committed dates and parameters), `src/wrds_sources.py`, `src/tolerances.py` |
+| Extraction (`pull_`) | `pull_crsp.py`, `pull_compustat.py`, `pull_ibes.py`, `pull_taq.py`, `pull_fama_french.py`, `inspect_wrds_schemas.py` |
+| Cleaning (tidy data only) | `clean_crsp.py`, `clean_compustat.py`, `clean_ibes.py`, `build_characteristics.py`, `return_decomposition.py` |
+| Analysis library | `portfolios.py`, `econometrics.py`, `persistence.py`, `strategies.py`, `volume_shares.py`, `tugofwar.py` |
+| Exhibits | `run_persistence.py`, `run_table2.py`, `run_taq_figures.py`, `run_extension.py` |
+| Validation | `validation.py`, `replication_checks.py` |
+| Report and site | `generate_report_stats.py`, `latex_tables.py`, `plots.py`, `reports/report.tex`, `src/01_tour_of_data_and_results.ipynb.py`, `chartbook.toml`, `docs_src/` |
+
+## Configuration and reproducibility
+
+* `START_DATE`, `PAPER_END_DATE`, `POST_START_DATE`, `END_DATE` and every methodology parameter
+  are **committed constants** in `src/settings.py`. `config()` refuses to read them from
+  `.env` or the command line (there is a test for this), so the same commit produces the same output.
+* `.env` holds only `WRDS_USERNAME` and optional `DATA_DIR` / `OUTPUT_DIR`. The WRDS password
+  lives in `~/.pgpass` (created by the `wrds` package) and is never read by this code.
+* Large data are stored as Parquet. CRSP daily is pulled and cleaned one year at a time.
+* `_data/` and `_output/` are git-ignored. **No licensed data are committed.**
+
+## Methodology (paper references)
+
+**Decomposition** (Sec. 3, pp. 195-196). Intraday `r_id = P_close / P_open - 1` and overnight
+`r_on = (1 + r) / (1 + r_id) - 1`, where `r` is CRSP's return. Dividends, splits and other
+corporate events therefore land in the overnight leg (footnote 9), and `(1+r_on)(1+r_id) = 1+r`
+holds exactly for every stock-day and stock-month. If the open is missing, the overnight position
+is held to the next available open (p. 196). We implement this as `r_id = 0, r_on = r` on that
+day. Daily components compound to calendar months.
+
+**Universe.** CRSP common stocks on NYSE/AMEX/Nasdaq. Under CIZ this means `sharetype='NS'`,
+`securitytype='EQTY'`, `securitysubtype='COM'`, `usincflg='Y'`, `issuertype in (ACOR, CORP)`, the
+legacy equivalent of share codes 10/11 and exchange codes 1-3.
+
+**Portfolios** (p. 196; Table 1 caption). Formation at the end of month t-1. Exclude price < $5
+and the bottom NYSE size quintile at formation. Breakpoints are NYSE percentiles. Portfolios are
+value-weighted with formation market caps and held for month t. t-statistics are Newey-West
+(Bartlett) with 12 lags and no small-sample correction.
+
+**Figure 2.** The ranking month is lagged k = 1..60. Filters and weights still come from t-1.
+The plotted statistic is the 10-1 *excess-return* t-statistic: at k = 1 the paper's four
+plotted values equal Table 1's excess-return t-statistics (16.57, -9.34, -8.44, 6.72).
+
+**Table 2 signals** (pp. 199-203): ME (prior-month cap, long small); BM (Fama-French BE /
+December ME, June timing); MOM (t-11..t-1); SUE ((actual - median consensus) / price, last 3
+months); INDMOM (Moskowitz-Grinblatt 20 industries, 12-month VW return, quintiles of
+industries); ROE (IB / lagged BE); INV (asset growth); BETA (12-month daily, market plus 3
+lags, coefficients summed); IVOL (12-month daily Carhart residual s.d.); ISSUE (log change in
+split-adjusted shares); ACCRUALS (modified-Jones discretionary accruals by SIC2-year);
+TURNOVER (12-month mean daily volume / shares); STR (month-t return, long losers). Accounting
+data become usable at the end of June after the fiscal year (no look-ahead).
+
+## Differences from the paper and assumptions
+
+1. **Open price (largest difference).** The paper uses the TAQ 9:30-10:00 VWAP with at
+   least 1,000 shares traded (p. 195). We use **CRSP's daily open**, which the paper cites as a
+   robustness source in footnote 8. We measure the gap to the paper's VWAP on sampled TAQ days
+   (validation table). The paper notes that a quote-midpoint open cuts the Table 1 overnight
+   alpha from 3.47% to 1.88% (p. 197), so expect magnitude differences. This is why the Table 1
+   tolerance is "sign, |t| > 2, within 50%".
+2. **TAQ coverage and sampling.** The authorized Daily TAQ sample begins in
+   October 2003, the first complete month. We compare the Figure 1 profile over
+   October 2003–December 2013, and update it through December 2025. Figure 3's
+   1993–2000 window requires legacy Monthly TAQ. The report includes a separate
+   modern trade-size comparison starting in October 2019 for scope discussion. The coverage and replication
+   scorecards explicitly record this gap. With a licensed legacy source, set
+   the committed `TAQ_START_DATE` to January 1993 and verify the legacy schema.
+   We use two deterministic trading days per month for the volume profiles and
+   the first sampled trading day of each quarter for symbol-level validation.
+   Both are aggregated remotely.
+   The data are restricted to CRSP common-stock tickers. Sale conditions are
+   a remaining sensitivity check.
+3. **Risk-free convention** for decile-level "excess" component returns: the full monthly rf
+   is subtracted from each component (literal reading of the Table 1 caption). 10-1 spreads are
+   unaffected. The paper's CRSP row (0.55% + 0.38%) suggests it may not subtract rf there. This
+   is flagged, and the setting is `RF_COMPONENT_CONVENTION`.
+4. **Table 5 controls** (extension). Volatility is the EWMA of squared monthly strategy returns
+   (the paper uses daily strategy returns). Characteristic-spread and short-interest controls
+   are omitted.
+5. **CRSP CIZ and delistings.** The return pull keeps CIZ delisting rows,
+   including events with inactive trade flags. A marked exit has no intraday
+   leg or next-month formation weight. The daily CIZ return is used once.
+   The portfolio universe is formed before joining the next month's outcomes,
+   so missing holding returns cannot change the formation breakpoints.
+6. **Accounting definitions** follow the cited source papers where the paper is silent (ROE,
+   issuance horizon, accruals model, SUE scaling). See `clean_compustat.py` and `clean_ibes.py`.
+7. **Time-series momentum** (paper Table 3, TRTH futures) is out of scope, as are Tables 4, 6 and 7.
+
+## Tests
+
+| Command | What runs | Where |
+|---|---|---|
+| `pytest` | unit tests + doctests on **synthetic** data (`tests/synthetic.py`) | CI and locally |
+| `pytest -m wrds` | live WRDS smoke tests (column names, filters) | locally only |
+| `pytest -m data` | replication and validation tests on real outputs | `doit empirical_tests` |
+
+The audit retained the original comparison tolerances in `src/tolerances.py`.
+Empirical discrepancies are recorded in `_output/pytest_empirical.xml` and in
+the report. They do not stop the build.
+
+## Extension
+
+> **Status: PROVISIONAL.** The course grades the extension against this section *as agreed
+> with the instructor at the consultation*. Replace this paragraph with the agreed scope and
+> its date before submission.
+
+Proposed in `context/pitch.md`:
+
+1. **Factor library.** Monthly close-to-close, overnight and intraday long-short returns of
+   every strategy, 1993 to present (`_output/factor_library.csv`). These are aggregated
+   portfolio returns; confirm with the instructor that publishing them is allowed.
+2. **Out-of-sample TugOfWar test.** Fit Eq. (1) / Table 5 on 1993-2013, freeze the
+   coefficients, and forecast 2014-2025. Report the OOS R² against the in-sample mean
+   and a controls-only prediction, with Clark–West inference against the
+   controls-only model. The gross timing portfolio compares both models with a
+   static allocation on paired months.
+3. **Regime tests.** Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope after
+   the October 2019 zero-commission change and during 2020–21, alongside a
+   comparison of half-hour volume profiles by regime. These are descriptive comparisons.
+4. **Monitor.** A ChartBook page with each factor's latest TugOfWar reading and whether it is
+   currently overnight- or intraday-driven using paired 60-month CAPM alphas.
+
+Who would use it: factor PMs and execution traders deciding whether to trade at the open or
+the close; researchers testing anomalies with the decomposition already done.
+
+
+### Use the factor toolkit
+
+Install the local package with `python -m pip install .` in a Python
+environment with pip. Run `tugofwar-monitor _output/factor_library.csv` for
+a snapshot or add `--history MOM` for the historical signal. With a two-column
+`month,mkt_rf` CSV supplied as `--factors`, the CLI classifies the driver using
+CAPM alpha. Otherwise the driver uses paired raw returns.
+
+Run `python src/public_fallback.py _output/factor_library.csv` to rebuild the
+extension without a WRDS login. It uses the supplied factor CSV and the public
+Ken French market series as a control. This control differs from the
+WRDS-based extension. Results go to `_output/public_fallback`. Distribution
+of the factor CSV requires the applicable approval.
+
+The retail case study illustrates how overnight and intraday returns compounded
+during January–February 2021. The site includes the market-level chart and an
+episode summary. Individual security-day outputs and diagnostic traces stay
+in the local research workspace.
+
+## Data sources and subscriptions
+
+| Source | Tables / files | Needed for |
+|---|---|---|
+| CRSP (CIZ) | `crsp.dsf_v2`, `crsp.msf_v2`, `crsp.stkdelists` | everything |
+| CRSP-Compustat link | `crsp.ccmxpf_lnkhist` | BM, ROE, INV, ISSUE, ACCRUALS |
+| Compustat | `comp.funda` | same |
+| I/B/E/S | unadjusted summary, actuals, CRSP link | SUE |
+| TAQ | Monthly TAQ `taq.ct_*` (1993 to Sep 2003); Daily TAQ `taqm_YYYY.ctm_*` | Figs. 1 and 3, open/volume validation |
+| Ken French library | FF3 monthly/daily, momentum daily, size, book-to-market, and momentum deciles | factors, beta/IVOL, validation |
+
+## Repository hygiene
+
+The source bundle excludes WRDS extracts, credentials, generated site files,
+and the journal PDF. Before integrating into the group repository, verify
+the tracked files and history against the final project rubric. The original
+handoff reported a tracked journal PDF in upstream history; this local
+source bundle does not include that history.
+
+
+## Formatting
+
 ```bash
-doit
+ruff format . && ruff check --fix .
 ```
-And that's it!
+Rules are in `ruff.toml`. CI runs `ruff check` and `ruff format --check`.
 
+## Directory structure
 
-### Other commands
-
-#### Unit Tests and Doc Tests
-
-You can run the unit test, including doctests, with the following command:
-```
-pytest --doctest-modules
-```
-
-You can build the documentation with:
-```
-rm ./src/.pytest_cache/README.md
-jupyter-book build -W ./
-```
-Use `del` instead of rm on Windows
-
-
-#### Setting Environment Variables
-
-You can [export your environment variables](https://stackoverflow.com/questions/43267413/how-to-set-environment-variables-from-env-file)
-from your `.env` files like so, if you wish. This can be done easily in a Linux or Mac terminal with the following command:
-```bash
-set -a  # automatically export all variables
-source .env
-set +a
-```
-On Windows (PowerShell):
-```powershell
-Get-Content .env | ForEach-Object { if ($_ -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') } }
-```
-
-### Formatting
-
-This project uses [Ruff](https://docs.astral.sh/ruff/) for linting and formatting Python code.
-
-```bash
-# Auto-fix linting issues (e.g., unused imports, undefined names)
-ruff check . --fix
-
-# Format code (consistent style, spacing, line length)
-ruff format .
-
-# Sort imports, then fix linting issues, then format
-ruff format . && ruff check --select I --fix . && ruff check --fix .
-```
-
-- `ruff check --fix` applies safe auto-fixes for linting violations
-- `ruff format` formats code similar to Black
-- `--select I` targets only import sorting rules (isort-compatible)
-
-### General Directory Structure
-
- - The `assets` folder is used for things like hand-drawn figures or other
-   pictures that were not generated from code. These things cannot be easily
-   recreated if they are deleted.
-
- - The `_output` folder, on the other hand, contains dataframes and figures that are
-   generated from code. The entire folder should be able to be deleted, because
-   the code can be run again, which would again generate all of the contents.
-
- - The `data_manual` is for data that cannot be easily recreated. This data
-   should be version controlled. Anything in the `_data` folder or in
-   the `_output` folder should be able to be recreated by running the code
-   and can safely be deleted.
-
- - I'm using the `doit` Python module as a task runner. It works like `make` and
-   the associated `Makefile`s. To rerun the code, install `doit`
-   (https://pydoit.org/) and execute the command `doit` from the `src`
-   directory. Note that doit is very flexible and can be used to run code
-   commands from the command prompt, thus making it suitable for projects that
-   use scripts written in multiple different programming languages.
-
- - I'm using the `.env` file as a container for absolute paths that are private
-   to each collaborator in the project. You can also use it for private
-   credentials, if needed. It should not be tracked in Git.
-
-### Data and Output Storage
-
-I'll often use a separate folder for storing data. Any data in the data folder
-can be deleted and recreated by rerunning the PyDoit command (the pulls are in
-the dodo.py file). Any data that cannot be automatically recreated should be
-stored in the "data_manual" folder. Because of the risk of manually-created data
-getting changed or lost, I prefer to keep it under version control if I can.
-Thus, data in the "_data" folder is excluded from Git (see the .gitignore file),
-while the "data_manual" folder is tracked by Git.
-
-Output is stored in the "_output" directory. This includes dataframes, charts, and
-rendered notebooks. When the output is small enough, I'll keep this under
-version control. I like this because I can keep track of how dataframes change as my
-analysis progresses, for example.
-
-Of course, the _data directory and _output directory can be kept elsewhere on the
-machine. To make this easy, I always include the ability to customize these
-locations by defining the path to these directories in environment variables,
-which I intend to be defined in the `.env` file, though they can also simply be
-defined on the command line or elsewhere. The `settings.py` is responsible for
-loading these environment variables and doing some preprocessing on them.
-The `settings.py` file is the entry point for all other scripts to these
-definitions. That is, all code that references these variables and others are
-loaded by importing `config`.
-
-### Naming Conventions
-
- - **`pull_` vs `load_`**: Files or functions that pull data from an external
- data source are prepended with "pull_", as in "pull_fred.py". Functions that
- load data that has been cached in the "_data" folder are prepended with "load_".
- For example, inside of the `pull_CRSP_Compustat.py` file there is both a
- `pull_compustat` function and a `load_compustat` function. The first pulls from
- the web, whereas the other loads cached data from the "_data" directory.
-
-
-### Dependencies and Virtual Environments
-
-#### Working with `pip` requirements
-
-This project uses `pip` with a virtual environment. Install requirements with:
-```bash
-pip install -r requirements.txt
-```
-
-To update the requirements file after adding new packages:
-```bash
-pip freeze > requirements.txt
-```
-
+* `assets/`: hand-made files that cannot be regenerated.
+* `data_manual/`: small version-controlled inputs (Moskowitz-Grinblatt industry map).
+* `_data/`, `_output/`: generated; safe to delete; git-ignored.
+* `context/`: course materials and the group pitch.
+* `tests/`: pytest suite; `tests/synthetic.py` holds **synthetic fixtures only**.

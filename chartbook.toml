@@ -1,27 +1,661 @@
 [project]
-name = "p05_lou_polk_skouras_2019"
-description = "Automated data replication pipeline for A tug of war: Overnight versus intraday expected returns (https://www.sciencedirect.com/science/article/abs/pii/S0304405X19300650?via%3Dihub)"
-maintainer = "Your Name"
-contributors = ["Your Name"]
+name = "Tug of War: Overnight vs Intraday Returns"
+description = "Replication, update and extension of Lou, Polk and Skouras (2019, JFE): overnight/intraday decomposition of CRSP returns, persistence/reversal tests, 13 strategies, TAQ volume shares, and an overnight/intraday factor library with out-of-sample TugOfWar tests."
+maintainer = "FINM 32800 Group p05"
+contributors = ["Group p05 (see README)"]
 os_compatibility = ["Windows", "Linux", "macOS"]
 requires_chartbook = ">=0.4.0"
+site_dir = "./docs_src/site/"
 
 [scripts]
 build = "doit"
+test = "pytest"
 
-[notebooks]
+[notebooks.01_tour_of_data_and_results]
+name = "Tour of the data and results"
+description = "Walks through the decomposition, the cleaned panel (aggregates only), validation, Tables 1-2, Figure 2, the factor library and the monitor."
+path = "_output/01_tour_of_data_and_results.ipynb"
+
+# ------------------------------------------------------------------ dataframes
+[dataframes.factor_library]
+name = "Overnight/intraday factor library"
+description = "Monthly close-to-close, overnight and intraday long-short returns of 13 strategies plus the two Table 1 hedge portfolios, from 1993 through the configured sample end. Portfolio-level aggregates only."
+sources = ["strategy_series", "table1_series_full"]
+providers = ["WRDS", "Kenneth R. French"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Derived from licensed WRDS data; aggregated portfolio returns only. Confirm redistribution terms with the instructor before publishing."
+pull_method = "src/pull_crsp.py -> src/clean_crsp.py -> src/build_characteristics.py -> src/run_table2.py -> src/run_extension.py"
+tags = ["Equities", "Factors", "Overnight", "Intraday"]
+date_col = "month"
+path = "./_output/results/factor_library.parquet"
+docs_path = "./docs_src/dataframes/factor_library.md"
+
+[dataframes.table1_paper]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+name = "Table 1 results (1993-2013)"
+description = "Excess returns, CAPM and three-factor alphas with Newey-West(12) t-statistics for deciles 1, 10 and 10-1 sorted on last month's overnight or intraday return."
+sources = ["clean_crsp_monthly", "french_ff3_monthly"]
+providers = ["WRDS", "Kenneth R. French"]
+pull_method = "src/run_persistence.py table1 --window=paper"
+tags = ["Replication"]
+path = "./_output/results/table1_paper.parquet"
+docs_path = "./docs_src/dataframes/table1_paper.md"
+
+[dataframes.figure2_tstats]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+name = "Figure 2 t-statistics (1993-2013)"
+description = "240 estimated t-statistics: four persistence/reversal tests at lags 1-60."
+sources = ["figure2_series", "french_ff3_monthly"]
+providers = ["WRDS", "Kenneth R. French"]
+pull_method = "src/run_persistence.py figure2 --window=paper"
+tags = ["Replication"]
+path = "./_output/results/figure2_paper.parquet"
+docs_path = "./docs_src/dataframes/figure2_tstats.md"
+
+[dataframes.table2_paper]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+name = "Table 2 results (1993-2013)"
+description = "Overnight and intraday CAPM alphas (CRSP: excess returns) of the 13 strategies."
+sources = ["strategy_series", "french_ff3_monthly"]
+providers = ["WRDS", "Kenneth R. French"]
+pull_method = "src/run_table2.py --window=paper"
+tags = ["Replication"]
+path = "./_output/results/table2_paper.parquet"
+docs_path = "./docs_src/dataframes/table2_paper.md"
+
+[dataframes.validation_checks]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+name = "Data validation checks"
+description = "Every data-validation check with its value, pre-committed threshold and pass/fail."
+sources = ["clean_crsp_monthly", "crsp_monthly", "stock_characteristics", "french_ff3_monthly", "french_me_deciles", "french_mom_deciles", "taq_symbols", "crsp_daily"]
+providers = ["WRDS", "Kenneth R. French"]
+pull_method = "src/validation.py"
+tags = ["Validation"]
+path = "./_output/results/validation_checks.parquet"
+docs_path = "./docs_src/dataframes/validation_checks.md"
+
+[dataframes.factor_monitor]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "TugOfWar factor monitor"
+description = "Latest TugOfWar reading, its z-score and the leg (overnight or intraday) currently driving each factor."
+sources = ["factor_library"]
+providers = ["WRDS"]
+pull_method = "src/run_extension.py"
+tags = ["Extension", "Monitor"]
+path = "./_output/results/ext_monitor.parquet"
+docs_path = "./docs_src/dataframes/factor_monitor.md"
+
+[dataframes.volume_shares_paper]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "TAQ dollar-volume shares by half hour (historical overlap)"
+description = "Time-averaged monthly dollar-volume shares across the observed part of the original window."
+sources = ["taq_buckets"]
+providers = ["WRDS"]
+pull_method = "src/pull_taq.py -> src/run_taq_figures.py --window=paper"
+tags = ["Replication", "TAQ"]
+path = "./_output/results/volume_shares_paper.parquet"
+docs_path = "./docs_src/dataframes/volume_shares_paper.md"
+
+# ------------------------------------------------------------------ charts
+[charts.figure2_paper]
+name = "Figure 2: persistence and reversal by event month (1993-2013)"
+description = "t-statistics of the four overnight/intraday tests at lags 1-60 months."
+dataframe = "figure2_tstats"
+tags = ["Replication"]
+path = "./_output/figures/figure2_paper.html"
+docs_path = "./docs_src/charts/figure2_paper.md"
+
+[charts.figure1_paper]
+name = "Figure 1: dollar volume by half hour (historical overlap)"
+description = "Half-hour volume shares on available historical dates. The coverage table lists the dates."
+dataframe = "volume_shares_paper"
+tags = ["Replication", "TAQ"]
+path = "./_output/figures/figure1_paper.html"
+docs_path = "./docs_src/charts/figure1_paper.md"
+
+[charts.factor_monitor]
+name = "Rolling return spread: overnight minus intraday, trailing 36 months"
+description = "Which half of the trading day each factor is currently earning in."
+dataframe = "factor_library"
+tags = ["Extension", "Monitor"]
+path = "./_output/figures/ext_rolling_on_minus_id.html"
+docs_path = "./docs_src/charts/factor_monitor.md"
+
+[charts.tugofwar_history]
+name = "TugOfWar history by strategy"
+description = "Standardized TugOfWar (Eq. 1) through time, with the October 2019 zero-commission date marked."
+dataframe = "factor_library"
+tags = ["Extension"]
+path = "./_output/figures/ext_tugofwar_history.html"
+docs_path = "./docs_src/charts/tugofwar_history.md"
+
+[dataframes.volume_coverage]
+pull_method = "src/run_taq_figures.py"
+tags = ["TAQ"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "One row per requested month. A zero means no sampled TAQ day was available for that month. This is the coverage backbone for Figures 1 and 3."
+name = "TAQ historical sample coverage"
+description = "Requested months and observed sample counts."
+sources = ["taq_sample_manifest"]
+path = "./_output/results/volume_coverage_paper.parquet"
+date_col = "month"
+
+[dataframes.volume_regimes]
+pull_method = "src/run_taq_figures.py"
+tags = ["TAQ"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "Each row records its first and last month, the number of observed months, and average opening and closing share percentages. The retail episode overlaps the post-2019 window."
+name = "Opening and closing volume by regime"
+description = "Opening and closing shares and sample dates."
+sources = ["taq_buckets", "taq_sample_manifest"]
+path = "./_output/results/taq_regimes.parquet"
+
+[dataframes.replication_scorecard]
+pull_method = "src/replication_checks.py"
+tags = ["Replication"]
+providers = ["WRDS", "Lou, Polk and Skouras (2019)"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://doi.org/10.1016/j.jfineco.2019.03.011"]
+docs = "Each cell records an exhibit, a criterion, a paper target, our estimate, and whether the criterion is binding. Missing coverage appears as a named finding."
+name = "Paper benchmark scorecard"
+description = "Estimates, reference values, criteria, and outcomes."
+sources = ["table1_paper", "figure2_tstats", "table2_paper", "volume_shares_paper", "volume_coverage"]
+path = "./_output/results/replication_checks.parquet"
+
+[dataframes.update_verdicts]
+pull_method = "src/replication_checks.py"
+tags = ["Update"]
+providers = ["WRDS", "Lou, Polk and Skouras (2019)"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://doi.org/10.1016/j.jfineco.2019.03.011"]
+docs = "One row per preselected headline result. Held up means the post-sample estimate has the paper's sign and its t-statistic meets the specified cutoff."
+name = "Update scorecard"
+description = "Original benchmarks and post-sample estimates."
+sources = ["table1_paper", "table2_paper", "table1_post", "table2_post"]
+path = "./_output/results/update_verdicts.parquet"
+
+[dataframes.exchange_open_coverage]
+pull_method = "src/validation.py"
+tags = ["Validation"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "One row per calendar year and primary listing exchange. The denominator is recorded stock-days priced at least five dollars. Missing, invalid, or unusable opens are counted."
+name = "Usable CRSP opens by listing exchange"
+description = "Annual coverage for stock-days priced at least five dollars."
+sources = ["clean_crsp_daily"]
+path = "./_output/results/exchange_open_coverage.parquet"
+
+[dataframes.delisting_coverage]
+pull_method = "src/validation.py"
+tags = ["Validation"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "One row per year. The available count records the number of explicit CIZ delisting rows with a return. These rows enter the holding outcome once and are ineligible for new formation."
+name = "CIZ delisting-return coverage"
+description = "Delisting event rows and nonmissing returns retained each year."
+sources = ["clean_crsp_daily", "crsp_daily"]
+path = "./_output/results/delisting_coverage.parquet"
+
+[dataframes.oos_forecasts]
+pull_method = "src/run_extension.py"
+tags = ["Forecasting"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "Out-of-sample R-squared values use paired months. The Clark\u2013West statistic compares the nested frozen controls-only and full models. The post-sample slope is descriptive."
+name = "Out-of-sample forecast evaluation"
+description = "Forecast performance against the training mean and the controls-only model."
+sources = ["factor_library", "strategy_series"]
+path = "./_output/results/ext_oos.parquet"
+
+[dataframes.factor_timing]
+pull_method = "src/run_extension.py"
+tags = ["Forecasting"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+docs = "Gross decimal monthly returns. Static holds equal factor budgets. Other columns apply the sign of each forecast relative to its training mean with the same budgets."
+name = "Out-of-sample factor timing returns"
+description = "Gross returns for the full model, controls-only model, and a static allocation."
+sources = ["factor_library", "oos_forecasts"]
+path = "./_output/results/ext_timing.parquet"
+date_col = "month"
+
+[charts.figure1_regimes]
+docs = "Bars report percentage shares averaged over observed months. The post-2019 and retail windows overlap."
+name = "Half-hour volume shares by regime"
+description = "Compare the pre-October 2019, post-October 2019, and 2020–21 profiles."
+dataframe = "volume_regimes"
+tags = ["Update", "TAQ"]
+path = "./_output/figures/figure1_regimes.html"
+
+[charts.factor_timing]
+name = "Out-of-sample factor timing"
+description = "Compounded gross returns of frozen forecasts against a static allocation."
+dataframe = "factor_timing"
+tags = ["Extension", "Forecasting"]
+path = "./_output/figures/ext_factor_timing.html"
+docs = "All curves start with the same budget and use the same realized months. Returns exclude transaction costs."
+
+[dataframes.trade_size_modern]
+pull_method = "src/run_taq_figures.py"
+tags = ["TAQ"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Modern trade-size profiles"
+description = "Dollar-volume shares by half hour and size class from October 2019 onward."
+sources = ["taq_buckets", "taq_sample_manifest"]
+path = "./_output/results/trade_size_modern.parquet"
+docs = "Each size-class column sums to one. The historical size thresholds are held in nominal dollars. These curves describe trade sizes and do not identify investor type."
+
+[charts.trade_size_modern]
+name = "A modern comparison of small and large trades"
+description = "Daily TAQ trade-size profiles in the covered modern sample."
+dataframe = "trade_size_modern"
+tags = ["TAQ", "Update"]
+path = "./_output/figures/trade_size_modern.html"
+docs = "A modern comparison using the paper's trade-value cutoffs. Figure 3's original date range requires the historical TAQ product."
+
+[dataframes.crsp_daily]
+name = "CRSP daily stock file (CIZ), common stocks"
+description = "CRSP CIZ daily records for NYSE/AMEX/Nasdaq common stocks: open, close, low, high, return, volume, shares, exchange, SIC, ticker. One file per calendar year."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_crsp.py daily"
+tags = ["Raw", "CRSP"]
+docs_path = "./docs_src/dataframes/crsp_daily.md"
+
+[dataframes.crsp_monthly]
+name = "CRSP monthly returns (CIZ)"
+description = "CRSP monthly holding-period returns, used only to validate the compounding of daily returns."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_crsp.py monthly"
+tags = ["Raw", "CRSP"]
+docs_path = "./docs_src/dataframes/crsp_monthly.md"
+
+[dataframes.crsp_delist]
+name = "CRSP delistings (CIZ)"
+description = "Delisting dates and returns."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_crsp.py delist"
+tags = ["Raw", "CRSP"]
+docs_path = "./docs_src/dataframes/crsp_delist.md"
+
+[dataframes.compustat_funda]
+name = "Compustat annual fundamentals"
+description = "Compustat North America annual fundamentals (INDL/STD/D/C)."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_compustat.py"
+tags = ["Raw", "Compustat"]
+docs_path = "./docs_src/dataframes/compustat_funda.md"
+
+[dataframes.ccm_link]
+name = "CRSP-Compustat link history"
+description = "Primary LU/LC links between gvkey and permno with validity dates."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_compustat.py"
+tags = ["Raw", "Compustat"]
+docs_path = "./docs_src/dataframes/ccm_link.md"
+
+[dataframes.ibes_consensus]
+name = "I/B/E/S quarterly EPS consensus (unadjusted)"
+description = "Median quarterly EPS forecasts (fpi = 6) by statistical period."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_ibes.py"
+tags = ["Raw", "IBES"]
+docs_path = "./docs_src/dataframes/ibes_consensus.md"
+
+[dataframes.ibes_actuals]
+name = "I/B/E/S quarterly EPS actuals"
+description = "Announced quarterly EPS and announcement dates."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_ibes.py"
+tags = ["Raw", "IBES"]
+docs_path = "./docs_src/dataframes/ibes_actuals.md"
+
+[dataframes.ibes_link]
+name = "I/B/E/S-CRSP link"
+description = "WRDS link between I/B/E/S ticker and CRSP permno with match scores."
+sources = []
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_ibes.py"
+tags = ["Raw", "IBES"]
+docs_path = "./docs_src/dataframes/ibes_link.md"
+
+[dataframes.french_ff3_monthly]
+name = "Fama-French 3 factors, monthly"
+description = "Mkt-RF, SMB, HML, RF in decimals."
+sources = []
+providers = ["Kenneth R. French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Public; cite Kenneth R. French Data Library"
+restrictions = "None"
+pull_method = "src/pull_fama_french.py"
+tags = ["Raw", "Factors"]
+date_col = "date"
+path = "./_data/french_ff3_monthly.parquet"
+docs_path = "./docs_src/dataframes/french_ff3_monthly.md"
+
+[dataframes.french_ff3_daily]
+name = "Fama-French 3 factors, daily"
+description = "Daily Mkt-RF, SMB, HML, RF in decimals."
+sources = []
+providers = ["Kenneth R. French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Public; cite Kenneth R. French Data Library"
+restrictions = "None"
+pull_method = "src/pull_fama_french.py"
+tags = ["Raw", "Factors"]
+date_col = "date"
+path = "./_data/french_ff3_daily.parquet"
+docs_path = "./docs_src/dataframes/french_ff3_daily.md"
+
+[dataframes.french_umd_daily]
+name = "Momentum factor, daily"
+description = "Daily UMD in decimals (Carhart IVOL)."
+sources = []
+providers = ["Kenneth R. French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Public; cite Kenneth R. French Data Library"
+restrictions = "None"
+pull_method = "src/pull_fama_french.py"
+tags = ["Raw", "Factors"]
+date_col = "date"
+path = "./_data/french_umd_daily.parquet"
+docs_path = "./docs_src/dataframes/french_umd_daily.md"
+
+[dataframes.french_me_deciles]
+name = "Size decile portfolios"
+description = "Value-weighted ME decile returns (validation benchmark)."
+sources = []
+providers = ["Kenneth R. French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Public; cite Kenneth R. French Data Library"
+restrictions = "None"
+pull_method = "src/pull_fama_french.py"
+tags = ["Raw", "Benchmark"]
+date_col = "date"
+path = "./_data/french_me_deciles.parquet"
+docs_path = "./docs_src/dataframes/french_me_deciles.md"
+
+[dataframes.french_mom_deciles]
+name = "Momentum decile portfolios"
+description = "Value-weighted prior 12-2 return deciles (validation benchmark)."
+sources = []
+providers = ["Kenneth R. French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Public; cite Kenneth R. French Data Library"
+restrictions = "None"
+pull_method = "src/pull_fama_french.py"
+tags = ["Raw", "Benchmark"]
+date_col = "date"
+path = "./_data/french_mom_deciles.parquet"
+docs_path = "./docs_src/dataframes/french_mom_deciles.md"
+
+[dataframes.taq_buckets]
+name = "TAQ dollar volume by half hour (WRDS-side aggregate)"
+description = "For each sampled day: dollar volume and trade count per 30-minute window and trade-size class, aggregated inside WRDS over CRSP common-stock tickers."
+sources = ["crsp_daily"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_taq.py"
+tags = ["Raw", "TAQ"]
+docs_path = "./docs_src/dataframes/taq_buckets.md"
+
+[dataframes.taq_symbols]
+name = "TAQ first-half-hour VWAP and volume by symbol"
+description = "For each sampled day and symbol: the paper's 9:30-10:00 VWAP open, first-half-hour shares and total shares."
+sources = ["crsp_daily"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/pull_taq.py"
+tags = ["Raw", "TAQ"]
+docs_path = "./docs_src/dataframes/taq_symbols.md"
+
+[dataframes.clean_crsp_daily]
+name = "Daily overnight/intraday components"
+description = "Daily overnight and intraday returns for every stock-day; prices normalized, implausible opens rejected, missing-open rule applied."
+sources = ["crsp_daily"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/clean_crsp.py"
+tags = ["Clean", "CRSP", "Decomposition"]
+docs_path = "./docs_src/dataframes/clean_crsp_daily.md"
+
+[dataframes.clean_crsp_monthly]
+name = "Monthly stock panel with overnight/intraday returns"
+description = "Calendar-month compounded ret, ret_on, ret_id with end-of-month price, market cap, NYSE flag, SIC and turnover."
+sources = ["clean_crsp_daily", "crsp_delist"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/clean_crsp.py"
+tags = ["Clean", "CRSP", "Decomposition"]
+docs_path = "./docs_src/dataframes/clean_crsp_monthly.md"
+
+[dataframes.clean_compustat_characteristics]
+name = "Dated annual accounting characteristics"
+description = "Book equity, ROE, asset growth, issuance and discretionary accruals keyed by permno, with the date from which each is usable (June after fiscal year end)."
+sources = ["compustat_funda", "ccm_link"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/clean_compustat.py"
+tags = ["Clean", "Compustat"]
+docs_path = "./docs_src/dataframes/clean_compustat_characteristics.md"
+
+[dataframes.clean_ibes_sue]
+name = "Standardized unexpected earnings"
+description = "(Actual EPS - last consensus before announcement) / prior month-end price."
+sources = ["ibes_consensus", "ibes_actuals", "ibes_link", "clean_crsp_monthly"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/clean_ibes.py"
+tags = ["Clean", "IBES"]
+docs_path = "./docs_src/dataframes/clean_ibes_sue.md"
+
+[dataframes.stock_characteristics]
+name = "Monthly stock characteristics for Table 2 sorts"
+description = "All 13 sorting signals per stock-month, each measured with information available at month end."
+sources = ["clean_crsp_monthly", "clean_crsp_daily", "clean_compustat_characteristics", "clean_ibes_sue", "french_ff3_daily", "french_umd_daily"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Licensed vendor data: row-level data must not be redistributed or committed to Git."
+pull_method = "src/build_characteristics.py"
+tags = ["Derived", "Signals"]
+docs_path = "./docs_src/dataframes/stock_characteristics.md"
+
+[dataframes.strategy_series]
+name = "Strategy long-short return series"
+description = "Monthly ret/ret_on/ret_id of the CRSP VW market and 13 long-short strategies, all months."
+sources = ["stock_characteristics"]
+providers = ["WRDS", "Kenneth R. French"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Derived from WRDS-licensed data (portfolio-level aggregates)"
+restrictions = "Aggregated results only; confirm redistribution with the instructor before public release."
+pull_method = "src/run_table2.py series"
+tags = ["Derived", "Strategies"]
+date_col = "month"
+path = "./_output/results/strategy_series.parquet"
+docs_path = "./docs_src/dataframes/strategy_series.md"
+
+[dataframes.figure2_series]
+name = "Figure 2 monthly 10-1 return series"
+description = "Monthly 10-1 returns for 4 tests x 60 lags (window-free input to Fig. 2)."
+sources = ["clean_crsp_monthly"]
+providers = ["WRDS", "Kenneth R. French"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+license = "Derived from WRDS-licensed data (portfolio-level aggregates)"
+restrictions = "Aggregated results only; confirm redistribution with the instructor before public release."
+pull_method = "src/run_persistence.py figure2_series"
+tags = ["Derived", "Replication", "Figure 2"]
+date_col = "month"
+path = "./_output/results/figure2_series.parquet"
+docs_path = "./docs_src/dataframes/figure2_series.md"
+
+[dataframes.case_study_daily]
+name = "Retail-era case study, daily components"
+description = "Daily value-weighted overnight and intraday returns of the market and of GameStop and AMC around January 2021."
+sources = ["clean_crsp_daily", "crsp_daily"]
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+license = "WRDS subscription (UChicago)"
+restrictions = "Metadata only. Individual security-day returns remain local."
+pull_method = "src/case_study.py"
+tags = ["Derived", "Extension", "Case study"]
+docs_path = "./docs_src/dataframes/case_study_daily.md"
+
+# ------------------------------------------------------------------ charts
 
 
-[notebooks.01_example_notebook_interactive]
-name = "Example Notebook Interactive"
-description = "Example notebook for demonstrating how to construct a Chartbook notebook."
-path = "_output/01_example_notebook_interactive.ipynb"
 
+[dataframes.table1_series_full]
+pull_method = "src/run_persistence.py"
+tags = ["Portfolios"]
+description = "Monthly portfolio returns underlying Table 1 and two extension strategies."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Table 1 portfolio return series"
+sources = ["clean_crsp_monthly", "french_ff3_monthly"]
+path = "./_output/results/table1_series_full.parquet"
+docs = "Holding-month return legs for the two persistence sorts; these form the ON_REV and ID_REV portfolios."
 
+[dataframes.figure2_full]
+pull_method = "src/run_persistence.py"
+tags = ["Persistence"]
+description = "T-statistics by event month for four persistence and reversal tests."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Full-sample event-month estimates"
+sources = ["figure2_series", "french_ff3_monthly"]
+path = "./_output/results/figure2_full.parquet"
+docs = "One row per event month and test; includes the common-window estimate and the number of matched months."
 
+[dataframes.volume_shares_post]
+pull_method = "src/run_taq_figures.py"
+tags = ["TAQ"]
+description = "Average dollar-volume share by half-hour window after 2013."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Post-sample dollar volume"
+sources = ["taq_buckets"]
+path = "./_output/results/volume_shares_post.parquet"
+docs = "Monthly average shares for the available dates after the original paper sample."
 
-[dataframes]
+[dataframes.replication_misses]
+pull_method = "src/replication_checks.py"
+tags = ["Diagnostics"]
+description = "Binding paper comparisons outside tolerance and their diagnostic notes."
+providers = ["WRDS", "Lou, Polk and Skouras (2019)"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://doi.org/10.1016/j.jfineco.2019.03.011"]
+name = "Unmatched replication criteria"
+sources = ["replication_scorecard"]
+path = "./_output/results/replication_misses.parquet"
+docs = "Every missed binding criterion, with an explanatory note where known. Outcome counts use the original criteria."
 
+[dataframes.case_study_summary]
+pull_method = "src/case_study.py"
+tags = ["Extension"]
+description = "Compounded case study returns and trading-day counts."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Retail episode summary"
+sources = ["case_study_daily"]
+path = "./_output/results/case_study_summary.parquet"
+docs = "Compounded episode returns and day counts by series. The interactive chart shows only the aggregate market."
 
-[charts]
+[charts.figure2_full]
+tags = ["Persistence"]
+name = "Persistence and reversal across the full sample"
+description = "Event-month t-statistics for the entire covered holding window."
+dataframe = "figure2_full"
+path = "./_output/figures/figure2_full.html"
+docs = "Event-month t-statistics for the entire covered holding window."
 
+[charts.figure1_post]
+tags = ["TAQ"]
+name = "Half-hour volume after the original sample"
+description = "Dollar-volume shares in the observed post-sample window."
+dataframe = "volume_shares_post"
+path = "./_output/figures/figure1_post.html"
+docs = "Dollar-volume shares in the observed post-sample window."
+
+[charts.case_study]
+tags = ["Case study"]
+name = "Market return components around the retail episode"
+description = "Market-only cumulative overnight and intraday return paths. Stock-level results are summarized in the case study table."
+dataframe = "case_study_summary"
+path = "./_output/figures/case_study.html"
+docs = "Market-only cumulative overnight and intraday return paths. Stock-level results are summarized in the case study table."
+
+[dataframes.table1_post]
+pull_method = "src/run_persistence.py"
+tags = ["Update"]
+description = "Table 1 estimates after the original sample."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Table 1 results after the original sample"
+sources = ["clean_crsp_monthly", "french_ff3_monthly"]
+path = "./_output/results/table1_post.parquet"
+docs = "Overnight and intraday portfolio estimates in the post-sample holding months."
+
+[dataframes.table2_post]
+pull_method = "src/run_table2.py"
+tags = ["Update"]
+description = "Table 2 CAPM estimates after the original sample."
+providers = ["WRDS"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "Table 2 strategy estimates after the original sample"
+sources = ["strategy_series", "french_ff3_monthly"]
+path = "./_output/results/table2_post.parquet"
+docs = "CAPM estimates for closing, overnight and intraday components in the post-sample holding months."
+
+[dataframes.taq_sample_manifest]
+pull_method = "src/pull_taq.py"
+tags = ["TAQ"]
+description = "Selected trading days and download status."
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+name = "TAQ dates and sample coverage"
+sources = ["crsp_daily"]
+providers = ["WRDS"]
+path = "./_data/taq_sampled_days.parquet"
+docs = "Records the sampled trading dates and download status. It contains no trade or security observations."
