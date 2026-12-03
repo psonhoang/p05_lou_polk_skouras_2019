@@ -1,0 +1,23 @@
+# Packaging for the reusable part of the project ("tugofwar-kit").
+# The research pipeline itself is run with `doit` (see README); this file only
+# makes the pure library modules and the monitor CLI installable:
+#   pip install .          ->  import return_decomposition, tugofwar, ...
+#                              and the `tugofwar-monitor` command
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tugofwar-kit"
+version = "0.1.0"
+description = "Overnight/intraday return decomposition, NYSE-breakpoint portfolios, Newey-West tools and a TugOfWar factor monitor (Lou, Polk and Skouras 2019)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.2", "scipy>=1.12"]
+
+[project.scripts]
+tugofwar-monitor = "tugofwar_cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["return_decomposition", "portfolios", "econometrics", "tugofwar", "tugofwar_cli"]
