@@ -1,0 +1,21 @@
+industry,name,sic2_lo,sic2_hi
+1,Mining,10,14
+2,Food,20,20
+3,Apparel,22,23
+4,Paper,26,26
+5,Chemical,28,28
+6,Petroleum,29,29
+7,Construction,32,32
+8,Primary Metals,33,33
+9,Fabricated Metals,34,34
+10,Machinery,35,35
+11,Electrical Equipment,36,36
+12,Transportation Equipment,37,37
+13,Manufacturing,38,39
+14,Railroads,40,40
+15,Other Transportation,41,47
+16,Utilities,49,49
+17,Department Stores,53,53
+18,Retail,50,52
+18,Retail,54,59
+19,Financial,60,69

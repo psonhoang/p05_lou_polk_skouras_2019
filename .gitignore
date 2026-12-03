@@ -249,3 +249,9 @@ src/z_scratch_project_template.ipynb
 *Thumbs.db
 
 src/z_scratch_pipeline_template.ipynb
+
+# Copyrighted paper PDF: keep a local copy only (journal copyright)
+context/*.pdf
+
+# pytest configuration must be tracked (the template ignores *.ini)
+!pytest.ini
