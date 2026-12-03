@@ -32,8 +32,7 @@
         "*.pdf",
         "*.tex",
         "*.bib",
-        ".github/workflows/*.yml",
-        ".claude/skills/*/*.md"
+        ".github/workflows/*.yml"
       ],
       "_template": "https://github.com/backofficedev/cookiecutter_chartbook",
       "_commit": "9eebbda0b314cc9d95065cfd70904898a5f5731c"
