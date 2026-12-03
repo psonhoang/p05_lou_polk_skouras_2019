@@ -1,0 +1,103 @@
+"""Tests for parsing, TAQ aggregation logic, settings and report helpers."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from generate_report_stats import macro_name
+from pull_fama_french import parse_french_csv, standardize_factor_names
+from pull_taq import bucket_sql, sample_trading_days, table_and_columns
+from volume_shares import average_shares, monthly_shares
+from wrds_sources import TAQM_COLUMNS
+
+
+def test_french_parser_reads_first_block_only():
+    """Monthly block parsed in decimals; the annual block that follows is ignored."""
+    text = (
+        "This file was created...\n\n,Mkt-RF,SMB,HML,RF\n199301, 1.00, 2.00,-0.50, 0.25\n"
+        "199302, 0.50,-1.00, 1.00, 0.25\n\n Annual Factors: January-December\n"
+        ",Mkt-RF,SMB,HML,RF\n1993, 10.0, 1.0, 1.0, 3.0\n"
+    )
+    df = standardize_factor_names(parse_french_csv(text))
+    assert list(df.columns) == ["mkt_rf", "smb", "hml", "rf"]
+    assert len(df) == 2
+    assert df.index[0] == pd.Timestamp("1993-01-31")
+    assert df["hml"].iloc[0] == pytest.approx(-0.005)
+
+
+def test_french_parser_daily_dates():
+    """Daily files use YYYYMMDD dates."""
+    df = parse_french_csv("x\n,Mom\n19930104, 0.10\n19930105,-0.20\n")
+    assert df.index[1] == pd.Timestamp("1993-01-05")
+
+
+def test_taq_sampling_is_deterministic_and_stable_to_extension():
+    """Same seed -> same days; extending END_DATE never changes earlier draws."""
+    cal = pd.Series(pd.bdate_range("1993-01-01", "1993-06-30"))
+    a = sample_trading_days(cal, 2, 42, "1993-01-01", "1993-06-30")
+    b = sample_trading_days(cal, 2, 42, "1993-01-01", "1993-03-31")
+    assert a[: len(b)] == b
+    assert len(a) == 12
+    assert a == sample_trading_days(cal, 2, 42, "1993-01-01", "1993-06-30")
+
+
+def test_taq_table_selection_by_date():
+    """Monthly TAQ before Sep 2003, millisecond TAQ after."""
+    assert table_and_columns(pd.Timestamp("1995-03-01"))[0] == "taq.ct_19950301"
+    assert table_and_columns(pd.Timestamp("2015-01-02"))[0] == "taqm_2015.ctm_20150102"
+
+
+def test_taq_bucket_sql_assigns_close_to_last_bucket():
+    """The SQL caps the bucket index at 12 so 16:00 prints join the 15:30 window."""
+    sql = bucket_sql("t", TAQM_COLUMNS, 300, 5000, 50000)
+    assert "LEAST(FLOOR((EXTRACT(EPOCH FROM time_m) - 34200) / 1800), 12)" in sql
+    assert "<= 57900" in sql  # 16:05:00 grace window
+    assert "tr_corr = '00'" in sql
+    # replicate the bucket rule in Python for a few clock times
+    for hhmmss, bucket in (
+        ("09:30:00", 0),
+        ("09:59:59", 0),
+        ("10:00:00", 1),
+        ("15:59:59", 12),
+        ("16:00:00", 12),
+        ("16:04:00", 12),
+    ):
+        h, m, s = map(int, hhmmss.split(":"))
+        secs = h * 3600 + m * 60 + s
+        assert min(int(np.floor((secs - 34200) / 1800)), 12) == bucket
+
+
+def test_volume_shares_sum_to_one_and_average_months_equally():
+    """Monthly fractions sum to one; the average weights months, not dollars."""
+    rows = []
+    for day, scale in (("2000-01-03", 1.0), ("2000-02-01", 100.0)):
+        for b in range(13):
+            dv = (2.0 if b in (0, 12) else 1.0) * scale
+            rows.append(
+                {
+                    "date": pd.Timestamp(day),
+                    "bucket": b,
+                    "size_class": "small",
+                    "dollar_volume": dv,
+                }
+            )
+    bk = pd.DataFrame(rows)
+    ms = monthly_shares(bk)
+    assert np.allclose(ms.sum(axis=1), 1.0)
+    avg = average_shares(bk, "2000-01-01", "2000-12-31")
+    assert avg.loc[0] == pytest.approx(2 / 15)
+
+
+def test_macro_names_are_latex_safe():
+    """Macro names contain letters only."""
+    name = macro_name("FigTwo", "paper", "overnight->intraday", "sigshare")
+    assert name.isalpha() and name == "FigTwoPaperOvernightIntradaySigshare"
+
+
+def test_analysis_dates_cannot_be_overridden_by_environment(monkeypatch):
+    """START/END dates are committed constants, immune to .env or env vars."""
+    import settings
+
+    monkeypatch.setenv("END_DATE", "2099-01-01")
+    assert settings.config("END_DATE") == settings.ANALYSIS_DATES["END_DATE"]
+    assert settings.config("START_DATE").year == 1993
