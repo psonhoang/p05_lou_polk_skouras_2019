@@ -24,12 +24,17 @@ def _validation_rows() -> list:
         return [
             pytest.param(None, marks=pytest.mark.skip(reason="validation checks not generated"))
         ]
-    return [pytest.param(row, id=row["check"]) for _, row in pd.read_parquet(path).iterrows()]
+    checks = pd.read_parquet(path)
+    if "binding" not in checks:  # outputs written before diagnostic rows were flagged
+        checks["binding"] = True
+    return [pytest.param(row, id=row["check"]) for _, row in checks.iterrows()]
 
 
 @pytest.mark.parametrize("row", _validation_rows())
 def test_data_validation_check(row):
-    """Each data-validation check meets its original tolerance."""
+    """Each binding data-validation check meets its original tolerance."""
+    if not row["binding"]:
+        pytest.skip("diagnostic row; reported, not tested")
     assert row["passed"], f"{row['check']}: value={row['value']:.5f}, needs {row['threshold']}"
 
 

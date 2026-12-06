@@ -39,6 +39,17 @@ def table2_cell_ok(est: float, p_est: float, p_t: float) -> bool:
     return bool(side and abs(est - p_est) <= tol.TABLE2_SE_BAND * abs(p_est / p_t))
 
 
+def dominant_leg(overnight: float, intraday: float) -> str | None:
+    """Which leg carries the larger premium: 'overnight', 'intraday' or None if unknown.
+
+    >>> dominant_leg(0.0098, -0.0002), dominant_leg(-0.0010, 0.0048), dominant_leg(np.nan, 0.01)
+    ('overnight', 'intraday', None)
+    """
+    if not np.isfinite([overnight, intraday]).all():
+        return None
+    return "overnight" if overnight > intraday else "intraday"
+
+
 def table1_checks(res: pd.DataFrame) -> list[dict]:
     """10-1 cells: same sign, |t| > 2, estimate within 50% of the paper."""
     rows = []
@@ -125,6 +136,40 @@ def table2_checks(res: pd.DataFrame) -> list[dict]:
                     "binding": True,
                 }
             )
+    return rows + table2_dominant_checks(res)
+
+
+def table2_dominant_checks(res: pd.DataFrame) -> list[dict]:
+    """Each strategy's larger CAPM-alpha leg matches the paper's (pitch.md, spec T2).
+
+    ``ours`` and ``paper`` hold intraday minus overnight alpha, so a positive
+    value means the intraday leg dominates. The CRSP row is the market, not a
+    strategy, and is excluded.
+    """
+    rows = []
+    for strat, comps in tol.TABLE2_PAPER.items():
+        if strat == "CRSP":
+            continue
+        paper_on, paper_id = comps["overnight"][0], comps["intraday"][0]
+        est = {
+            comp: res.loc[(res.strategy == strat) & (res.component == comp), "estimate"]
+            for comp in ("overnight", "intraday")
+        }
+        on, idr = (float(e.iloc[0]) if len(e) == 1 else np.nan for e in est.values())
+        ours, paper = dominant_leg(on, idr), dominant_leg(paper_on, paper_id)
+        rows.append(
+            {
+                "exhibit": "Table 2",
+                "item": f"{strat} dominant leg",
+                "ours": idr - on,
+                "ours_t": np.nan,
+                "paper": paper_id - paper_on,
+                "paper_t": np.nan,
+                "criterion": f"{paper} leg dominates",
+                "passed": ours == paper,
+                "binding": True,
+            }
+        )
     return rows
 
 

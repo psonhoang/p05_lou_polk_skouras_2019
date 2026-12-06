@@ -203,7 +203,7 @@ providers = ["WRDS"]
 provider_links = ["https://wrds-www.wharton.upenn.edu/"]
 docs = "Out-of-sample R-squared values use paired months. The Clark\u2013West statistic compares the nested frozen controls-only and full models. The post-sample slope is descriptive."
 name = "Out-of-sample forecast evaluation"
-description = "Forecast performance against the training mean and the controls-only model."
+description = "Forecast performance against the expanding historical mean, the training mean, and the controls-only model."
 sources = ["factor_library", "strategy_series"]
 path = "./_output/results/ext_oos.parquet"
 
@@ -212,9 +212,9 @@ pull_method = "src/run_extension.py"
 tags = ["Forecasting"]
 providers = ["WRDS"]
 provider_links = ["https://wrds-www.wharton.upenn.edu/"]
-docs = "Gross decimal monthly returns. Static holds equal factor budgets. Other columns apply the sign of each forecast relative to its training mean with the same budgets."
+docs = "Gross decimal monthly returns, equal budget per factor. buy_hold holds every factor. full_sign takes the sign of the frozen TugOfWar forecast; full_zscore scales by the forecast over its training-window standard deviation, clipped to [-1, 1]; controls_sign takes the sign of the controls-only forecast."
 name = "Out-of-sample factor timing returns"
-description = "Gross returns for the full model, controls-only model, and a static allocation."
+description = "Gross returns of the sign and clipped z-score timing rules against buy-and-hold."
 sources = ["factor_library", "oos_forecasts"]
 path = "./_output/results/ext_timing.parquet"
 date_col = "month"
@@ -229,7 +229,7 @@ path = "./_output/figures/figure1_regimes.html"
 
 [charts.factor_timing]
 name = "Out-of-sample factor timing"
-description = "Compounded gross returns of frozen forecasts against a static allocation."
+description = "Compounded gross returns of frozen-forecast timing rules against buy-and-hold."
 dataframe = "factor_timing"
 tags = ["Extension", "Forecasting"]
 path = "./_output/figures/ext_factor_timing.html"
@@ -434,7 +434,7 @@ docs_path = "./docs_src/dataframes/taq_buckets.md"
 
 [dataframes.taq_symbols]
 name = "TAQ first-half-hour VWAP and volume by symbol"
-description = "For each sampled day and symbol: the paper's 9:30-10:00 VWAP open, first-half-hour shares and total shares."
+description = "For each sampled day and symbol: the first regular print at or after 9:30, the paper's 9:30-10:00 VWAP open, first-half-hour shares and total shares."
 sources = ["crsp_daily"]
 providers = ["WRDS"]
 provider_links = ["https://wrds-www.wharton.upenn.edu/"]

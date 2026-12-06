@@ -30,7 +30,9 @@ TABLE2_SE_BAND = 2.0
 # --------------------------------------------------------------- Figs. 1 and 3 (pp. 195-196, 207)
 FIG1_FIRST_BUCKET_PAPER = FIG1_FIRST_BUCKET  # text, p. 195
 FIG1_FIRST_BUCKET_TOL = 0.02  # +/- 2 percentage points (pitch.md)
-FIG1_MIDDAY_BUCKETS = range(4, 10)  # 11:30-14:00; U-shape: first and last exceed all of these
+# Buckets are 0-indexed half-hours from 9:30, so range(4, 10) is 11:30-14:30.
+# U-shape: the first and last buckets each exceed every one of these.
+FIG1_MIDDAY_BUCKETS = range(4, 10)
 
 # --------------------------------------------------------------- Data validation (pitch.md sec. 6)
 VAL_IDENTITY_MAX_ERR = 1e-8  # (1+on)(1+id) = 1+ret at stock-month level

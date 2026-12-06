@@ -158,15 +158,18 @@ def check_macros(m: dict) -> None:
         m["RepPassed"] = m["RepTotal"] = NA
     vc = load("validation_checks")
     if vc is not None:
-        m["ValPassed"], m["ValTotal"] = str(int(vc.passed.sum())), str(len(vc))
+        binding = vc[vc["binding"]] if "binding" in vc else vc
+        m["ValPassed"], m["ValTotal"] = str(int(binding.passed.sum())), str(len(binding))
         for key, pat in (
             ("ValMktCorr", "VW market vs French Mkt, correlation"),
-            ("ValOpenGap", "CRSP open vs TAQ"),
+            ("ValOpenGap", "CRSP open vs TAQ 9:30-10:00 VWAP"),
+            ("ValOpenPrintGap", "CRSP open vs TAQ opening print"),
         ):
             x = vc[vc.check.str.startswith(pat)]
             m[key] = num(x["value"].iloc[0], 3) if len(x) else NA
     else:
-        m["ValPassed"] = m["ValTotal"] = m["ValMktCorr"] = m["ValOpenGap"] = NA
+        for key in ("ValPassed", "ValTotal", "ValMktCorr", "ValOpenGap", "ValOpenPrintGap"):
+            m[key] = NA
     dl = load("delisting_coverage")
     m["DelistingReturns"] = f"{dl['delisting_returns_present'].sum():,}" if dl is not None else NA
     published = load("update_verdicts_publication")

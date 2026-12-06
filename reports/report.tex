@@ -48,8 +48,9 @@ link, Compustat annual fundamentals, I/B/E/S quarterly EPS, Daily TAQ (all via W
 
 \paragraph{The main methodological difference.} The paper's open price is the TAQ
 9:30--10:00 volume-weighted average price. We use CRSP's daily open, which the paper lists
-as a robustness alternative (its footnote~8). On sampled days the median absolute gap
-between the two is \stat{ValOpenGap} in log points (Table~\ref{tab:validation}). The paper
+as a robustness alternative (its footnote~8). On sampled days CRSP's open differs from
+the TAQ opening print by a median \stat{ValOpenPrintGap} in log points, and from the paper's
+VWAP open by a median \stat{ValOpenGap} (Table~\ref{tab:validation}). The paper
 reports that a quote-midpoint open lowers the Table~1 overnight alpha substantially, so the
 choice of open matters for magnitudes. That is why our replication tolerances check signs
 and significance tightly but levels only loosely.
@@ -184,21 +185,25 @@ coefficient is positive for \stat{ExtInsPositive} of \stat{ExtN} strategies and
 significant for \stat{ExtInsSig}; joint p-value \stat{ExtJointPIns}.}
 \gentable{ext_table5_insample}\end{table}
 \begin{table}[H]\centering
-\caption{\textbf{Frozen-coefficient out-of-sample test.} OOS $R^2$ against the in-sample
-mean \citep{campbell2008predicting}, return forecasts from a controls-only model, and
+\caption{\textbf{Frozen-coefficient out-of-sample test.} OOS $R^2$ against the expanding
+historical mean \citep{campbell2008predicting}, against the fixed training mean, and against
+return forecasts from a controls-only model, and
 Clark--West t-statistics against the controls-only model
 \citep{clark2007approximately}. Takeaway: the median OOS $R^2$ is \stat{ExtOosRsqMedian},
 \stat{ExtOosPositiveRsq} of \stat{ExtN} strategies beat the historical mean, and the OOS
 slope is positive for \stat{ExtOosPositiveSlope}.}
 \gentable{ext_oos}\end{table}
 \begin{table}[H]\centering
-\caption{\textbf{Factor timing with frozen coefficients.} Each sleeve takes the sign of
-its forecast relative to the training mean. The static benchmark holds the same
-factor universe with equal budgets. Returns are gross of costs.}
+\caption{\textbf{Factor timing with frozen coefficients.} Annualized Sharpe ratios by
+strategy and pooled with equal budgets. \texttt{full\_sign} holds each factor long or short
+by the sign of its TugOfWar forecast; \texttt{full\_zscore} scales by the forecast over its
+training-window standard deviation, clipped to $[-1, 1]$; \texttt{controls\_sign} uses the
+controls-only forecast; \texttt{buy\_hold} always holds the factor. Each row uses the same
+months for every rule. Returns are gross of costs.}
 \gentable{ext_timing}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_factor_timing}
 \caption{Cumulative gross portfolio value from the same out-of-sample months.
-The static allocation gives the return to holding the factors without a timing rule.}
+Buy-and-hold gives the return to holding the factors without a timing rule.}
 \end{figure}
 
 \begin{table}[H]\centering

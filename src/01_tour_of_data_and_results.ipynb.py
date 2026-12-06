@@ -157,9 +157,12 @@ pd.read_parquet(OUT / "taq_regimes.parquet").round(3)
 
 # %%
 pd.read_parquet(OUT / "ext_oos.parquet")[
-    ["strategy", "n_oos", "oos_r2", "oos_r2_vs_controls", "cw_t"]
+    ["strategy", "n_oos", "oos_r2", "oos_r2_vs_training_mean", "oos_r2_vs_controls", "cw_t"]
 ].round(3)
 
 # %%
 timing = pd.read_parquet(OUT / "ext_timing.parquet")
 (1 + timing).cumprod().plot(figsize=(9, 4), title="Out-of-sample factor timing")
+
+# %%
+pd.read_parquet(OUT / "ext_timing_sharpe.parquet").round(2)

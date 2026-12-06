@@ -11,6 +11,8 @@ Outputs (``_output``):
       portfolio returns only; no firm-level data)
   results/ext_table5_insample.parquet   Table-5-style fit, paper window
   results/ext_oos.parquet               frozen-coefficient OOS test, post window
+  results/ext_timing.parquet            pooled monthly returns of each timing rule
+  results/ext_timing_sharpe.parquet     Sharpe ratio of each rule, per strategy and pooled
   results/ext_regime_alphas.parquet     CAPM alphas by regime and component
   results/ext_regime_shift.parquet      alpha shifts after Oct 2019 / in 2020-21
   results/ext_regime_tow.parquet        TugOfWar x post-Oct-2019 interaction
@@ -143,15 +145,9 @@ def main(series: dict[str, pd.DataFrame] | None = None, out_dir: Path | None = N
     timing.to_csv(out_dir / "factor_timing.csv", index_label="month")
     timing.to_parquet(results / "ext_timing.parquet")
     plot_timing(timing, figures)
-    timing_summary = pd.DataFrame(
-        {
-            "series": timing.columns,
-            "months": len(timing),
-            "mean monthly percent": timing.mean().to_numpy() * 100,
-            "annualized Sharpe": np.sqrt(12) * timing.mean().to_numpy() / timing.std().to_numpy(),
-        }
-    )
-    (tables / "ext_timing.tex").write_text(generic_latex(timing_summary))
+    sharpe_table = timing_summary(predictions, timing)
+    sharpe_table.to_parquet(results / "ext_timing_sharpe.parquet", index=False)
+    (tables / "ext_timing.tex").write_text(generic_latex(sharpe_table))
     j_is = joint_test(fits_is, LAGS)
     j_post = joint_test(fits_post, LAGS)
     joint = pd.DataFrame(
@@ -250,15 +246,72 @@ def main(series: dict[str, pd.DataFrame] | None = None, out_dir: Path | None = N
     plot_tow_history(series, market, figures)
 
 
+TIMING_RULES = ("buy_hold", "full_sign", "full_zscore", "controls_sign")
+
+
+def timing_weights(pred: pd.DataFrame) -> pd.DataFrame:
+    """Factor exposure under each timing rule (spec 8.4), one row per OOS month.
+
+    buy_hold      always +1
+    full_sign     sign of the frozen TugOfWar-model forecast
+    full_zscore   forecast / training-window s.d. of fitted values, clipped to [-1, 1]
+    controls_sign sign of the frozen controls-only forecast (comparison)
+
+    >>> p = pd.DataFrame({"full": [2.0, -0.25], "controls": [-1.0, 1.0],
+    ...                   "full_scale": [1.0, 1.0]})
+    >>> timing_weights(p).to_numpy().tolist()
+    [[1.0, 1.0, 1.0, -1.0], [1.0, -1.0, -0.25, 1.0]]
+    """
+    return pd.DataFrame(
+        {
+            "buy_hold": 1.0,
+            "full_sign": np.sign(pred["full"]),
+            "full_zscore": (pred["full"] / pred["full_scale"]).clip(-1.0, 1.0),
+            "controls_sign": np.sign(pred["controls"]),
+        },
+        index=pred.index,
+    )
+
+
+def timing_returns(predictions: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Monthly returns of each rule per strategy, on months where every rule is defined."""
+    out = {}
+    for name, pred in predictions.items():
+        pred = pred.dropna(subset=["realized", "full", "controls", "full_scale"])
+        out[name] = timing_weights(pred).mul(pred["realized"], axis=0)[list(TIMING_RULES)]
+    return out
+
+
 def timing_portfolio(predictions: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Equal budgets per factor. Positive predicted excess over its mean goes long."""
-    panel = pd.concat(predictions, names=["strategy", "month"])
-    realized = panel["realized"].unstack("strategy")
-    out = {"static": realized.mean(axis=1, skipna=False)}
-    for model in ("full", "controls"):
-        sign = np.sign(panel[model] - panel["mean"]).fillna(0).unstack("strategy")
-        out[model] = (sign * realized).mean(axis=1, skipna=False)
-    return pd.DataFrame(out).dropna()
+    """Pooled rule returns: equal budget per strategy, months where all strategies trade."""
+    per = timing_returns(predictions)
+    return pd.DataFrame(
+        {
+            rule: pd.DataFrame({k: v[rule] for k, v in per.items()}).mean(axis=1, skipna=False)
+            for rule in TIMING_RULES
+        }
+    ).dropna()
+
+
+def sharpe(r: pd.Series) -> float:
+    """Annualized Sharpe ratio of a monthly long-short (zero-cost) return series."""
+    return float(np.sqrt(12) * r.mean() / r.std()) if r.std() > 0 else np.nan
+
+
+def timing_summary(predictions: dict[str, pd.DataFrame], pooled: pd.DataFrame) -> pd.DataFrame:
+    """Annualized Sharpe ratio of every rule, per strategy and pooled (same months per row)."""
+    rows = [
+        {"strategy": name, "months": len(r), **{rule: sharpe(r[rule]) for rule in TIMING_RULES}}
+        for name, r in timing_returns(predictions).items()
+    ]
+    rows.append(
+        {
+            "strategy": "pooled",
+            "months": len(pooled),
+            **{rule: sharpe(pooled[rule]) for rule in TIMING_RULES},
+        }
+    )
+    return pd.DataFrame(rows)
 
 
 def plot_timing(timing: pd.DataFrame, figure_dir: Path = FIGURES_DIR) -> None:
@@ -267,7 +320,7 @@ def plot_timing(timing: pd.DataFrame, figure_dir: Path = FIGURES_DIR) -> None:
     plot_lines(
         wealth,
         figure_dir / "ext_factor_timing.png",
-        "Frozen factor-timing forecasts and static allocation",
+        "Frozen factor-timing rules and buy-and-hold",
         "Growth of one dollar",
         (1.0,),
     )

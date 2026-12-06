@@ -16,7 +16,7 @@ import pytest
 
 import paper_values as pv
 import tolerances as tol
-from replication_checks import table1_cell_ok, table2_cell_ok
+from replication_checks import dominant_leg, table1_cell_ok, table2_cell_ok
 from settings import config
 
 RESULTS = Path(config("OUTPUT_DIR")) / "results"
@@ -62,6 +62,19 @@ def test_table2(strategy, component, target):
     assert len(x) == 1 and x["estimate"].notna().all(), "strategy not computed"
     est = float(x["estimate"].iloc[0])
     assert table2_cell_ok(est, *target), f"ours {est:.4f} vs paper {target[0]:.4f} (t={target[1]})"
+
+
+@pytest.mark.parametrize("strategy", [s for s in pv.TABLE2_PAPER if s != "CRSP"])
+def test_table2_dominant_leg(strategy):
+    """The strategy's larger CAPM-alpha leg is the paper's (overnight vs intraday)."""
+    r = _results("table2_paper")
+    x = r[r.strategy == strategy].set_index("component")["estimate"]
+    assert {"overnight", "intraday"}.issubset(x.index), "strategy not computed"
+    paper = pv.TABLE2_PAPER[strategy]
+    expected = dominant_leg(paper["overnight"][0], paper["intraday"][0])
+    assert dominant_leg(x["overnight"], x["intraday"]) == expected, (
+        f"ours: overnight {x['overnight']:.4f}, intraday {x['intraday']:.4f}; paper: {expected}"
+    )
 
 
 @pytest.mark.parametrize("test_name", list(pv.FIG2_SIGNS))

@@ -93,14 +93,36 @@ def fit_forecast(
     return ols_nw(f["y"], f[["tow", *controls]], lags=lags)
 
 
+def expanding_mean_forecast(y: pd.Series, start) -> pd.Series:
+    """Historical-mean forecast of y_t: mean of y over [start, t-1] (Campbell-Thompson).
+
+    ``y`` must be on a regular monthly index. Missing months are skipped.
+
+    >>> y = pd.Series([1.0, 3.0, 5.0], index=pd.date_range("2000-01-31", periods=3, freq="ME"))
+    >>> expanding_mean_forecast(y, "2000-01-01").tolist()
+    [nan, 1.0, 2.0]
+    """
+    hist = y[y.index >= pd.Timestamp(start)]
+    return hist.expanding(min_periods=1).mean().shift(1).reindex(y.index)
+
+
 def forecast_comparison(
     frame: pd.DataFrame, fit: OLSResult, is_months: pd.Index, oos_months: pd.Index, lags: int
 ) -> pd.DataFrame:
-    """Compare frozen full and controls-only models fitted on identical months."""
+    """Frozen forecasts on ``oos_months`` with their benchmarks.
+
+    Columns: realized; full (frozen TugOfWar model); controls (frozen
+    controls-only model fitted on identical training months); mean (expanding
+    historical mean from the start of the training window, the
+    Campbell-Thompson benchmark); training_mean (fixed training-window mean);
+    full_scale (standard deviation of the full model's fitted values over the
+    training months, used to express forecasts as z-scores without look-ahead).
+    """
     cols = fit.params.drop("const").index.tolist()
     control_cols = [name for name in cols if name != "tow"]
     training = frame.reindex(is_months).dropna(subset=["y", *cols])
     restricted = ols_nw(training["y"], training[control_cols], lags=lags)
+    fitted = fit.params["const"] + training[cols] @ fit.params[cols]
     test = frame.reindex(oos_months)
     return pd.DataFrame(
         {
@@ -108,7 +130,9 @@ def forecast_comparison(
             "full": fit.params["const"] + test[cols] @ fit.params[cols],
             "controls": restricted.params["const"]
             + test[control_cols] @ restricted.params[control_cols],
-            "mean": training["y"].mean(),
+            "mean": expanding_mean_forecast(frame["y"], is_months.min()).reindex(oos_months),
+            "training_mean": training["y"].mean(),
+            "full_scale": fitted.std(),
         }
     )
 
@@ -122,19 +146,23 @@ def oos_evaluation(
 ) -> dict:
     """Frozen-coefficient OOS test (no refitting) on ``oos_months``.
 
-    Returns OOS R^2 versus the in-sample historical mean (Campbell-Thompson),
-    the Clark-West (2007) MSPE-adjusted statistic, and the OOS univariate
-    slope of r_{t+1} on TugOfWar_t with its Newey-West t-statistic.
+    Returns the Campbell-Thompson OOS R^2 against the expanding historical
+    mean (``oos_r2``), against the fixed training mean and against the
+    controls-only model, the Clark-West (2007) MSPE-adjusted statistic versus
+    the controls-only model, and the OOS univariate slope of r_{t+1} on
+    TugOfWar_t with its Newey-West t-statistic.
     """
     f = forecast_comparison(frame, fit, is_months, oos_months, lags).dropna()
-    err = (f[["full", "mean", "controls"]].sub(f["realized"], axis=0)) ** 2
+    err = (f[["full", "mean", "training_mean", "controls"]].sub(f["realized"], axis=0)) ** 2
     r2 = 1.0 - err["full"].sum() / err["mean"].sum()
+    training_r2 = 1.0 - err["full"].sum() / err["training_mean"].sum()
     control_r2 = 1.0 - err["full"].sum() / err["controls"].sum()
     cw = err["controls"] - err["full"] + (f["full"] - f["controls"]) ** 2
     cw_res = ols_nw(cw, None, lags=lags)
     uni = ols_nw(f["realized"], frame.loc[f.index, ["tow"]], lags=lags)
     return {
         "oos_r2": float(r2),
+        "oos_r2_vs_training_mean": float(training_r2),
         "oos_r2_vs_controls": float(control_r2),
         "cw_t": cw_res.alpha_t,
         "n_oos": len(f),

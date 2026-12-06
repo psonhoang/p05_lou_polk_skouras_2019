@@ -36,13 +36,20 @@ from return_decomposition import identity_error
 from settings import METHOD_PARAMS
 
 
-def row(check: str, value: float, threshold: str, passed: bool, note: str) -> dict:
-    """One validation result row."""
+def row(
+    check: str, value: float, threshold: str, passed: bool, note: str, binding: bool = True
+) -> dict:
+    """One validation result row.
+
+    Diagnostic rows (``binding=False``) are reported but do not count toward
+    the pass rate and are not asserted by the empirical tests.
+    """
     return {
         "check": check,
         "value": float(value),
         "threshold": threshold,
         "passed": bool(passed),
+        "binding": bool(binding),
         "interpretation": note,
     }
 
@@ -181,8 +188,33 @@ def filter_counts_by_year(panel: pd.DataFrame) -> pd.DataFrame:
     return out.drop(columns=["me_total", "me_kept"]).rename_axis("year").reset_index()
 
 
+def open_gaps(j: pd.DataFrame) -> tuple[float, float]:
+    """Median |log gap| of the CRSP open vs the TAQ opening print and vs the VWAP open.
+
+    The opening print (first regular trade at or after 9:30) is the binding
+    benchmark (pitch.md, spec V1). The 9:30-10:00 VWAP gap, which needs at
+    least 1,000 shares in the first half hour as in the paper, is a diagnostic
+    of how far our open is from the paper's. A frame without ``first_price``
+    (TAQ cached before the opening-print query existed) gives NaN.
+
+    >>> j = pd.DataFrame({"openprc": [10.0, 20.0], "first_price": [10.0, 20.2],
+    ...                   "vwap_first30": [10.5, 20.0], "shares_first30": [5000, 500]})
+    >>> [round(x, 4) for x in open_gaps(j)]
+    [0.005, 0.0488]
+    """
+    has_open = j["openprc"] > 0
+    if "first_price" in j:
+        first = j[has_open & (j["first_price"] > 0)]
+        first_gap = np.log(first["openprc"] / first["first_price"]).abs().median()
+    else:
+        first_gap = np.nan
+    vwap = j[has_open & (j["vwap_first30"] > 0) & (j["shares_first30"] >= 1000)]
+    vwap_gap = np.log(vwap["openprc"] / vwap["vwap_first30"]).abs().median()
+    return float(first_gap), float(vwap_gap)
+
+
 def check_taq(panel_years: list[int]) -> list[dict]:
-    """CRSP open vs TAQ 9:30-10:00 VWAP; TAQ vs CRSP share volume (sampled days)."""
+    """CRSP open vs TAQ opening print (and VWAP); TAQ vs CRSP share volume."""
     from pull_crsp import load_crsp_daily_year
     from pull_taq import load_taq_symbols
 
@@ -200,9 +232,7 @@ def check_taq(panel_years: list[int]) -> list[dict]:
     keys = ["date", "ticker"]
     eligible = len(crsp.drop_duplicates(keys))
     matched = len(j.drop_duplicates(keys))
-    usable = j[(j["openprc"] > 0) & (j["vwap_first30"] > 0) & (j["shares_first30"] >= 1000)]
-    gap = np.log(usable["openprc"] / usable["vwap_first30"]).abs()
-    med = gap.median()
+    first_gap, vwap_gap = open_gaps(j)
     nyse = j[(j["primaryexch"] == "N") & (j["vol"] > 0)]
     ratio_ok = (nyse["shares_total"] / nyse["vol"] - 1).abs() <= tol.VAL_TAQ_VOLUME_RATIO_TOL
     share = ratio_ok.mean()
@@ -213,13 +243,24 @@ def check_taq(panel_years: list[int]) -> list[dict]:
             "coverage diagnostic",
             bool(matched),
             f"{matched:,} of {eligible:,} CRSP ticker-days matched.",
+            binding=False,
+        ),
+        row(
+            "CRSP open vs TAQ opening print, median abs log gap",
+            first_gap,
+            f"<= {tol.VAL_TAQ_OPEN_MEDIAN_GAP}",
+            first_gap <= tol.VAL_TAQ_OPEN_MEDIAN_GAP,
+            "Checks that CRSP's open records the same opening trade as TAQ."
+            if np.isfinite(first_gap)
+            else "Cached TAQ symbols predate the opening-print query; re-run pull_taq.",
         ),
         row(
             "CRSP open vs TAQ 9:30-10:00 VWAP, median abs log gap",
-            med,
-            f"<= {tol.VAL_TAQ_OPEN_MEDIAN_GAP}",
-            med <= tol.VAL_TAQ_OPEN_MEDIAN_GAP,
+            vwap_gap,
+            "diagnostic (paper's open definition)",
+            True,
             "Size of the difference between our open and the paper's; drives replication gaps.",
+            binding=False,
         ),
         row(
             "TAQ vs CRSP daily share volume (NYSE), share within 5%",
@@ -319,6 +360,7 @@ def main() -> None:
     by_year.to_parquet(RESULTS_DIR / "validation_by_year.parquet", index=False)
 
     show = checks.assign(passed=checks["passed"].map({True: "yes", False: "NO"}))
+    show.loc[~checks["binding"], "passed"] = "diagnostic"
     (TABLES_DIR / "validation_checks.tex").write_text(
         generic_latex(show[["check", "value", "threshold", "passed"]], "{:.4f}")
     )

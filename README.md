@@ -143,7 +143,9 @@ data become usable at the end of June after the fiscal year (no look-ahead).
    (the paper uses daily strategy returns). Characteristic-spread and short-interest controls
    are omitted.
 5. **CRSP CIZ and delistings.** The return pull keeps CIZ delisting rows,
-   including events with inactive trade flags. A marked exit has no intraday
+   including events with inactive trade flags. Securities with no regular
+   common-stock day in the pull (delisting rows of ETFs, ADRs and other
+   non-common securities) are dropped when the monthly panel is built. A marked exit has no intraday
    leg or next-month formation weight. The daily CIZ return is used once.
    The portfolio universe is formed before joining the next month's outcomes,
    so missing holding returns cannot change the formation breakpoints.
@@ -163,6 +165,20 @@ The audit retained the original comparison tolerances in `src/tolerances.py`.
 Empirical discrepancies are recorded in `_output/pytest_empirical.xml` and in
 the report. They do not stop the build.
 
+### Criterion changes after first results (2026-12-06, peer review)
+
+No tolerance value changed. These changes restore or add criteria from
+`context/pitch.md`, or correct a benchmark definition. The original criterion
+is kept next to each new one.
+
+| Check | Original (first run) | Now | Reason |
+|---|---|---|---|
+| Open-price validation | CRSP open vs TAQ 9:30–10:00 VWAP, median gap ≤ 0.5% | CRSP open vs TAQ **opening print** (first regular trade at or after 9:30), median gap ≤ 0.5%. The VWAP gap is still reported as a non-binding diagnostic. | The pitch specifies the opening print. A 30-minute VWAP is not the same price, so the old check measured the definitional gap rather than CRSP data quality. Needs a TAQ re-pull (`first_price` column). |
+| Validation pass rate | Every row counted | Only `binding` rows counted (the TAQ match-coverage and VWAP-gap rows are diagnostics) | Diagnostic rows passed automatically and inflated the pass rate. |
+| Table 2 | Per-cell side and 2-SE band | Same cells, **plus** one binding row per strategy: the larger CAPM-alpha leg matches the paper's | The pitch requires each strategy to fall on the same side (overnight vs intraday) as the paper. Stricter than before. |
+| OOS R² (extension) | vs the fixed 1993–2013 training mean | vs the **expanding historical mean** (Campbell–Thompson). The training-mean R² is still reported as `oos_r2_vs_training_mean`. | Campbell–Thompson's benchmark is the mean known at each forecast date. |
+| Timing portfolio (extension) | Equal-budget pooled sleeve, long when the forecast exceeds the training mean | Per strategy and pooled: sign of the forecast, clipped z-score (forecast / training-window s.d. of fitted values, in [−1, 1]), and buy-and-hold. The controls-only sign rule is kept for comparison. | Spec §8.4. The old rule shorted factors whose forecast premium was positive but below average. |
+
 ## Extension
 
 > **Status: PROVISIONAL.** The course grades the extension against this section *as agreed
@@ -175,10 +191,11 @@ Proposed in `context/pitch.md`:
    every strategy, 1993 to present (`_output/factor_library.csv`). These are aggregated
    portfolio returns; confirm with the instructor that publishing them is allowed.
 2. **Out-of-sample TugOfWar test.** Fit Eq. (1) / Table 5 on 1993-2013, freeze the
-   coefficients, and forecast 2014-2025. Report the OOS R² against the in-sample mean
-   and a controls-only prediction, with Clark–West inference against the
-   controls-only model. The gross timing portfolio compares both models with a
-   static allocation on paired months.
+   coefficients, and forecast 2014-2025. Report the OOS R² against the expanding
+   historical mean (Campbell–Thompson), the training mean and a controls-only
+   prediction, with Clark–West inference against the controls-only model. Timing
+   portfolios (sign and clipped z-score of the forecast) are compared with
+   buy-and-hold per strategy and pooled, on the same months.
 3. **Regime tests.** Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope after
    the October 2019 zero-commission change and during 2020–21, alongside a
    comparison of half-hour volume profiles by regime. These are descriptive comparisons.

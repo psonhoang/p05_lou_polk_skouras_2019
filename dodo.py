@@ -416,6 +416,7 @@ def task_extension():
             RESULTS / "ext_table5_insample.parquet",
             RESULTS / "ext_joint_tests.parquet",
             RESULTS / "ext_timing.parquet",
+            RESULTS / "ext_timing_sharpe.parquet",
             RESULTS / "ext_regime_alphas.parquet",
             RESULTS / "ext_regime_shift.parquet",
             RESULTS / "ext_regime_tow.parquet",

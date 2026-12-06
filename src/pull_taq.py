@@ -10,9 +10,11 @@ tickers of CRSP common stocks trading that day:
    The 9:30 window includes the opening auction; prints stamped 16:00:00 up to
    16:00 + TAQ_CLOSE_GRACE_SECONDS (closing-auction reports) go to the 15:30
    window, matching the paper's Fig. 1 caption.
-2. Symbol query: per symbol, the 9:30-10:00 VWAP (the paper's open price),
-   first-half-hour share volume, and total share volume. Used to validate
-   CRSP opens against the paper's definition and TAQ volume against CRSP.
+2. Symbol query: per symbol, the first regular print at or after 9:30, the
+   9:30-10:00 VWAP (the paper's open price), first-half-hour share volume, and
+   total share volume. Used to validate CRSP opens against the TAQ opening
+   print, to measure the gap to the paper's VWAP open, and to check TAQ
+   volume against CRSP.
    Run on the first selected trading day of each calendar quarter.
 
 Sampling: TAQ_DAYS_PER_MONTH days per month drawn without replacement from
@@ -107,12 +109,18 @@ def bucket_sql(table: str, c: dict, grace_seconds: int, small: float, large: flo
 
 
 def symbol_sql(table: str, c: dict, grace_seconds: int) -> str:
-    """SQL for per-symbol first-half-hour VWAP and share volumes."""
+    """SQL for per-symbol opening print, first-half-hour VWAP and share volumes.
+
+    ``first_price`` is the first regular print at or after 9:30, the benchmark
+    for the CRSP-open validation check (pitch.md). Prints with the same
+    timestamp are ordered by price so the choice is deterministic.
+    """
     suffix = f"AND {c['suffix']} IS NULL" if c["suffix"] else ""
     secs = f"EXTRACT(EPOCH FROM {c['time']})"
     first = f"{secs} < {OPEN_SECONDS + 1800}"
     return f"""
         SELECT {c["sym"]} AS symbol,
+               (ARRAY_AGG({c["price"]} ORDER BY {c["time"]}, {c["price"]}))[1] AS first_price,
                SUM(CASE WHEN {first} THEN {c["price"]} * {c["size"]} END)
                  / NULLIF(SUM(CASE WHEN {first} THEN {c["size"]} END), 0) AS vwap_first30,
                SUM(CASE WHEN {first} THEN {c["size"]} ELSE 0 END) AS shares_first30,

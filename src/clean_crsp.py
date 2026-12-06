@@ -94,6 +94,21 @@ def clean_daily_year(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return out, log
 
 
+def drop_delisting_only(panel: pd.DataFrame, regular_permnos: set[int]) -> pd.DataFrame:
+    """Keep securities that have at least one regular (non-delisting) day in the pull.
+
+    The pull keeps every CIZ delisting row, even when other filters fail on
+    that day (README, CRSP CIZ and delistings), so the delisting rows of
+    non-common securities (ETFs, ADRs, units) also arrive. They have no
+    common-stock history, so they are dropped here.
+
+    >>> p = pd.DataFrame({"permno": [1, 1, 2], "ret": [0.1, -0.5, -0.3]})
+    >>> drop_delisting_only(p, {1})["permno"].tolist()
+    [1, 1]
+    """
+    return panel[panel["permno"].isin(regular_permnos)]
+
+
 def monthly_from_components(comp: pd.DataFrame) -> pd.DataFrame:
     """Compound to months and attach last-trading-day formation variables."""
     m = compound_to_monthly(comp)
@@ -114,8 +129,10 @@ def main() -> None:
     """Clean every cached year, then build the monthly panel."""
     COMP_DIR.mkdir(parents=True, exist_ok=True)
     monthly, logs, exch_logs = [], [], []
+    regular_permnos: set[int] = set()
     for year in daily_years():
         comp, log = clean_daily_year(load_crsp_daily_year(year))
+        regular_permnos.update(comp.loc[~comp["is_delist"], "permno"].astype(int))
         comp.to_parquet(components_path(year), index=False)
         monthly.append(monthly_from_components(comp))
         exchange = comp[comp["prc"].ge(config("MIN_PRICE"))].groupby("primaryexch")["open_missing"]
@@ -125,6 +142,9 @@ def main() -> None:
         logs.append({"year": year, **log})
         print(year, log)
     panel = pd.concat(monthly, ignore_index=True)
+    n_before = panel["permno"].nunique()
+    panel = drop_delisting_only(panel, regular_permnos)
+    print(f"dropped {n_before - panel['permno'].nunique():,} delisting-only securities")
     if not CIZ_DAILY_INCLUDES_DELISTING:
         d = load_crsp_delistings()
         d["month"] = d["date"].dt.to_period("M").dt.to_timestamp("M")

@@ -10,7 +10,14 @@ from synthetic import synthetic_factors, synthetic_monthly_panel
 
 import paper_values as pv
 import tolerances as tol
-from replication_checks import figure2_checks, table1_checks, table2_checks, volume_checks
+from replication_checks import (
+    dominant_leg,
+    figure2_checks,
+    table1_checks,
+    table2_checks,
+    volume_checks,
+)
+from strategies import OVERNIGHT_STRATEGIES
 from tugofwar_cli import load_library
 from tugofwar_cli import main as monitor_main
 from validation import coverage_by_year, filter_counts_by_year
@@ -115,6 +122,33 @@ def test_table2_checks_flag_missing_strategy():
     assert rows["MOM overnight"]["passed"]
     assert not rows["SUE overnight"]["passed"]
     assert "not computed" in rows["SUE overnight"]["criterion"]
+    assert rows["MOM dominant leg"]["passed"]
+    assert not rows["SUE dominant leg"]["passed"]
+
+
+def test_table2_dominant_legs_agree_with_paper_classification():
+    """Transcribed alphas imply the paper's overnight/intraday labels (Table 2 text)."""
+    derived = {
+        s: dominant_leg(c["overnight"][0], c["intraday"][0])
+        for s, c in pv.TABLE2_PAPER.items()
+        if s != "CRSP"
+    }
+    assert {s for s, leg in derived.items() if leg == "overnight"} == OVERNIGHT_STRATEGIES
+
+
+def test_table2_dominant_check_catches_swapped_legs_within_se_band():
+    """ME legs inside both 2-SE bands but with overnight > intraday fail the dominant check."""
+    res = pd.DataFrame(
+        [
+            {"strategy": "ME", "component": "overnight", "estimate": 0.0035, "tstat": 2.0},
+            {"strategy": "ME", "component": "intraday", "estimate": 0.0025, "tstat": 1.0},
+        ]
+    )
+    rows = {r["item"]: r for r in table2_checks(res)}
+    assert rows["ME overnight"]["passed"] and rows["ME intraday"]["passed"]
+    assert not rows["ME dominant leg"]["passed"]
+    assert rows["ME dominant leg"]["criterion"] == "intraday leg dominates"
+    assert "CRSP dominant leg" not in rows
 
 
 def test_figure2_and_volume_checks():
