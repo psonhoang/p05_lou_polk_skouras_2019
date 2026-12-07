@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-03T02:55:19+00:00" title="2026-12-03 02:55 UTC">2026-12-03</time></p>
+<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-07T15:26:13+00:00" title="2026-12-07 15:26 UTC">2026-12-07</time></p>
 ```
 
 
@@ -107,7 +107,7 @@ cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_post.md
 | Maintainer                      | FINM 32800 Group p05               |
 | Contributors                    | Group p05 (see README) |
 | Repository                     | https://github.com/psonhoang/p05_lou_polk_skouras_2019                  |
-| Date of Last Code Update        | 2026-12-03 02:55:19 UTC           |
+| Date of Last Code Update        | 2026-12-07 15:26:13 UTC           |
 | OS Compatibility                | Windows, Linux, macOS |
 | Linked Dataframes               |  [psonhoang/p05_lou_polk_skouras_2019:case_study_daily](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_daily.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:case_study_summary](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_summary.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:ccm_link](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/ccm_link.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:clean_compustat_characteristics](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_compustat_characteristics.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:clean_crsp_daily](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_daily.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:clean_crsp_monthly](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_monthly.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:clean_ibes_sue](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_ibes_sue.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:compustat_funda](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/compustat_funda.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:crsp_daily](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_daily.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:crsp_delist](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_delist.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:crsp_monthly](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_monthly.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:delisting_coverage](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/delisting_coverage.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:exchange_open_coverage](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/exchange_open_coverage.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:factor_library](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_library.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:factor_monitor](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_monitor.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:factor_timing](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_timing.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:figure2_full](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_full.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:figure2_series](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_series.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:figure2_tstats](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_tstats.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:french_ff3_daily](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_daily.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:french_ff3_monthly](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_monthly.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:french_me_deciles](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/french_me_deciles.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:french_mom_deciles](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/french_mom_deciles.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:french_umd_daily](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/french_umd_daily.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:ibes_actuals](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_actuals.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:ibes_consensus](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_consensus.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:ibes_link](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_link.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:oos_forecasts](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/oos_forecasts.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:replication_misses](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_misses.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:replication_scorecard](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_scorecard.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:stock_characteristics](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/stock_characteristics.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:strategy_series](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/strategy_series.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:table1_paper](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_paper.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:table1_post](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_post.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:table1_series_full](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_series_full.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:table2_paper](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_paper.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:table2_post](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_post.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:taq_buckets](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_buckets.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:taq_sample_manifest](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_sample_manifest.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:taq_symbols](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_symbols.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:trade_size_modern](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/trade_size_modern.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:update_verdicts](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/update_verdicts.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:validation_checks](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/validation_checks.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:volume_coverage](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_coverage.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:volume_regimes](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_regimes.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:volume_shares_paper](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_paper.md)<br>  [psonhoang/p05_lou_polk_skouras_2019:volume_shares_post](cb/dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_post.md)<br>  |
 
@@ -158,6 +158,10 @@ and run time depend on subscription coverage and network throughput.
 `doit list` shows every task; `doit <task>` runs one with its prerequisites. The first full
 run pulls about 35 years of CRSP daily data (by year, cached) and 534 sampled TAQ days at the default date settings
 aggregated inside WRDS. Expect several hours on a laptop. Later runs only redo what changed.
+
+The TAQ step reconnects and retries a day when the WRDS connection drops. If WRDS
+stays unreachable it stops and lists the missing days in `_data/taq_pull_errors.csv`;
+run `doit` again and it resumes from the days already downloaded.
 
 **Run `doit inspect_wrds` first** and read `_output/wrds_schema_report.md`. Every WRDS
 table and column name lives in `src/wrds_sources.py`. Names marked `VERIFY` were written from
@@ -283,29 +287,66 @@ the report. They do not stop the build.
 
 ## Extension
 
-> **Status: PROVISIONAL.** The course grades the extension against this section *as agreed
-> with the instructor at the consultation*. Replace this paragraph with the agreed scope and
-> its date before submission.
+**Agreed with the instructor at the consultation on November 13, 2026.** The proposal is
+`context/pitch.md` (November 11, 2026). "Changes from the pitch" below lists every
+departure from it.
 
-Proposed in `context/pitch.md`:
+**What we built: a tug-of-war factor library and monitor.** Ken French publishes
+close-to-close factors only, and the paper's evidence stops in 2013. The extension
+publishes each factor's overnight and intraday legs, tests the paper's TugOfWar signal on
+data it never saw, and checks whether zero commissions changed which leg earns the premium.
 
-1. **Factor library.** Monthly close-to-close, overnight and intraday long-short returns of
-   every strategy, 1993 to present (`_output/factor_library.csv`). These are aggregated
-   portfolio returns; confirm with the instructor that publishing them is allowed.
+1. **Factor library.** Monthly close-to-close, overnight and intraday long-short returns
+   (and their cross term) for every Table 2 strategy with at least 60 months of data, plus
+   the two Table 1 hedge portfolios (`ON_REV`, `ID_REV`), 1993 to `END_DATE`. Output:
+   `_output/factor_library.csv`, registered in ChartBook as `factor_library`. It updates
+   when `END_DATE` changes and `doit` reruns. These are aggregated portfolio returns, with
+   no firm-level data.
 2. **Out-of-sample TugOfWar test.** Fit Eq. (1) / Table 5 on 1993-2013, freeze the
-   coefficients, and forecast 2014-2025. Report the OOS R² against the in-sample mean
-   and a controls-only prediction, with Clark–West inference against the
-   controls-only model. The gross timing portfolio compares both models with a
-   static allocation on paired months.
-3. **Regime tests.** Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope after
-   the October 2019 zero-commission change and during 2020–21, alongside a
-   comparison of half-hour volume profiles by regime. These are descriptive comparisons.
-4. **Monitor.** A ChartBook page with each factor's latest TugOfWar reading and whether it is
-   currently overnight- or intraday-driven using paired 60-month CAPM alphas.
+   coefficients, and forecast 2014-2025 while the EWMAs keep updating. Report the OOS R²
+   against the in-sample mean and a controls-only prediction, with Clark–West inference
+   against the controls-only model. The gross timing portfolio compares both models with
+   a static allocation on paired months.
+3. **Regime tests.** Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope
+   after the October 2019 zero-commission change and during 2020–21, alongside half-hour
+   volume profiles by regime. These are descriptive comparisons.
+4. **Monitor.** A ChartBook page and report table with each factor's latest TugOfWar
+   reading and whether it is currently overnight- or intraday-driven, using paired
+   60-month CAPM alphas, shown next to the paper's classification.
 
-Who would use it: factor PMs and execution traders deciding whether to trade at the open or
-the close; researchers testing anomalies with the decomposition already done.
+**Changes from the pitch.**
 
+* **Volume profiles by regime start in October 2003**, when our Daily TAQ access begins,
+  not 1993. They use `TAQ_DAYS_PER_MONTH` sampled days per month.
+* **OOS benchmarks and timing rule.** The pitch names "OOS R²" and "the return of a
+  strategy-timing portfolio" without defining them. We use the 1993–2013 mean and a
+  controls-only model as benchmarks, and time each factor by the sign of its forecast
+  relative to the 1993–2013 mean.
+* **Additions not in the pitch:** the Table 1 hedge portfolios in the library, a
+  `tugofwar-monitor` command-line tool, a public-data fallback, and a January–February
+  2021 retail case study (all below).
+
+**Who would use it.** Factor PMs and execution traders who rebalance at the open or the
+close, to see which leg each factor earns today. Quant researchers who want an anomaly's
+overnight/intraday split with the paper's filters and Newey-West t-statistics applied.
+Academics studying clienteles or retail flow, who can use the factor legs the way they use
+Ken French's library.
+
+**How it is tested.** Synthetic-data tests in CI cover the TugOfWar sign convention, an
+OOS R² that is positive when a real signal is planted, the regime interaction (no false
+change detected), the monitor snapshot, the factor library's month alignment, the
+command-line tool, and the generated report statistics
+(`tests/test_exhibits_synthetic.py`, `tests/test_paper_values_and_checks.py`,
+`tests/test_data_handling.py`). Per the pitch, the extension's pass criterion is that the
+OOS test runs end to end and its result is reported whatever its sign.
+
+**Where it stops being reliable.**
+
+* The post-October 2019 window is about six years, so regime tests have little power.
+* Coefficients are frozen at their 1993–2013 values by design. If the relation drifts,
+  forecasts and timing weights drift with it.
+* Timing returns are gross of trading costs.
+* The monitor is only as current as the last `doit` run.
 
 ### Use the factor toolkit
 

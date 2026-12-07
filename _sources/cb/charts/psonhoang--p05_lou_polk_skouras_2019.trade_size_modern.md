@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:41"
+date: "2026-12-07 11:12:16"
 tags: "taq_buckets, taq_sample_manifest"
 category: "Taq, Update"
 ---
@@ -9,7 +9,7 @@ Daily TAQ trade-size profiles in the covered modern sample.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:41+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:41+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:16+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:15+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/trade_size_modern`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/trade_size_modern.html`                                                                 |
-| Content                        | `sha256:add561cda17016d7462ad944d5bd5d377e1cc99f93fa6c80aafef6d68c3aa511` · 8,319 bytes                                                               |
+| Content                        | `sha256:5c604c1d0b8a45e1a55d6e4bd379ab40965855bd3daed6bf8e85d38480944d15` · 8,319 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

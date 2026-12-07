@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:48"
+date: "2026-12-07 11:12:20"
 tags: "case_study_daily"
 category: "Case Study"
 ---
@@ -9,7 +9,7 @@ Market-only cumulative overnight and intraday return paths. Stock-level results 
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:48+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:48+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:20+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:20+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/case_study`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/case_study.html`                                                                 |
-| Content                        | `sha256:95e97afe3df494dc92b5db8fdbaed2c9f53c2f8d45775dc7efdbf1da467c1eb1` · 160,588 bytes                                                               |
+| Content                        | `sha256:4929ea672895bdbbd35c868ff9fe087da8d17eb26c78158448c8ae508bc80783` · 160,588 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

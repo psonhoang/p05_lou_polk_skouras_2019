@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:44"
+date: "2026-12-07 11:12:18"
 tags: "strategy_series, table1_series_full"
 category: "Extension"
 ---
@@ -9,7 +9,7 @@ Standardized TugOfWar (Eq. 1) through time, with the October 2019 zero-commissio
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:44+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:42+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:18+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:17+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -43,7 +43,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/tugofwar_history`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/ext_tugofwar_history.html`                                                                 |
-| Content                        | `sha256:b494bad27c679f06f4717a14d73dde1478c43d366514f23bd4d715203fbb6016` · 219,015 bytes                                                               |
+| Content                        | `sha256:c4e01c798d09d0b44d86e07acdb2761bd9234ef0b04db2e59ebf1472220a5d05` · 219,015 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

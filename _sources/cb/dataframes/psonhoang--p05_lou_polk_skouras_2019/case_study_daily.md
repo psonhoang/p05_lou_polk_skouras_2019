@@ -23,7 +23,7 @@ Aggregated results only; confirm redistribution with the instructor before publi
 ## DataFrame Glimpse
 
 ```text
-No parquet file in build_main/: a folder is shown by its parquet parts, and this one has none yet.
+No parquet file in doit-build/: a folder is shown by its parquet parts, and this one has none yet.
 ```
 
 

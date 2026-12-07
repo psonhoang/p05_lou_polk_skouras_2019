@@ -23,7 +23,7 @@ Licensed vendor data: row-level data must not be redistributed or committed to G
 ## DataFrame Glimpse
 
 ```text
-No parquet file in build_main/: a folder is shown by its parquet parts, and this one has none yet.
+No parquet file in doit-build/: a folder is shown by its parquet parts, and this one has none yet.
 ```
 
 

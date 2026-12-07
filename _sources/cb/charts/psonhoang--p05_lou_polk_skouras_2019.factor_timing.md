@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:43"
+date: "2026-12-07 11:12:17"
 tags: "factor_library, oos_forecasts"
 category: "Extension, Forecasting"
 ---
@@ -9,7 +9,7 @@ Compounded gross returns of frozen forecasts against a static allocation.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:43+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:42+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:17+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:17+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/factor_timing`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/ext_factor_timing.html`                                                                 |
-| Content                        | `sha256:d93ee05c1e82a453186350ce6bab9f0a49543847c4334005d572359d7740792d` · 27,676 bytes                                                               |
+| Content                        | `sha256:6b94efa0dfbdb7137d86c0d360391ba1d61440d6294bc5017c4ff99def4b11d4` · 27,676 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

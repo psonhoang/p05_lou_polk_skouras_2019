@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:15"
+date: "2026-12-07 11:11:48"
 tags: "figure2_series, french_ff3_monthly"
 category: "Persistence"
 ---
@@ -9,7 +9,7 @@ Event-month t-statistics for the entire covered holding window.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:15+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:15+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:11:48+00:00" title="2026-12-07 17:11 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:11:48+00:00" title="2026-12-07 17:11 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/figure2_full`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/figure2_full.html`                                                                 |
-| Content                        | `sha256:00110f9944dec78eca75d6aa17d8d36b567c4e9d8a24d23ffd73e3b4be97f10f` · 11,617 bytes                                                               |
+| Content                        | `sha256:efe0aca2d062197797bd2183e4f21a6c2c94416c209f4a708e4f7f91f1a1c349` · 11,617 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

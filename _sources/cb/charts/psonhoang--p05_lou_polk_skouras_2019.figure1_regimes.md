@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:41"
+date: "2026-12-07 11:12:15"
 tags: "taq_buckets, taq_sample_manifest"
 category: "Update, Taq"
 ---
@@ -9,7 +9,7 @@ Compare the pre-October 2019, post-October 2019, and 2020–21 profiles.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:41+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:41+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:15+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:15+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/figure1_regimes`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/figure1_regimes.html`                                                                 |
-| Content                        | `sha256:edc16ad86bbe1149368585b374ebbaf68f32534ec92bf52476f146326ba9f342` · 8,602 bytes                                                               |
+| Content                        | `sha256:00ff73dbccbc6512f7cabd6418c76f40c6bdc1d05f1ba597a3866cce7c08718f` · 8,602 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

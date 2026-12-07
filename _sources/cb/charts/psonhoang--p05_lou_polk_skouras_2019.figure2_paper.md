@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:13"
+date: "2026-12-07 11:11:47"
 tags: "figure2_series, french_ff3_monthly"
 category: "Replication"
 ---
@@ -9,7 +9,7 @@ t-statistics of the four overnight/intraday tests at lags 1-60 months.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:13+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:13+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:11:47+00:00" title="2026-12-07 17:11 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:11:46+00:00" title="2026-12-07 17:11 UTC">2026-12-07</time></p>
 ```
 
 
@@ -43,7 +43,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/figure2_paper`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/figure2_paper.html`                                                                 |
-| Content                        | `sha256:c58ad1a9494a3e0264361e42803e7c6197d9119a57d62cc86badc054916545b3` · 11,537 bytes                                                               |
+| Content                        | `sha256:417d9fc2d7204821a125bb369b5c0525b56afec872321f8167fae6f31653d806` · 11,537 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

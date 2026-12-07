@@ -1,6 +1,6 @@
 {
   "schema": "chartbook/index/v1",
-  "generated_at": "2026-12-07T14:40:30Z",
+  "generated_at": "2026-12-07T17:12:57Z",
   "generator": {
     "name": "chartbook",
     "version": "0.5.1"
@@ -93,7 +93,7 @@
       ],
       "docs": {
         "path": "./README.md",
-        "content_hash": "sha256:d5a79c68bd9387a69027dbba8552f2e15eae397bdeb767e2265684f5721a22c6"
+        "content_hash": "sha256:5fbc2ed04ff97927d33c406203364b927f19d5ce91fe22bce21d46308cd398a1"
       },
       "site_dir": {
         "path": "docs_src/site"
@@ -106,7 +106,7 @@
         "project_overview/lineage.md",
         "project_overview/methodology.md"
       ],
-      "code_changed_at": "2026-12-03T02:55:19Z"
+      "code_changed_at": "2026-12-07T15:26:13Z"
     },
     {
       "kind": "Dataframe",
@@ -160,7 +160,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/case_study_summary.parquet",
-        "modified_at": "2026-12-07T14:37:48Z"
+        "modified_at": "2026-12-07T17:12:20Z"
       },
       "content_hash": "sha256:899630bbb50c311be9c522013a5d1ae67c6ccc2578f8b21a3543c5ba2094e4e5",
       "size_bytes": 3626,
@@ -604,7 +604,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/delisting_coverage.parquet",
-        "modified_at": "2026-12-07T14:37:58Z"
+        "modified_at": "2026-12-07T17:12:28Z"
       },
       "content_hash": "sha256:6a480af9327e94e0318157aeaa059b762b55b1cb41c5b611d43f46c6e00ceca6",
       "size_bytes": 3023,
@@ -708,7 +708,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/exchange_open_coverage.parquet",
-        "modified_at": "2026-12-07T14:37:58Z"
+        "modified_at": "2026-12-07T17:12:28Z"
       },
       "content_hash": "sha256:bd95972f329263ca13d6d8c3a6f939b16ee17a5273d6ff3d142db0eb459f635b",
       "size_bytes": 5796,
@@ -849,7 +849,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/factor_library.parquet",
-        "modified_at": "2026-12-07T14:37:42Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
       "content_hash": "sha256:06b730f8bb8481e1fad566b82f377647634db89415f5fceba49f9a9a1a8b6977",
       "size_bytes": 237486,
@@ -1006,7 +1006,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/ext_monitor.parquet",
-        "modified_at": "2026-12-07T14:37:44Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
       "content_hash": "sha256:bf9f775b442d503f6a6bb0a8c349e968606a0704f99d3b818e82aa6419f8b589",
       "size_bytes": 6421,
@@ -1224,7 +1224,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/ext_timing.parquet",
-        "modified_at": "2026-12-07T14:37:42Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
       "content_hash": "sha256:023b2e9bf5d55235990c8c2ef5f804f99b2d003ab776f6ba7c862ad16cf8342e",
       "size_bytes": 8384,
@@ -1337,7 +1337,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/figure2_full.parquet",
-        "modified_at": "2026-12-07T14:37:15Z"
+        "modified_at": "2026-12-07T17:11:48Z"
       },
       "content_hash": "sha256:8de667423d282084753da4cb32ba28f21b7885783de86dce59c7305e1d332f2c",
       "size_bytes": 13773,
@@ -1555,7 +1555,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/figure2_series.parquet",
-        "modified_at": "2026-12-07T14:37:11Z"
+        "modified_at": "2026-12-07T17:11:44Z"
       },
       "content_hash": "sha256:2c5e302162c69448015c80011fece7388384f4ebb36843c06240fa8409088e94",
       "size_bytes": 935159,
@@ -1673,7 +1673,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/figure2_paper.parquet",
-        "modified_at": "2026-12-07T14:37:13Z"
+        "modified_at": "2026-12-07T17:11:46Z"
       },
       "content_hash": "sha256:2990ac05246bc049968df2329baa660692439fb5ce3bb8cca848948644558b1d",
       "size_bytes": 13773,
@@ -1893,7 +1893,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/french_ff3_daily.parquet",
-        "modified_at": "2026-12-07T14:40:22Z"
+        "modified_at": "2026-12-07T15:56:14Z"
       },
       "content_hash": "sha256:24109007fe75a2922e78a26d963faf0e0d98e792b8a015074ad9a5cd1f976d44",
       "size_bytes": 357726,
@@ -2025,7 +2025,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/french_ff3_monthly.parquet",
-        "modified_at": "2026-12-07T14:40:22Z"
+        "modified_at": "2026-12-07T15:56:14Z"
       },
       "content_hash": "sha256:613ed90799a5aa057333ecba1078f02d50d0aefd4321a69beddb498ea1286ddc",
       "size_bytes": 33948,
@@ -2157,7 +2157,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/french_me_deciles.parquet",
-        "modified_at": "2026-12-07T14:40:22Z"
+        "modified_at": "2026-12-07T15:56:15Z"
       },
       "content_hash": "sha256:68733ac11f451aed95f56f2cad83c8382ce5a978367bc895df5c9b2b07142c24",
       "size_bytes": 147885,
@@ -2409,7 +2409,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/french_mom_deciles.parquet",
-        "modified_at": "2026-12-07T14:40:22Z"
+        "modified_at": "2026-12-07T15:56:16Z"
       },
       "content_hash": "sha256:4e5c7eb338e67e1851d9375a3b74019df5e2487a2810b36a50f4d7fe05553288",
       "size_bytes": 85589,
@@ -2505,7 +2505,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/french_umd_daily.parquet",
-        "modified_at": "2026-12-07T14:40:22Z"
+        "modified_at": "2026-12-07T15:56:14Z"
       },
       "content_hash": "sha256:a9540bf6779f39b64d442edff27b61d41e07d036c4da4461e82caa8f864c5bbc",
       "size_bytes": 280949,
@@ -2676,7 +2676,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/ext_oos.parquet",
-        "modified_at": "2026-12-07T14:37:44Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
       "content_hash": "sha256:36f9147b34492a82c5fcccbf4619a714c1ba041549e6b9ed2a3577256cd25a5d",
       "size_bytes": 5166,
@@ -2856,7 +2856,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/replication_misses.parquet",
-        "modified_at": "2026-12-07T14:38:06Z"
+        "modified_at": "2026-12-07T17:12:35Z"
       },
       "content_hash": "sha256:e8c1e84a8ac352e82d9bb9c9199d426dcfd7496ba57d40c85bb04e2e6ade1633",
       "size_bytes": 6755,
@@ -3094,7 +3094,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/replication_checks.parquet",
-        "modified_at": "2026-12-07T14:38:06Z"
+        "modified_at": "2026-12-07T17:12:35Z"
       },
       "content_hash": "sha256:6c953d02b4aa0e1851fae8d0ce667d72586ea6486daa2d7bd96e1d419c46a60a",
       "size_bytes": 9269,
@@ -3375,7 +3375,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/strategy_series.parquet",
-        "modified_at": "2026-12-07T14:37:34Z"
+        "modified_at": "2026-12-07T17:12:08Z"
       },
       "content_hash": "sha256:df2a9c96c958757ed26603b487da82e867ae02b140f3141d51dc973930c1c0db",
       "size_bytes": 176260,
@@ -3511,7 +3511,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/table1_paper.parquet",
-        "modified_at": "2026-12-07T14:36:39Z"
+        "modified_at": "2026-12-07T17:11:10Z"
       },
       "content_hash": "sha256:ce6d42ad0cfbd98b91bb60eb4c9f36fb8c887ecefb0d1f6d31993cfd8dace511",
       "size_bytes": 4971,
@@ -3693,7 +3693,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/table1_post.parquet",
-        "modified_at": "2026-12-07T14:36:47Z"
+        "modified_at": "2026-12-07T17:11:19Z"
       },
       "content_hash": "sha256:a94149a003787d5cf548ffccf8609b3cc82291b978e85fcbda234b7aa7d886be",
       "size_bytes": 4971,
@@ -3873,7 +3873,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/table1_series_full.parquet",
-        "modified_at": "2026-12-07T14:36:43Z"
+        "modified_at": "2026-12-07T17:11:14Z"
       },
       "content_hash": "sha256:e8f5aacf18504b053e5d567da5ef6d29e5c76daeac6b0a1f18d68a6ec624b14c",
       "size_bytes": 80818,
@@ -4281,7 +4281,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/table2_paper.parquet",
-        "modified_at": "2026-12-07T14:37:35Z"
+        "modified_at": "2026-12-07T17:12:09Z"
       },
       "content_hash": "sha256:05b9356313c3351aa76b415e0ba6bfcc7c5a8634c34f79afe79e857fed6420cf",
       "size_bytes": 4270,
@@ -4425,7 +4425,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/table2_post.parquet",
-        "modified_at": "2026-12-07T14:37:37Z"
+        "modified_at": "2026-12-07T17:12:11Z"
       },
       "content_hash": "sha256:d8fa624031ff1a16a918ec9000a1b249fceaf0d0953f8416026ae72cd9b64486",
       "size_bytes": 4270,
@@ -4601,11 +4601,11 @@
       "location": {
         "kind": "file",
         "path": "./_data/taq_sampled_days.parquet",
-        "modified_at": "2026-12-07T14:40:30Z"
+        "modified_at": "2026-12-07T17:06:29Z"
       },
-      "content_hash": "sha256:a2ebfcdcd98fcb477dd9c156a32b455eb79e355bdd46db66f465c3d01e7a7cd0",
+      "content_hash": "sha256:47f2b35c84e542e52a8256233dbdd1a27f8cf059f3f2653e4a14e67ddad5031b",
       "size_bytes": 7190,
-      "glimpse": "Rows: 534\nColumns: 3\n$ date       <datetime[ns]> 2003-10-27 00:00:00, 2003-10-29 00:00:00, 2003-11-18 00:00:00, 2003-11-21 00:00:00, 2003-12-08 00:00:00\n$ cache               <str> '254b5b77aa08', '254b5b77aa08', '254b5b77aa08', '254b5b77aa08', '254b5b77aa08'\n$ has_symbol         <bool> True, False, False, False, False\n\n",
+      "glimpse": "Rows: 534\nColumns: 3\n$ date       <datetime[ns]> 2003-10-27 00:00:00, 2003-10-29 00:00:00, 2003-11-18 00:00:00, 2003-11-21 00:00:00, 2003-12-08 00:00:00\n$ cache               <str> '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d'\n$ has_symbol         <bool> True, False, False, False, False\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -4738,7 +4738,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/trade_size_modern.parquet",
-        "modified_at": "2026-12-07T14:37:41Z"
+        "modified_at": "2026-12-07T17:12:15Z"
       },
       "content_hash": "sha256:26d11f618e9bde79020b23bab53e6c514c697e97b9eafa828ffa3a80a1a6fcf6",
       "size_bytes": 4340,
@@ -4899,7 +4899,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/update_verdicts.parquet",
-        "modified_at": "2026-12-07T14:38:06Z"
+        "modified_at": "2026-12-07T17:12:35Z"
       },
       "content_hash": "sha256:28d1a863c32b7306b16fc0ae71e06378aebb3c987857dcec141fc0d4b8ea24e6",
       "size_bytes": 4386,
@@ -5045,7 +5045,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/validation_checks.parquet",
-        "modified_at": "2026-12-07T14:38:02Z"
+        "modified_at": "2026-12-07T17:12:31Z"
       },
       "content_hash": "sha256:9df33c7a36e60eb24dc100c248e2c7d22c183ad6bba26f58df3949e23f1b0307",
       "size_bytes": 5036,
@@ -5195,7 +5195,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/volume_coverage_paper.parquet",
-        "modified_at": "2026-12-07T14:37:38Z"
+        "modified_at": "2026-12-07T17:12:12Z"
       },
       "content_hash": "sha256:eb74d431031d69cdbc00e91086a307fcf0adf2d4c434605fdf13d6ddacac88a9",
       "size_bytes": 4132,
@@ -5269,7 +5269,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/taq_regimes.parquet",
-        "modified_at": "2026-12-07T14:37:41Z"
+        "modified_at": "2026-12-07T17:12:15Z"
       },
       "content_hash": "sha256:f4df98057d8b48cb6ad5664dfa12c251733d9e17882676bddba8d6736b15315d",
       "size_bytes": 4243,
@@ -5370,7 +5370,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/volume_shares_paper.parquet",
-        "modified_at": "2026-12-07T14:37:38Z"
+        "modified_at": "2026-12-07T17:12:12Z"
       },
       "content_hash": "sha256:357859d47964351eceda5ba07436912847b59d41bf00b3791063fa2bdf725286",
       "size_bytes": 2466,
@@ -5474,7 +5474,7 @@
       "location": {
         "kind": "file",
         "path": "./_output/results/volume_shares_post.parquet",
-        "modified_at": "2026-12-07T14:37:40Z"
+        "modified_at": "2026-12-07T17:12:14Z"
       },
       "content_hash": "sha256:de3aa6b414b19d9b0b250f6b03350aa25d48991bf8bd92b7078a869538388bcf",
       "size_bytes": 2466,
@@ -5577,9 +5577,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/case_study.html",
-        "modified_at": "2026-12-07T14:37:48Z"
+        "modified_at": "2026-12-07T17:12:20Z"
       },
-      "content_hash": "sha256:95e97afe3df494dc92b5db8fdbaed2c9f53c2f8d45775dc7efdbf1da467c1eb1",
+      "content_hash": "sha256:4929ea672895bdbbd35c868ff9fe087da8d17eb26c78158448c8ae508bc80783",
       "size_bytes": 160588,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:case_study_summary"
@@ -5608,9 +5608,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/ext_rolling_on_minus_id.html",
-        "modified_at": "2026-12-07T14:37:44Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
-      "content_hash": "sha256:dfe3365b0d4b47da4fec3618c14db2e73f090a3339919d1fdf013fa9ed945e76",
+      "content_hash": "sha256:28012ea5cb204f92e258366b1d95f9b5425fec6293efd37f6dc729317e20b7a3",
       "size_bytes": 274806,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:factor_library"
@@ -5640,9 +5640,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/ext_factor_timing.html",
-        "modified_at": "2026-12-07T14:37:43Z"
+        "modified_at": "2026-12-07T17:12:17Z"
       },
-      "content_hash": "sha256:d93ee05c1e82a453186350ce6bab9f0a49543847c4334005d572359d7740792d",
+      "content_hash": "sha256:6b94efa0dfbdb7137d86c0d360391ba1d61440d6294bc5017c4ff99def4b11d4",
       "size_bytes": 27676,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:factor_timing"
@@ -5672,9 +5672,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/figure1_paper.html",
-        "modified_at": "2026-12-07T14:37:38Z"
+        "modified_at": "2026-12-07T17:12:12Z"
       },
-      "content_hash": "sha256:ee57fd36154fef68a384d04449cd2aa3f4295a9bdec3fb0cc56fca8012091b08",
+      "content_hash": "sha256:f7be9ba1c1fb1858938b3818783b276216f31df063dc0e293fb8f4466b452b50",
       "size_bytes": 7983,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:volume_shares_paper"
@@ -5704,9 +5704,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/figure1_post.html",
-        "modified_at": "2026-12-07T14:37:40Z"
+        "modified_at": "2026-12-07T17:12:14Z"
       },
-      "content_hash": "sha256:b12d4994581adfff760e678c83923decf170c26ce3422105fb6664ec3b07b3dd",
+      "content_hash": "sha256:a703c85d54d2996df566a83c2a9d9ece5f89ce67ef35b76f5d78de0c7a58dceb",
       "size_bytes": 7983,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:volume_shares_post"
@@ -5735,9 +5735,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/figure1_regimes.html",
-        "modified_at": "2026-12-07T14:37:41Z"
+        "modified_at": "2026-12-07T17:12:15Z"
       },
-      "content_hash": "sha256:edc16ad86bbe1149368585b374ebbaf68f32534ec92bf52476f146326ba9f342",
+      "content_hash": "sha256:00ff73dbccbc6512f7cabd6418c76f40c6bdc1d05f1ba597a3866cce7c08718f",
       "size_bytes": 8602,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:volume_regimes"
@@ -5767,9 +5767,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/figure2_full.html",
-        "modified_at": "2026-12-07T14:37:15Z"
+        "modified_at": "2026-12-07T17:11:48Z"
       },
-      "content_hash": "sha256:00110f9944dec78eca75d6aa17d8d36b567c4e9d8a24d23ffd73e3b4be97f10f",
+      "content_hash": "sha256:efe0aca2d062197797bd2183e4f21a6c2c94416c209f4a708e4f7f91f1a1c349",
       "size_bytes": 11617,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:figure2_full"
@@ -5798,9 +5798,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/figure2_paper.html",
-        "modified_at": "2026-12-07T14:37:13Z"
+        "modified_at": "2026-12-07T17:11:47Z"
       },
-      "content_hash": "sha256:c58ad1a9494a3e0264361e42803e7c6197d9119a57d62cc86badc054916545b3",
+      "content_hash": "sha256:417d9fc2d7204821a125bb369b5c0525b56afec872321f8167fae6f31653d806",
       "size_bytes": 11537,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:figure2_tstats"
@@ -5829,9 +5829,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/trade_size_modern.html",
-        "modified_at": "2026-12-07T14:37:41Z"
+        "modified_at": "2026-12-07T17:12:16Z"
       },
-      "content_hash": "sha256:add561cda17016d7462ad944d5bd5d377e1cc99f93fa6c80aafef6d68c3aa511",
+      "content_hash": "sha256:5c604c1d0b8a45e1a55d6e4bd379ab40965855bd3daed6bf8e85d38480944d15",
       "size_bytes": 8319,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:trade_size_modern"
@@ -5861,9 +5861,9 @@
       "location": {
         "kind": "file",
         "path": "./_output/figures/ext_tugofwar_history.html",
-        "modified_at": "2026-12-07T14:37:44Z"
+        "modified_at": "2026-12-07T17:12:18Z"
       },
-      "content_hash": "sha256:b494bad27c679f06f4717a14d73dde1478c43d366514f23bd4d715203fbb6016",
+      "content_hash": "sha256:c4e01c798d09d0b44d86e07acdb2761bd9234ef0b04db2e59ebf1472220a5d05",
       "size_bytes": 219015,
       "inputs": [
         "psonhoang/p05_lou_polk_skouras_2019:factor_library"
@@ -5892,9 +5892,9 @@
       "location": {
         "kind": "file",
         "path": "_output/01_tour_of_data_and_results.ipynb",
-        "modified_at": "2026-12-07T14:38:28Z"
+        "modified_at": "2026-12-07T17:12:51Z"
       },
-      "content_hash": "sha256:54a5f2b0381b77755643af755a9f559948bd0f8e0f9794479210c340d06796b6",
+      "content_hash": "sha256:cd856333e60596557b393b0ac5eae5b1105992e944f8b2905cfed3d62acbdeea",
       "size_bytes": 271001
     }
   ]

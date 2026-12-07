@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:44"
+date: "2026-12-07 11:12:17"
 tags: "strategy_series, table1_series_full"
 category: "Extension, Monitor"
 ---
@@ -9,7 +9,7 @@ Which half of the trading day each factor is currently earning in.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:44+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:42+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:17+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:17+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -42,7 +42,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/factor_monitor`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/ext_rolling_on_minus_id.html`                                                                 |
-| Content                        | `sha256:dfe3365b0d4b47da4fec3618c14db2e73f090a3339919d1fdf013fa9ed945e76` · 274,806 bytes                                                               |
+| Content                        | `sha256:28012ea5cb204f92e258366b1d95f9b5425fec6293efd37f6dc729317e20b7a3` · 274,806 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

@@ -554,7 +554,7 @@
                 <article class="bd-article">
                    <section class="tex2jax_ignore mathjax_ignore" id="tug-of-war-overnight-vs-intraday-returns">
 <h1>Tug of War: Overnight vs Intraday Returns<a class="headerlink" href="#tug-of-war-overnight-vs-intraday-returns" title="Link to this heading">#</a></h1>
-<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-03T02:55:19+00:00" title="2026-12-03 02:55 UTC">2026-12-03</time></p><p>Last updated: 2026-12-07 14:41:46 UTC</p>
+<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-07T15:26:13+00:00" title="2026-12-07 15:26 UTC">2026-12-07</time></p><p>Last updated: 2026-12-07 17:13:58 UTC</p>
 <div class="toctree-wrapper compound">
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
 <ul>
@@ -580,8 +580,8 @@
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.tugofwar_history.html">Chart: TugOfWar history by strategy</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.factor_monitor.html">Chart: Rolling return spread: overnight minus intraday, trailing 36 months</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.factor_timing.html">Chart: Out-of-sample factor timing</a></p></li>
-<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.figure1_regimes.html">Chart: Half-hour volume shares by regime</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.trade_size_modern.html">Chart: A modern comparison of small and large trades</a></p></li>
+<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.figure1_regimes.html">Chart: Half-hour volume shares by regime</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.figure1_post.html">Chart: Half-hour volume after the original sample</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.figure1_paper.html">Chart: Figure 1: dollar volume by half hour (historical overlap)</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/psonhoang--p05_lou_polk_skouras_2019.figure2_full.html">Chart: Persistence and reversal across the full sample</a></p></li>
@@ -662,7 +662,7 @@
 <td><p><a class="github reference external" href="https://github.com/psonhoang/p05_lou_polk_skouras_2019">psonhoang/p05_lou_polk_skouras_2019</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Date of Last Code Update</p></td>
-<td><p>2026-12-03 02:55:19 UTC</p></td>
+<td><p>2026-12-07 15:26:13 UTC</p></td>
 </tr>
 <tr class="row-odd"><td><p>OS Compatibility</p></td>
 <td><p>Windows, Linux, macOS</p></td>
@@ -741,6 +741,9 @@ and run time depend on subscription coverage and network throughput.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">list</span></code> shows every task; <code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">&lt;task&gt;</span></code> runs one with its prerequisites. The first full
 run pulls about 35 years of CRSP daily data (by year, cached) and 534 sampled TAQ days at the default date settings
 aggregated inside WRDS. Expect several hours on a laptop. Later runs only redo what changed.</p>
+<p>The TAQ step reconnects and retries a day when the WRDS connection drops. If WRDS
+stays unreachable it stops and lists the missing days in <code class="docutils literal notranslate"><span class="pre">_data/taq_pull_errors.csv</span></code>;
+run <code class="docutils literal notranslate"><span class="pre">doit</span></code> again and it resumes from the days already downloaded.</p>
 <p><strong>Run <code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">inspect_wrds</span></code> first</strong> and read <code class="docutils literal notranslate"><span class="pre">_output/wrds_schema_report.md</span></code>. Every WRDS
 table and column name lives in <code class="docutils literal notranslate"><span class="pre">src/wrds_sources.py</span></code>. Names marked <code class="docutils literal notranslate"><span class="pre">VERIFY</span></code> were written from
 documentation and must be confirmed against the report before the large pulls.</p>
@@ -902,29 +905,64 @@ the report. They do not stop the build.</p>
 </section>
 <section id="extension">
 <h2>Extension<a class="headerlink" href="#extension" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><p><strong>Status: PROVISIONAL.</strong> The course grades the extension against this section <em>as agreed
-with the instructor at the consultation</em>. Replace this paragraph with the agreed scope and
-its date before submission.</p>
-</div></blockquote>
-<p>Proposed in <code class="docutils literal notranslate"><span class="pre">context/pitch.md</span></code>:</p>
+<p><strong>Agreed with the instructor at the consultation on November 13, 2026.</strong> The proposal is
+<code class="docutils literal notranslate"><span class="pre">context/pitch.md</span></code> (November 11, 2026). “Changes from the pitch” below lists every
+departure from it.</p>
+<p><strong>What we built: a tug-of-war factor library and monitor.</strong> Ken French publishes
+close-to-close factors only, and the paper’s evidence stops in 2013. The extension
+publishes each factor’s overnight and intraday legs, tests the paper’s TugOfWar signal on
+data it never saw, and checks whether zero commissions changed which leg earns the premium.</p>
 <ol class="arabic simple">
-<li><p><strong>Factor library.</strong> Monthly close-to-close, overnight and intraday long-short returns of
-every strategy, 1993 to present (<code class="docutils literal notranslate"><span class="pre">_output/factor_library.csv</span></code>). These are aggregated
-portfolio returns; confirm with the instructor that publishing them is allowed.</p></li>
+<li><p><strong>Factor library.</strong> Monthly close-to-close, overnight and intraday long-short returns
+(and their cross term) for every Table 2 strategy with at least 60 months of data, plus
+the two Table 1 hedge portfolios (<code class="docutils literal notranslate"><span class="pre">ON_REV</span></code>, <code class="docutils literal notranslate"><span class="pre">ID_REV</span></code>), 1993 to <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code>. Output:
+<code class="docutils literal notranslate"><span class="pre">_output/factor_library.csv</span></code>, registered in ChartBook as <code class="docutils literal notranslate"><span class="pre">factor_library</span></code>. It updates
+when <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code> changes and <code class="docutils literal notranslate"><span class="pre">doit</span></code> reruns. These are aggregated portfolio returns, with
+no firm-level data.</p></li>
 <li><p><strong>Out-of-sample TugOfWar test.</strong> Fit Eq. (1) / Table 5 on 1993-2013, freeze the
-coefficients, and forecast 2014-2025. Report the OOS R² against the in-sample mean
-and a controls-only prediction, with Clark–West inference against the
-controls-only model. The gross timing portfolio compares both models with a
-static allocation on paired months.</p></li>
-<li><p><strong>Regime tests.</strong> Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope after
-the October 2019 zero-commission change and during 2020–21, alongside a
-comparison of half-hour volume profiles by regime. These are descriptive comparisons.</p></li>
-<li><p><strong>Monitor.</strong> A ChartBook page with each factor’s latest TugOfWar reading and whether it is
-currently overnight- or intraday-driven using paired 60-month CAPM alphas.</p></li>
+coefficients, and forecast 2014-2025 while the EWMAs keep updating. Report the OOS R²
+against the in-sample mean and a controls-only prediction, with Clark–West inference
+against the controls-only model. The gross timing portfolio compares both models with
+a static allocation on paired months.</p></li>
+<li><p><strong>Regime tests.</strong> Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope
+after the October 2019 zero-commission change and during 2020–21, alongside half-hour
+volume profiles by regime. These are descriptive comparisons.</p></li>
+<li><p><strong>Monitor.</strong> A ChartBook page and report table with each factor’s latest TugOfWar
+reading and whether it is currently overnight- or intraday-driven, using paired
+60-month CAPM alphas, shown next to the paper’s classification.</p></li>
 </ol>
-<p>Who would use it: factor PMs and execution traders deciding whether to trade at the open or
-the close; researchers testing anomalies with the decomposition already done.</p>
+<p><strong>Changes from the pitch.</strong></p>
+<ul class="simple">
+<li><p><strong>Volume profiles by regime start in October 2003</strong>, when our Daily TAQ access begins,
+not 1993. They use <code class="docutils literal notranslate"><span class="pre">TAQ_DAYS_PER_MONTH</span></code> sampled days per month.</p></li>
+<li><p><strong>OOS benchmarks and timing rule.</strong> The pitch names “OOS R²” and “the return of a
+strategy-timing portfolio” without defining them. We use the 1993–2013 mean and a
+controls-only model as benchmarks, and time each factor by the sign of its forecast
+relative to the 1993–2013 mean.</p></li>
+<li><p><strong>Additions not in the pitch:</strong> the Table 1 hedge portfolios in the library, a
+<code class="docutils literal notranslate"><span class="pre">tugofwar-monitor</span></code> command-line tool, a public-data fallback, and a January–February
+2021 retail case study (all below).</p></li>
+</ul>
+<p><strong>Who would use it.</strong> Factor PMs and execution traders who rebalance at the open or the
+close, to see which leg each factor earns today. Quant researchers who want an anomaly’s
+overnight/intraday split with the paper’s filters and Newey-West t-statistics applied.
+Academics studying clienteles or retail flow, who can use the factor legs the way they use
+Ken French’s library.</p>
+<p><strong>How it is tested.</strong> Synthetic-data tests in CI cover the TugOfWar sign convention, an
+OOS R² that is positive when a real signal is planted, the regime interaction (no false
+change detected), the monitor snapshot, the factor library’s month alignment, the
+command-line tool, and the generated report statistics
+(<code class="docutils literal notranslate"><span class="pre">tests/test_exhibits_synthetic.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_paper_values_and_checks.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tests/test_data_handling.py</span></code>). Per the pitch, the extension’s pass criterion is that the
+OOS test runs end to end and its result is reported whatever its sign.</p>
+<p><strong>Where it stops being reliable.</strong></p>
+<ul class="simple">
+<li><p>The post-October 2019 window is about six years, so regime tests have little power.</p></li>
+<li><p>Coefficients are frozen at their 1993–2013 values by design. If the relation drifts,
+forecasts and timing weights drift with it.</p></li>
+<li><p>Timing returns are gross of trading costs.</p></li>
+<li><p>The monitor is only as current as the last <code class="docutils literal notranslate"><span class="pre">doit</span></code> run.</p></li>
+</ul>
 <section id="use-the-factor-toolkit">
 <h3>Use the factor toolkit<a class="headerlink" href="#use-the-factor-toolkit" title="Link to this heading">#</a></h3>
 <p>Install the local package with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> in a Python

@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:40"
+date: "2026-12-07 11:12:14"
 tags: "taq_buckets"
 category: "Taq"
 ---
@@ -9,7 +9,7 @@ Dollar-volume shares in the observed post-sample window.
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:40+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:40+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:14+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:14+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,7 +38,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/figure1_post`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/figure1_post.html`                                                                 |
-| Content                        | `sha256:b12d4994581adfff760e678c83923decf170c26ce3422105fb6664ec3b07b3dd` · 7,983 bytes                                                               |
+| Content                        | `sha256:a703c85d54d2996df566a83c2a9d9ece5f89ce67ef35b76f5d78de0c7a58dceb` · 7,983 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07 08:37:38"
+date: "2026-12-07 11:12:12"
 tags: "taq_buckets"
 category: "Replication, Taq"
 ---
@@ -9,7 +9,7 @@ Half-hour volume shares on available historical dates. The coverage table lists 
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T14:37:38+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T14:37:38+00:00" title="2026-12-07 14:37 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-07T17:12:12+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T17:12:12+00:00" title="2026-12-07 17:12 UTC">2026-12-07</time></p>
 ```
 
 
@@ -42,7 +42,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `psonhoang/p05_lou_polk_skouras_2019:chart/figure1_paper`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_output/figures/figure1_paper.html`                                                                 |
-| Content                        | `sha256:ee57fd36154fef68a384d04449cd2aa3f4295a9bdec3fb0cc56fca8012091b08` · 7,983 bytes                                                               |
+| Content                        | `sha256:f7be9ba1c1fb1858938b3818783b276216f31df063dc0e293fb8f4466b452b50` · 7,983 bytes                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 
 

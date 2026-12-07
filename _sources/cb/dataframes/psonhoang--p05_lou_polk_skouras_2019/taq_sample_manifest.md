@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T14:40:30+00:00" title="2026-12-07 14:40 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T17:06:29+00:00" title="2026-12-07 17:06 UTC">2026-12-07</time></p>
 ```
 
 
@@ -15,7 +15,7 @@ Records the sampled trading dates and download status. It contains no trade or s
 Rows: 534
 Columns: 3
 $ date       <datetime[ns]> 2003-10-27 00:00:00, 2003-10-29 00:00:00, 2003-11-18 00:00:00, 2003-11-21 00:00:00, 2003-12-08 00:00:00
-$ cache               <str> '254b5b77aa08', '254b5b77aa08', '254b5b77aa08', '254b5b77aa08', '254b5b77aa08'
+$ cache               <str> '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d', '23b7bbe1d98d'
 $ has_symbol         <bool> True, False, False, False, False
 
 
@@ -33,7 +33,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `psonhoang/p05_lou_polk_skouras_2019:taq_sample_manifest`, of pipeline `psonhoang/p05_lou_polk_skouras_2019`     |
 | Where                          | `./_data/taq_sampled_days.parquet`                                                                 |
-| Content                        | `sha256:a2ebfcdcd98fcb477dd9c156a32b455eb79e355bdd46db66f465c3d01e7a7cd0` · 7,190 bytes · 534 rows · 3 columns                                                               |
+| Content                        | `sha256:47f2b35c84e542e52a8256233dbdd1a27f8cf059f3f2653e4a14e67ddad5031b` · 7,190 bytes · 534 rows · 3 columns                                                               |
 | Built by                       | `doit` in `psonhoang/p05_lou_polk_skouras_2019`                                 |
 | Series                         | 3 columns documented                                             |
 
