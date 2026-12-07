@@ -195,7 +195,8 @@ Proposed in `context/pitch.md`:
    historical mean (Campbell–Thompson), the training mean and a controls-only
    prediction, with Clark–West inference against the controls-only model. Timing
    portfolios (sign and clipped z-score of the forecast) are compared with
-   buy-and-hold per strategy and pooled, on the same months.
+   buy-and-hold per strategy and pooled, on the same months. The clipped z-score
+   rule holds zero exposure when the training forecast variance is zero.
 3. **Regime tests.** Shifts in overnight/intraday CAPM alphas and in the TugOfWar slope after
    the October 2019 zero-commission change and during 2020–21, alongside a
    comparison of half-hour volume profiles by regime. These are descriptive comparisons.

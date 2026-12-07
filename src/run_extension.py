@@ -255,6 +255,7 @@ def timing_weights(pred: pd.DataFrame) -> pd.DataFrame:
     buy_hold      always +1
     full_sign     sign of the frozen TugOfWar-model forecast
     full_zscore   forecast / training-window s.d. of fitted values, clipped to [-1, 1]
+                  (flat when training-window variance is zero)
     controls_sign sign of the frozen controls-only forecast (comparison)
 
     >>> p = pd.DataFrame({"full": [2.0, -0.25], "controls": [-1.0, 1.0],
@@ -262,11 +263,14 @@ def timing_weights(pred: pd.DataFrame) -> pd.DataFrame:
     >>> timing_weights(p).to_numpy().tolist()
     [[1.0, 1.0, 1.0, -1.0], [1.0, -1.0, -0.25, 1.0]]
     """
+    scale = pred["full_scale"]
+    zero_scale = scale.eq(0)
+    scaled_forecast = pred["full"].div(scale.mask(zero_scale)).clip(-1.0, 1.0)
     return pd.DataFrame(
         {
             "buy_hold": 1.0,
             "full_sign": np.sign(pred["full"]),
-            "full_zscore": (pred["full"] / pred["full_scale"]).clip(-1.0, 1.0),
+            "full_zscore": scaled_forecast.mask(zero_scale & pred["full"].notna(), 0.0),
             "controls_sign": np.sign(pred["controls"]),
         },
         index=pred.index,

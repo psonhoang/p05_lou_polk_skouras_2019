@@ -199,7 +199,8 @@ slope is positive for \stat{ExtOosPositiveSlope}.}
 \caption{\textbf{Factor timing with frozen coefficients.} Annualized Sharpe ratios by
 strategy and pooled with equal budgets. \texttt{full\_sign} holds each factor long or short
 by the sign of its TugOfWar forecast; \texttt{full\_zscore} scales by the forecast over its
-training-window standard deviation, clipped to $[-1, 1]$; \texttt{controls\_sign} uses the
+training-window standard deviation, clipped to $[-1, 1]$, and holds zero exposure when that
+standard deviation is zero. \texttt{controls\_sign} uses the
 controls-only forecast; \texttt{buy\_hold} always holds the factor. Each row uses the same
 months for every rule. Returns are gross of costs.}
 \gentable{ext_timing}\end{table}

@@ -155,3 +155,21 @@ def test_open_gap_uses_opening_print_and_flags_old_cache():
     assert vwap == pytest.approx(abs(np.log(50.0 / 52.0)))
     first_old, _ = open_gaps(j.drop(columns="first_price"))
     assert np.isnan(first_old) and not (first_old <= 0.005)
+
+
+def test_zero_training_scale_keeps_pooled_months():
+    preds = _predictions()
+    months = preds["A"].index
+    preds["A"]["full"] = 0.0
+    preds["A"]["full_scale"] = 0.0
+    pooled = timing_portfolio({"A": preds["A"]})
+    pd.testing.assert_index_equal(pooled.index, months)
+    assert pooled["full_zscore"].eq(0.0).all()
+    assert pooled["full_sign"].eq(0.0).all()
+
+    preds["A"]["full"] = 0.01
+    pooled = timing_portfolio({"A": preds["A"]})
+    assert pooled["full_zscore"].eq(0.0).all()
+    pd.testing.assert_series_equal(
+        pooled["full_sign"], preds["A"]["realized"], check_names=False
+    )
