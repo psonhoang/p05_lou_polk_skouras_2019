@@ -41,6 +41,10 @@ and run time depend on subscription coverage and network throughput.
 run pulls about 35 years of CRSP daily data (by year, cached) and 534 sampled TAQ days at the default date settings
 aggregated inside WRDS. Expect several hours on a laptop. Later runs only redo what changed.
 
+The TAQ step reconnects and retries a day when the WRDS connection drops. If WRDS
+stays unreachable it stops and lists the missing days in `_data/taq_pull_errors.csv`;
+run `doit` again and it resumes from the days already downloaded.
+
 **Run `doit inspect_wrds` first** and read `_output/wrds_schema_report.md`. Every WRDS
 table and column name lives in `src/wrds_sources.py`. Names marked `VERIFY` were written from
 documentation and must be confirmed against the report before the large pulls.

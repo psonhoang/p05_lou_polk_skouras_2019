@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import pull_taq
 from generate_report_stats import NA, extension_result_macros, macro_name
 from pull_fama_french import parse_french_csv, standardize_factor_names
 from pull_taq import bucket_sql, sample_trading_days, table_and_columns
@@ -131,3 +132,80 @@ def test_analysis_dates_cannot_be_overridden_by_environment(monkeypatch):
     monkeypatch.setenv("END_DATE", "2099-01-01")
     assert settings.config("END_DATE") == settings.ANALYSIS_DATES["END_DATE"]
     assert settings.config("START_DATE").year == 1993
+
+
+class _FakeWrds:
+    """Stands in for a WRDS connection: ``fail`` picks an error to raise per query,
+    and ``empty_days`` are days whose TAQ query returns no rows."""
+
+    def __init__(self, fail=None, empty_days=()):
+        self.fail = fail or (lambda query: None)
+        self.empty_days = set(empty_days)
+        self.closed = False
+
+    def raw_sql(self, query, params=None):
+        error = self.fail(query)
+        if error is not None:
+            raise error
+        if "DISTINCT ticker" in query:
+            self.day = params["day"]
+            return pd.DataFrame({"ticker": ["AAA"]})
+        if self.day in self.empty_days:
+            return pd.DataFrame()
+        return pd.DataFrame(
+            {"bucket": [0], "size_class": ["small"], "dollar_volume": [1.0], "n_trades": [1]}
+        )
+
+    def close(self):
+        self.closed = True
+
+
+def _dropped_connection():
+    from sqlalchemy import exc as sa_exc
+
+    return sa_exc.OperationalError("SELECT", {}, Exception("server closed the connection"))
+
+
+def test_taq_pull_reconnects_after_a_dropped_connection(tmp_path):
+    """A dropped connection is replaced and the same day succeeds on retry."""
+    day = pd.Timestamp("2020-01-02")
+    first = _FakeWrds(lambda q: None if "DISTINCT" in q else _dropped_connection())
+    second = _FakeWrds()
+    connections, waits = iter([first, second]), []
+    errors = pull_taq.pull_one_batch(
+        [day], set(), tmp_path, False, connect=lambda: next(connections), wait=waits.append
+    )
+    assert errors == []
+    assert (tmp_path / "buckets_20200102.parquet").is_file()
+    assert first.closed and second.closed
+    assert waits == [pull_taq.RETRY_WAIT_SECONDS]
+
+
+def test_taq_pull_stops_cleanly_when_wrds_stays_down(tmp_path):
+    """After MAX_ATTEMPTS failed logins the batch reports every remaining day."""
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    waits = []
+
+    def refuse():
+        raise EOFError  # what wrds raises when login fails and it cannot prompt
+
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=refuse, wait=waits.append
+    )
+    assert [e["date"] for e in errors] == days
+    assert "not attempted" in errors[1]["error"]
+    assert len(waits) == pull_taq.MAX_ATTEMPTS - 1
+
+
+def test_taq_pull_does_not_retry_data_errors(tmp_path):
+    """An empty result is recorded once, and the next day reuses the same connection."""
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    db = _FakeWrds(empty_days={days[0].date()})
+    connects, waits = [], []
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=lambda: connects.append(1) or db, wait=waits.append
+    )
+    assert [e["date"] for e in errors] == [days[0]]
+    assert "No matching trades" in errors[0]["error"]
+    assert (tmp_path / "buckets_20200103.parquet").is_file()
+    assert len(connects) == 1 and waits == []

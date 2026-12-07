@@ -132,15 +132,23 @@ SCHEMA_CHECKS = [
 ]
 
 
-def get_wrds_connection():
+def get_wrds_connection(connect_args: dict | None = None):
     """Open a WRDS connection using WRDS_USERNAME from .env.
 
     The password is never read by this project: the ``wrds`` package uses the
-    user's ~/.pgpass (created on first interactive login).
+    user's ~/.pgpass (created on first interactive login). ``connect_args``
+    adds libpq options (for example TCP keepalives) to the package defaults.
     """
     import wrds
 
-    return wrds.Connection(wrds_username=config("WRDS_USERNAME"))
+    if connect_args is None:
+        return wrds.Connection(wrds_username=config("WRDS_USERNAME"))
+    from wrds.sql import WRDS_CONNECT_ARGS
+
+    return wrds.Connection(
+        wrds_username=config("WRDS_USERNAME"),
+        wrds_connect_args={**WRDS_CONNECT_ARGS, **connect_args},
+    )
 
 
 def select_list(columns: dict[str, str]) -> str:
