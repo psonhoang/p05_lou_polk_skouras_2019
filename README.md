@@ -133,8 +133,8 @@ data become usable at the end of June after the fiscal year (no look-ahead).
    We use two deterministic trading days per month for the volume profiles and
    the first sampled trading day of each quarter for symbol-level validation.
    Both are aggregated remotely.
-   The data are restricted to CRSP common-stock tickers. Sale conditions are
-   a remaining sensitivity check.
+   The data are restricted to CRSP common-stock tickers. The first-price check uses a conservative
+   regular/opening sale-condition screen. Volume and VWAP retain their correction-code screen.
 3. **Risk-free convention** for decile-level "excess" component returns: the full monthly rf
    is subtracted from each component (literal reading of the Table 1 caption). 10-1 spreads are
    unaffected. The paper's CRSP row (0.55% + 0.38%) suggests it may not subtract rf there. This
@@ -173,7 +173,7 @@ is kept next to each new one.
 
 | Check | Original (first run) | Now | Reason |
 |---|---|---|---|
-| Open-price validation | CRSP open vs TAQ 9:30–10:00 VWAP, median gap ≤ 0.5% | CRSP open vs TAQ **opening print** (first regular trade at or after 9:30), median gap ≤ 0.5%. The VWAP gap is still reported as a non-binding diagnostic. | The pitch specifies the opening print. A 30-minute VWAP is not the same price, so the old check measured the definitional gap rather than CRSP data quality. Needs a TAQ re-pull (`first_price` column). |
+| Open-price validation | CRSP open vs TAQ 9:30–10:00 VWAP, median gap ≤ 0.5% | CRSP open vs TAQ **opening print** (first eligible regular-session trade; see the TAQ screen above), median gap ≤ 0.5%. The VWAP gap is still reported as a non-binding diagnostic. | The pitch specifies the opening print. A 30-minute VWAP is not the same price, so the old check measured the definitional gap rather than CRSP data quality. Needs a TAQ re-pull (`first_price` column). |
 | Validation pass rate | Every row counted | Only `binding` rows counted (the TAQ match-coverage and VWAP-gap rows are diagnostics) | Diagnostic rows passed automatically and inflated the pass rate. |
 | Table 2 | Per-cell side and 2-SE band | Same cells, **plus** one binding row per strategy: the larger CAPM-alpha leg matches the paper's | The pitch requires each strategy to fall on the same side (overnight vs intraday) as the paper. Stricter than before. |
 | OOS R² (extension) | vs the fixed 1993–2013 training mean | vs the **expanding historical mean** (Campbell–Thompson). The training-mean R² is still reported as `oos_r2_vs_training_mean`. | Campbell–Thompson's benchmark is the mean known at each forecast date. |

@@ -188,12 +188,19 @@ def filter_counts_by_year(panel: pd.DataFrame) -> pd.DataFrame:
     return out.drop(columns=["me_total", "me_kept"]).rename_axis("year").reset_index()
 
 
+def valid_open_pairs(joined: pd.DataFrame) -> pd.Series:
+    """Rows with positive, finite prices from both datasets."""
+    crsp_open = joined["openprc"]
+    taq_open = joined.get("first_price", pd.Series(np.nan, index=joined.index))
+    return crsp_open.gt(0) & taq_open.gt(0) & np.isfinite(crsp_open) & np.isfinite(taq_open)
+
+
 def open_gaps(j: pd.DataFrame) -> tuple[float, float]:
     """Median |log gap| of the CRSP open vs the TAQ opening print and vs the VWAP open.
 
-    The opening print (first regular trade at or after 9:30) is the binding
-    benchmark (pitch.md, spec V1). The 9:30-10:00 VWAP gap, which needs at
-    least 1,000 shares in the first half hour as in the paper, is a diagnostic
+    The first eligible regular-session print is the binding benchmark (pitch.md,
+    spec V1). The 9:30-10:00 VWAP gap uses the paper's minimum of 1,000 shares
+    in the first half hour and is a diagnostic
     of how far our open is from the paper's. A frame without ``first_price``
     (TAQ cached before the opening-print query existed) gives NaN.
 
@@ -204,7 +211,7 @@ def open_gaps(j: pd.DataFrame) -> tuple[float, float]:
     """
     has_open = j["openprc"] > 0
     if "first_price" in j:
-        first = j[has_open & (j["first_price"] > 0)]
+        first = j.loc[valid_open_pairs(j)]
         first_gap = np.log(first["openprc"] / first["first_price"]).abs().median()
     else:
         first_gap = np.nan
@@ -232,6 +239,7 @@ def check_taq(panel_years: list[int]) -> list[dict]:
     keys = ["date", "ticker"]
     eligible = len(crsp.drop_duplicates(keys))
     matched = len(j.drop_duplicates(keys))
+    paired = len(j.loc[valid_open_pairs(j), keys].drop_duplicates())
     first_gap, vwap_gap = open_gaps(j)
     nyse = j[(j["primaryexch"] == "N") & (j["vol"] > 0)]
     ratio_ok = (nyse["shares_total"] / nyse["vol"] - 1).abs() <= tol.VAL_TAQ_VOLUME_RATIO_TOL
@@ -246,13 +254,21 @@ def check_taq(panel_years: list[int]) -> list[dict]:
             binding=False,
         ),
         row(
+            "Matched ticker-days with a usable opening-price pair",
+            paired,
+            f"of {matched:,} matched ticker-days",
+            bool(paired),
+            "Both CRSP and TAQ must have positive, finite opens.",
+            binding=False,
+        ),
+        row(
             "CRSP open vs TAQ opening print, median abs log gap",
             first_gap,
             f"<= {tol.VAL_TAQ_OPEN_MEDIAN_GAP}",
             first_gap <= tol.VAL_TAQ_OPEN_MEDIAN_GAP,
-            "Checks that CRSP's open records the same opening trade as TAQ."
-            if np.isfinite(first_gap)
-            else "Cached TAQ symbols predate the opening-print query; re-run pull_taq.",
+            "Compares CRSP opens with the first eligible TAQ print on usable pairs."
+            if paired
+            else "No usable pairs. Check TAQ coverage and refresh outdated symbol caches.",
         ),
         row(
             "CRSP open vs TAQ 9:30-10:00 VWAP, median abs log gap",

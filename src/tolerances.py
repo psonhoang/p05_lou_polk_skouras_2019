@@ -47,7 +47,7 @@ VAL_FILTER_KEEP_RANGE = (
     0.75,
 )  # share of stock-months kept by price + NYSE-quintile screens
 VAL_FILTER_KEEP_ME_MIN = 0.90  # share of total market cap kept by the screens
-VAL_TAQ_OPEN_MEDIAN_GAP = 0.005  # median |log(CRSP open / TAQ 9:30-10:00 VWAP)|
+VAL_TAQ_OPEN_MEDIAN_GAP = 0.005  # median |log(CRSP open / first eligible TAQ print)|
 VAL_TAQ_VOLUME_RATIO_TOL = 0.05  # |TAQ shares / CRSP shares - 1| ...
 VAL_TAQ_VOLUME_SHARE = 0.95  # ... on at least this share of NYSE stock-days
 

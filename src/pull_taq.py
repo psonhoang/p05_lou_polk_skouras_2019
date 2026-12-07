@@ -10,7 +10,7 @@ tickers of CRSP common stocks trading that day:
    The 9:30 window includes the opening auction; prints stamped 16:00:00 up to
    16:00 + TAQ_CLOSE_GRACE_SECONDS (closing-auction reports) go to the 15:30
    window, matching the paper's Fig. 1 caption.
-2. Symbol query: per symbol, the first regular print at or after 9:30, the
+2. Symbol query: per symbol, the first eligible print during the regular session, the
    9:30-10:00 VWAP (the paper's open price), first-half-hour share volume, and
    total share volume. Used to validate CRSP opens against the TAQ opening
    print, to measure the gap to the paper's VWAP open, and to check TAQ
@@ -22,8 +22,8 @@ the CRSP trading calendar with a fixed seed (TAQ_SEED). This is a documented
 approximation to the paper's all-days aggregation. Each day is cached as its
 own parquet file, so the pull is resumable.
 
-Trades with correction codes other than "regular" are dropped. Sale
-conditions are not filtered (documented limitation).
+Trades with correction codes other than "regular" are dropped. The
+opening-price comparison also screens sale conditions.
 """
 
 from __future__ import annotations
@@ -111,28 +111,58 @@ def bucket_sql(table: str, c: dict, grace_seconds: int, small: float, large: flo
 def symbol_sql(table: str, c: dict, grace_seconds: int) -> str:
     """SQL for per-symbol opening print, first-half-hour VWAP and share volumes.
 
-    ``first_price`` is the first regular print at or after 9:30, the benchmark
-    for the CRSP-open validation check (pitch.md). Prints with the same
-    timestamp are ordered by price so the choice is deterministic.
+    The opening benchmark admits regular trades and opening prints (O/Q)
+    from 09:30 to before 16:00 whose condition field has no other modifiers.
+    Blank and NULL conditions are treated as regular. At equal timestamps,
+    use the feed sequence when available. If the earliest remaining prints
+    disagree on price, leave the opening price missing.
     """
     suffix = f"AND {c['suffix']} IS NULL" if c["suffix"] else ""
-    secs = f"EXTRACT(EPOCH FROM {c['time']})"
-    first = f"{secs} < {OPEN_SECONDS + 1800}"
+    secs = f"EXTRACT(EPOCH FROM trades.{c['time']})"
+    close_seconds = 16 * 3600
+    sequence = f"trades.{c['sequence']}::bigint"
+    if c["suffix"] is None:
+        # Older Monthly TAQ schemas may omit TSEQ.
+        sequence = f"NULLIF(to_jsonb(trades)->>'{c['sequence']}', '')::bigint"
     return f"""
-        SELECT {c["sym"]} AS symbol,
-               (ARRAY_AGG({c["price"]} ORDER BY {c["time"]}, {c["price"]}))[1] AS first_price,
-               SUM(CASE WHEN {first} THEN {c["price"]} * {c["size"]} END)
-                 / NULLIF(SUM(CASE WHEN {first} THEN {c["size"]} END), 0) AS vwap_first30,
-               SUM(CASE WHEN {first} THEN {c["size"]} ELSE 0 END) AS shares_first30,
-               SUM({c["size"]}) AS shares_total
-        FROM {table}
-        WHERE {secs} >= {OPEN_SECONDS}
-          AND {secs} <= {16 * 3600 + grace_seconds}
-          AND {c["corr"]} = {c["corr_ok"]}
-          AND {c["price"]} > 0 AND {c["size"]} > 0
-          {suffix}
-          AND {c["sym"]} = ANY(%(syms)s)
-        GROUP BY {c["sym"]}
+        WITH session_trades AS (
+            SELECT {c["sym"]} AS symbol, {c["time"]} AS trade_time,
+                   {c["price"]} AS price, {c["size"]} AS shares,
+                   {secs} AS seconds,
+                   {secs} < {close_seconds}
+                       AND COALESCE({c["condition"]}, '') ~ '^[ @OQ]*$' AS open_eligible,
+                   {sequence} AS sequence_number
+            FROM {table} AS trades
+            WHERE {secs} >= {OPEN_SECONDS}
+              AND {secs} <= {close_seconds + grace_seconds}
+              AND {c["corr"]} = {c["corr_ok"]}
+              AND {c["price"]} > 0 AND {c["size"]} > 0
+              {suffix}
+              AND {c["sym"]} = ANY(%(syms)s)
+        ), ranked_opens AS (
+            SELECT symbol, price,
+                   DENSE_RANK() OVER (
+                       PARTITION BY symbol ORDER BY trade_time, sequence_number NULLS LAST
+                   ) AS opening_rank
+            FROM session_trades
+            WHERE open_eligible
+        ), opening_prices AS (
+            SELECT symbol,
+                   CASE WHEN MIN(price) = MAX(price) THEN MIN(price) END AS first_price
+            FROM ranked_opens
+            WHERE opening_rank = 1
+            GROUP BY symbol
+        )
+        SELECT session_trades.symbol, first_price,
+               SUM(price * shares) FILTER (WHERE seconds < {OPEN_SECONDS + 1800})
+                 / NULLIF(SUM(shares) FILTER (WHERE seconds < {OPEN_SECONDS + 1800}), 0)
+                   AS vwap_first30,
+               COALESCE(SUM(shares) FILTER (WHERE seconds < {OPEN_SECONDS + 1800}), 0)
+                   AS shares_first30,
+               SUM(shares) AS shares_total
+        FROM session_trades
+        LEFT JOIN opening_prices USING (symbol)
+        GROUP BY session_trades.symbol, first_price
     """
 
 

@@ -434,7 +434,7 @@ docs_path = "./docs_src/dataframes/taq_buckets.md"
 
 [dataframes.taq_symbols]
 name = "TAQ first-half-hour VWAP and volume by symbol"
-description = "For each sampled day and symbol: the first regular print at or after 9:30, the paper's 9:30-10:00 VWAP open, first-half-hour shares and total shares."
+description = "For each sampled day and symbol: the first sale-condition-eligible regular-session print, the paper's 9:30-10:00 VWAP open, first-half-hour shares and total shares."
 sources = ["crsp_daily"]
 providers = ["WRDS"]
 provider_links = ["https://wrds-www.wharton.upenn.edu/"]

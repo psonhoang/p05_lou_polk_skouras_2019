@@ -43,3 +43,21 @@ def test_ken_french_download():
 
     df = parse_french_csv(download("ff3_monthly"))
     assert df.index.min().year <= 1927
+
+
+def test_taq_open_query(db):
+    """Execute the production symbol query for two active symbols on one day."""
+    import pandas as pd
+
+    from pull_taq import symbol_sql, table_and_columns
+    from settings import config
+
+    table, columns = table_and_columns(pd.Timestamp("2025-01-02"))
+    result = db.raw_sql(
+        symbol_sql(table, columns, config("TAQ_CLOSE_GRACE_SECONDS")),
+        params={"syms": ["AAPL", "MSFT"]},
+    ).set_index("symbol")
+    assert set(result.index) == {"AAPL", "MSFT"}
+    assert result.index.is_unique
+    assert result[["first_price", "vwap_first30", "shares_first30"]].gt(0).all().all()
+    assert result["shares_total"].ge(result["shares_first30"]).all()

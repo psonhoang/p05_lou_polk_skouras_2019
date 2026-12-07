@@ -102,6 +102,8 @@ TAQM_COLUMNS = {
     "suffix": "sym_suffix",
     "price": "price",
     "size": "size",
+    "condition": "tr_scond",
+    "sequence": "tr_seqnum",
     "corr": "tr_corr",
     "corr_ok": "'00'",
 }
@@ -113,6 +115,8 @@ TAQ_MONTHLY_COLUMNS = {
     "suffix": None,
     "price": "price",
     "size": "size",
+    "condition": "cond",
+    "sequence": "tseq",  # optional on legacy tables
     "corr": "corr",
     "corr_ok": "0",
 }
