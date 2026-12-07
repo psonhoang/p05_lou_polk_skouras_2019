@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Posts in Replication &#8212; Tug of War: Overnight vs Intraday Returns</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=1e83680c" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../../_static/documentation_options.js?v=b9472d72"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cb/charts/index/category/replication';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../../_static/chartbook-freshness.js?v=8268199e"></script>
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+     
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="Tug of War: Overnight vs Intraday Returns - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Tug of War: Overnight vs Intraday Returns - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../index.html">
+                    Tug of War: Overnight vs Intraday Returns
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../project_overview.html">A Tug of War</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../project_overview/goals.html">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../project_overview/data_sources.html">Data Sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../project_overview/methodology.html">Methodology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../project_overview/lineage.html">How each exhibit is built</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks 📖</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../notebooks/psonhoang--p05_lou_polk_skouras_2019/01_tour_of_data_and_results.html">Tour of the data and results</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Charts 📈</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../charts.html">Chart List</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Dataframes 📊</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:case_study_daily</span></code> - Retail-era case study, daily components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:case_study_summary</span></code> - Retail episode summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ccm_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ccm_link</span></code> - CRSP-Compustat link history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_compustat_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_compustat_characteristics</span></code> - Dated annual accounting characteristics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_crsp_daily</span></code> - Daily overnight/intraday components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_crsp_monthly</span></code> - Monthly stock panel with overnight/intraday returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_ibes_sue.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_ibes_sue</span></code> - Standardized unexpected earnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/compustat_funda.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:compustat_funda</span></code> - Compustat annual fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_daily</span></code> - CRSP daily stock file (CIZ), common stocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_delist.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_delist</span></code> - CRSP delistings (CIZ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_monthly</span></code> - CRSP monthly returns (CIZ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/delisting_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:delisting_coverage</span></code> - CIZ delisting-return coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/exchange_open_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:exchange_open_coverage</span></code> - Usable CRSP opens by listing exchange</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_library.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_library</span></code> - Overnight/intraday factor library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_monitor.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_monitor</span></code> - TugOfWar factor monitor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_timing</span></code> - Out-of-sample factor timing returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_full.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_full</span></code> - Full-sample event-month estimates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_series.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_series</span></code> - Figure 2 monthly 10-1 return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_tstats.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_tstats</span></code> - Figure 2 t-statistics (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_ff3_daily</span></code> - Fama-French 3 factors, daily</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_ff3_monthly</span></code> - Fama-French 3 factors, monthly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_me_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_me_deciles</span></code> - Size decile portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_mom_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_mom_deciles</span></code> - Momentum decile portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_umd_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_umd_daily</span></code> - Momentum factor, daily</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_actuals.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_actuals</span></code> - I/B/E/S quarterly EPS actuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_consensus.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_consensus</span></code> - I/B/E/S quarterly EPS consensus (unadjusted)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_link</span></code> - I/B/E/S-CRSP link</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/oos_forecasts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:oos_forecasts</span></code> - Out-of-sample forecast evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_misses.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:replication_misses</span></code> - Unmatched replication criteria</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_scorecard.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:replication_scorecard</span></code> - Paper benchmark scorecard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/stock_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:stock_characteristics</span></code> - Monthly stock characteristics for Table 2 sorts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/strategy_series.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:strategy_series</span></code> - Strategy long-short return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_paper</span></code> - Table 1 results (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_post</span></code> - Table 1 results after the original sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_series_full.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_series_full</span></code> - Table 1 portfolio return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table2_paper</span></code> - Table 2 results (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table2_post</span></code> - Table 2 strategy estimates after the original sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_buckets.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_buckets</span></code> - TAQ dollar volume by half hour (WRDS-side aggregate)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_sample_manifest.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_sample_manifest</span></code> - TAQ dates and sample coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_symbols.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_symbols</span></code> - TAQ first-half-hour VWAP and volume by symbol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/trade_size_modern.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:trade_size_modern</span></code> - Modern trade-size profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/update_verdicts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:update_verdicts</span></code> - Update scorecard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/validation_checks.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:validation_checks</span></code> - Data validation checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_coverage</span></code> - TAQ historical sample coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_regimes.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_regimes</span></code> - Opening and closing volume by regime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_shares_paper</span></code> - TAQ dollar-volume shares by half hour (historical overlap)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_shares_post</span></code> - Post-sample dollar volume</a></li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__categories">
+  <h3>
+    <a href="../category.html">Categories</a>
+  </h3>
+  <ul>
+     
+    <li>
+      <a href="case-study.html">Case Study (1)</a>
+    </li>
+      
+    <li>
+      <a href="extension.html">Extension (3)</a>
+    </li>
+      
+    <li>
+      <a href="forecasting.html">Forecasting (1)</a>
+    </li>
+      
+    <li>
+      <a href="monitor.html">Monitor (1)</a>
+    </li>
+      
+    <li>
+      <a href="persistence.html">Persistence (1)</a>
+    </li>
+      
+    <li>
+      <a href="#">Replication (2)</a>
+    </li>
+      
+    <li>
+      <a href="taq.html">Taq (4)</a>
+    </li>
+      
+    <li>
+      <a href="update.html">Update (2)</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__tagcloud">
+  <link
+    rel="stylesheet"
+    href="../../../../_static/ablog/tagcloud.css"
+    type="text/css"
+  />
+  <h3><a href="../tag.html">Tags</a></h3>
+  <ul class="ablog-cloud">
+     
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../tag/case_study_daily.html">case_study_daily</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../tag/factor_library.html">factor_library</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../tag/figure2_series.html">figure2_series</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../tag/french_ff3_monthly.html">french_ff3_monthly</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../tag/oos_forecasts.html">oos_forecasts</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../tag/strategy_series.html">strategy_series</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../tag/table1_series_full.html">table1_series_full</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../tag/taq_buckets.html">taq_buckets</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../tag/taq_sample_manifest.html">taq_sample_manifest</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                   
+<div class="section ablog__collection">
+  <h1>
+    
+    <span
+      >Posts in  Replication 
+    </span>
+  </h1>
+   
+  <div class="section ablog-post">
+    <h2 class="ablog-post-title">
+      <a href="../../psonhoang--p05_lou_polk_skouras_2019.figure1_paper.html">Chart: Figure 1: dollar volume by half hour (historical overlap)</a>
+    </h2>
+    <ul class="ablog-archive">
+      <li>
+         
+        <i class="fa fa-calendar"></i>
+        
+        <span>07 December 2026</span>
+        
+      </li>
+      <div class="ablog-sidebar-item ablog__postcard2">
+      
+  <li id="ablog-sidebar-item category ablog__category">
+    <span>
+      
+      <i class="fa-fw fa fa-folder-open"></i>
+      
+    </span>
+     
+    <a href="#">Replication</a>
+     ,    
+    <a href="taq.html">Taq</a>
+      
+  </li>
+   
+  <li id="ablog-sidebar-item tags ablog__tags">
+    <span>
+       
+      <i class="fa-fw fa fa-tag"></i>
+      
+    </span>
+     
+    <a href="../tag/taq_buckets.html">taq_buckets</a>
+      
+  </li>
+   
+</div>
+    </ul>
+    <p class="ablog-post-excerpt"><p>Half-hour volume shares on available historical dates. The coverage table lists the dates.</p>
+</p>
+
+    <p class="ablog-post-expand">
+      <a href="../../psonhoang--p05_lou_polk_skouras_2019.figure1_paper.html"><em>Read more ...</em></a>
+    </p>
+    <hr />
+  </div>
+  
+  <div class="section ablog-post">
+    <h2 class="ablog-post-title">
+      <a href="../../psonhoang--p05_lou_polk_skouras_2019.figure2_paper.html">Chart: Figure 2: persistence and reversal by event month (1993-2013)</a>
+    </h2>
+    <ul class="ablog-archive">
+      <li>
+         
+        <i class="fa fa-calendar"></i>
+        
+        <span>07 December 2026</span>
+        
+      </li>
+      <div class="ablog-sidebar-item ablog__postcard2">
+      
+  <li id="ablog-sidebar-item category ablog__category">
+    <span>
+      
+      <i class="fa-fw fa fa-folder-open"></i>
+      
+    </span>
+     
+    <a href="#">Replication</a>
+      
+  </li>
+   
+  <li id="ablog-sidebar-item tags ablog__tags">
+    <span>
+       
+      <i class="fa-fw fa fa-tags"></i>
+       
+    </span>
+     
+    <a href="../tag/figure2_series.html">figure2_series</a>
+        
+    <a href="../tag/french_ff3_monthly.html">french_ff3_monthly</a>
+      
+  </li>
+   
+</div>
+    </ul>
+    <p class="ablog-post-excerpt"><p>t-statistics of the four overnight/intraday tests at lags 1-60 months.</p>
+</p>
+
+    <p class="ablog-post-expand">
+      <a href="../../psonhoang--p05_lou_polk_skouras_2019.figure2_paper.html"><em>Read more ...</em></a>
+    </p>
+    <hr />
+  </div>
+   
+</div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FINM 32800 Group p05
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, FINM 32800 Group p05.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

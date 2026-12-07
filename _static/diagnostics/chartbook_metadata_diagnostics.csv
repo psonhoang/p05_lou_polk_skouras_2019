@@ -1,0 +1,59 @@
+Name,Metadata Complete,Object Type,Identifier,Pipeline,Missing Fields,Page Link
+Tug of War: Overnight vs Intraday Returns,True,pipeline,psonhoang/p05_lou_polk_skouras_2019,psonhoang/p05_lou_polk_skouras_2019,,../index.html
+"Retail-era case study, daily components",False,dataframe,case_study_daily,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_daily.html
+Retail episode summary,True,dataframe,case_study_summary,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_summary.html
+CRSP-Compustat link history,False,dataframe,ccm_link,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/ccm_link.html
+Dated annual accounting characteristics,False,dataframe,clean_compustat_characteristics,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_compustat_characteristics.html
+Daily overnight/intraday components,False,dataframe,clean_crsp_daily,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_daily.html
+Monthly stock panel with overnight/intraday returns,False,dataframe,clean_crsp_monthly,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_monthly.html
+Standardized unexpected earnings,False,dataframe,clean_ibes_sue,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_ibes_sue.html
+Compustat annual fundamentals,False,dataframe,compustat_funda,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/compustat_funda.html
+"CRSP daily stock file (CIZ), common stocks",False,dataframe,crsp_daily,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_daily.html
+CRSP delistings (CIZ),False,dataframe,crsp_delist,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_delist.html
+CRSP monthly returns (CIZ),False,dataframe,crsp_monthly,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_monthly.html
+CIZ delisting-return coverage,True,dataframe,delisting_coverage,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/delisting_coverage.html
+Usable CRSP opens by listing exchange,True,dataframe,exchange_open_coverage,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/exchange_open_coverage.html
+Overnight/intraday factor library,True,dataframe,factor_library,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_library.html
+TugOfWar factor monitor,True,dataframe,factor_monitor,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_monitor.html
+Out-of-sample factor timing returns,True,dataframe,factor_timing,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_timing.html
+Full-sample event-month estimates,True,dataframe,figure2_full,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_full.html
+Figure 2 monthly 10-1 return series,True,dataframe,figure2_series,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_series.html
+Figure 2 t-statistics (1993-2013),True,dataframe,figure2_tstats,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_tstats.html
+"Fama-French 3 factors, daily",False,dataframe,french_ff3_daily,psonhoang/p05_lou_polk_skouras_2019,sources,./dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_daily.html
+"Fama-French 3 factors, monthly",False,dataframe,french_ff3_monthly,psonhoang/p05_lou_polk_skouras_2019,sources,./dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_monthly.html
+Size decile portfolios,False,dataframe,french_me_deciles,psonhoang/p05_lou_polk_skouras_2019,sources,./dataframes/psonhoang--p05_lou_polk_skouras_2019/french_me_deciles.html
+Momentum decile portfolios,False,dataframe,french_mom_deciles,psonhoang/p05_lou_polk_skouras_2019,sources,./dataframes/psonhoang--p05_lou_polk_skouras_2019/french_mom_deciles.html
+"Momentum factor, daily",False,dataframe,french_umd_daily,psonhoang/p05_lou_polk_skouras_2019,sources,./dataframes/psonhoang--p05_lou_polk_skouras_2019/french_umd_daily.html
+I/B/E/S quarterly EPS actuals,False,dataframe,ibes_actuals,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_actuals.html
+I/B/E/S quarterly EPS consensus (unadjusted),False,dataframe,ibes_consensus,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_consensus.html
+I/B/E/S-CRSP link,False,dataframe,ibes_link,psonhoang/p05_lou_polk_skouras_2019,"sources, path",./dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_link.html
+Out-of-sample forecast evaluation,True,dataframe,oos_forecasts,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/oos_forecasts.html
+Unmatched replication criteria,True,dataframe,replication_misses,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_misses.html
+Paper benchmark scorecard,True,dataframe,replication_scorecard,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_scorecard.html
+Monthly stock characteristics for Table 2 sorts,False,dataframe,stock_characteristics,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/stock_characteristics.html
+Strategy long-short return series,True,dataframe,strategy_series,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/strategy_series.html
+Table 1 results (1993-2013),True,dataframe,table1_paper,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_paper.html
+Table 1 results after the original sample,True,dataframe,table1_post,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_post.html
+Table 1 portfolio return series,True,dataframe,table1_series_full,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_series_full.html
+Table 2 results (1993-2013),True,dataframe,table2_paper,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_paper.html
+Table 2 strategy estimates after the original sample,True,dataframe,table2_post,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_post.html
+TAQ dollar volume by half hour (WRDS-side aggregate),False,dataframe,taq_buckets,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_buckets.html
+TAQ dates and sample coverage,True,dataframe,taq_sample_manifest,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_sample_manifest.html
+TAQ first-half-hour VWAP and volume by symbol,False,dataframe,taq_symbols,psonhoang/p05_lou_polk_skouras_2019,path,./dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_symbols.html
+Modern trade-size profiles,True,dataframe,trade_size_modern,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/trade_size_modern.html
+Update scorecard,True,dataframe,update_verdicts,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/update_verdicts.html
+Data validation checks,True,dataframe,validation_checks,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/validation_checks.html
+TAQ historical sample coverage,True,dataframe,volume_coverage,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_coverage.html
+Opening and closing volume by regime,True,dataframe,volume_regimes,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_regimes.html
+TAQ dollar-volume shares by half hour (historical overlap),True,dataframe,volume_shares_paper,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_paper.html
+Post-sample dollar volume,True,dataframe,volume_shares_post,psonhoang/p05_lou_polk_skouras_2019,,./dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_post.html
+Market return components around the retail episode,False,chart,case_study,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.case_study.html
+"Rolling return spread: overnight minus intraday, trailing 36 months",False,chart,factor_monitor,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.factor_monitor.html
+Out-of-sample factor timing,False,chart,factor_timing,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.factor_timing.html
+Figure 1: dollar volume by half hour (historical overlap),False,chart,figure1_paper,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.figure1_paper.html
+Half-hour volume after the original sample,False,chart,figure1_post,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.figure1_post.html
+Half-hour volume shares by regime,False,chart,figure1_regimes,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.figure1_regimes.html
+Persistence and reversal across the full sample,False,chart,figure2_full,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.figure2_full.html
+Figure 2: persistence and reversal by event month (1993-2013),False,chart,figure2_paper,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.figure2_paper.html
+A modern comparison of small and large trades,False,chart,trade_size_modern,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.trade_size_modern.html
+TugOfWar history by strategy,False,chart,tugofwar_history,psonhoang/p05_lou_polk_skouras_2019,"frequency, observation_period, release_lag, release_timing, units",./charts/psonhoang--p05_lou_polk_skouras_2019.tugofwar_history.html

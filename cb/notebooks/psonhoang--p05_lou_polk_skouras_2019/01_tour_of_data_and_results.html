@@ -1,0 +1,2100 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>A tour of the Tug of War data and results &#8212; Tug of War: Overnight vs Intraday Returns</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=1e83680c" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=b9472d72"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cb/notebooks/psonhoang--p05_lou_polk_skouras_2019/01_tour_of_data_and_results';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/chartbook-freshness.js?v=8268199e"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Chart List" href="../../charts.html" />
+    <link rel="prev" title="How each exhibit is built" href="../../../project_overview/lineage.html" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+     
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Tug of War: Overnight vs Intraday Returns - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Tug of War: Overnight vs Intraday Returns - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../index.html">
+                    Tug of War: Overnight vs Intraday Returns
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../project_overview.html">A Tug of War</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/goals.html">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/data_sources.html">Data Sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/methodology.html">Methodology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/lineage.html">How each exhibit is built</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks 📖</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tour of the data and results</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Charts 📈</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../charts.html">Chart List</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Dataframes 📊</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:case_study_daily</span></code> - Retail-era case study, daily components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/case_study_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:case_study_summary</span></code> - Retail episode summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ccm_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ccm_link</span></code> - CRSP-Compustat link history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_compustat_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_compustat_characteristics</span></code> - Dated annual accounting characteristics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_crsp_daily</span></code> - Daily overnight/intraday components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_crsp_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_crsp_monthly</span></code> - Monthly stock panel with overnight/intraday returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/clean_ibes_sue.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:clean_ibes_sue</span></code> - Standardized unexpected earnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/compustat_funda.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:compustat_funda</span></code> - Compustat annual fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_daily</span></code> - CRSP daily stock file (CIZ), common stocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_delist.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_delist</span></code> - CRSP delistings (CIZ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/crsp_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:crsp_monthly</span></code> - CRSP monthly returns (CIZ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/delisting_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:delisting_coverage</span></code> - CIZ delisting-return coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/exchange_open_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:exchange_open_coverage</span></code> - Usable CRSP opens by listing exchange</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_library.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_library</span></code> - Overnight/intraday factor library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_monitor.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_monitor</span></code> - TugOfWar factor monitor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/factor_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:factor_timing</span></code> - Out-of-sample factor timing returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_full.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_full</span></code> - Full-sample event-month estimates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_series.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_series</span></code> - Figure 2 monthly 10-1 return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/figure2_tstats.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:figure2_tstats</span></code> - Figure 2 t-statistics (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_ff3_daily</span></code> - Fama-French 3 factors, daily</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_ff3_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_ff3_monthly</span></code> - Fama-French 3 factors, monthly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_me_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_me_deciles</span></code> - Size decile portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_mom_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_mom_deciles</span></code> - Momentum decile portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/french_umd_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:french_umd_daily</span></code> - Momentum factor, daily</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_actuals.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_actuals</span></code> - I/B/E/S quarterly EPS actuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_consensus.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_consensus</span></code> - I/B/E/S quarterly EPS consensus (unadjusted)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/ibes_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:ibes_link</span></code> - I/B/E/S-CRSP link</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/oos_forecasts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:oos_forecasts</span></code> - Out-of-sample forecast evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_misses.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:replication_misses</span></code> - Unmatched replication criteria</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/replication_scorecard.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:replication_scorecard</span></code> - Paper benchmark scorecard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/stock_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:stock_characteristics</span></code> - Monthly stock characteristics for Table 2 sorts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/strategy_series.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:strategy_series</span></code> - Strategy long-short return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_paper</span></code> - Table 1 results (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_post</span></code> - Table 1 results after the original sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table1_series_full.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table1_series_full</span></code> - Table 1 portfolio return series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table2_paper</span></code> - Table 2 results (1993-2013)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/table2_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:table2_post</span></code> - Table 2 strategy estimates after the original sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_buckets.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_buckets</span></code> - TAQ dollar volume by half hour (WRDS-side aggregate)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_sample_manifest.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_sample_manifest</span></code> - TAQ dates and sample coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/taq_symbols.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:taq_symbols</span></code> - TAQ first-half-hour VWAP and volume by symbol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/trade_size_modern.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:trade_size_modern</span></code> - Modern trade-size profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/update_verdicts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:update_verdicts</span></code> - Update scorecard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/validation_checks.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:validation_checks</span></code> - Data validation checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_coverage.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_coverage</span></code> - TAQ historical sample coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_regimes.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_regimes</span></code> - Opening and closing volume by regime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_paper.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_shares_paper</span></code> - TAQ dollar-volume shares by half hour (historical overlap)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataframes/psonhoang--p05_lou_polk_skouras_2019/volume_shares_post.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">psonhoang/p05_lou_polk_skouras_2019:volume_shares_post</span></code> - Post-sample dollar volume</a></li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__categories">
+  <h3>
+    <a href="../../charts/index/category.html">Categories</a>
+  </h3>
+  <ul>
+     
+    <li>
+      <a href="../../charts/index/category/case-study.html">Case Study (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/extension.html">Extension (3)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/forecasting.html">Forecasting (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/monitor.html">Monitor (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/persistence.html">Persistence (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/replication.html">Replication (2)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/taq.html">Taq (4)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/update.html">Update (2)</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__tagcloud">
+  <link
+    rel="stylesheet"
+    href="../../../_static/ablog/tagcloud.css"
+    type="text/css"
+  />
+  <h3><a href="../../charts/index/tag.html">Tags</a></h3>
+  <ul class="ablog-cloud">
+     
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/case_study_daily.html">case_study_daily</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/factor_library.html">factor_library</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../../charts/index/tag/figure2_series.html">figure2_series</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../../charts/index/tag/french_ff3_monthly.html">french_ff3_monthly</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/oos_forecasts.html">oos_forecasts</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../../charts/index/tag/strategy_series.html">strategy_series</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../../charts/index/tag/table1_series_full.html">table1_series_full</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../../charts/index/tag/taq_buckets.html">taq_buckets</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-2">
+      <a href="../../charts/index/tag/taq_sample_manifest.html">taq_sample_manifest</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/cb/notebooks/psonhoang--p05_lou_polk_skouras_2019/01_tour_of_data_and_results.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>A tour of the Tug of War data and results</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cleaned-monthly-panel-in-aggregate">2. The cleaned monthly panel, in aggregate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation">3. Data validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-persistence-and-reversal-10-1-spreads">4. Table 1: persistence and reversal (10-1 spreads)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-2-does-it-last-for-years">5. Figure 2: does it last for years?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-2-and-the-factor-library-extension">6. Table 2 and the factor library (extension)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-monitor-which-half-of-the-day-is-each-factor-earning-now">7. The monitor: which half of the day is each factor earning now?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replication-scorecard-tolerances-fixed-in-advance-in-src-tolerances-py">8. Replication scorecard (tolerances fixed in advance in <code class="docutils literal notranslate"><span class="pre">src/tolerances.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-taq-establish">9. What can TAQ establish?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-the-factor-forecast-add-information">10. Did the factor forecast add information?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                   <section class="tex2jax_ignore mathjax_ignore" id="a-tour-of-the-tug-of-war-data-and-results">
+<h1>A tour of the Tug of War data and results<a class="headerlink" href="#a-tour-of-the-tug-of-war-data-and-results" title="Link to this heading">#</a></h1>
+<p>This notebook walks through the cleaned data and the main results of the
+replication of Lou, Polk and Skouras (2019). It only reads files the
+pipeline already produced (<code class="docutils literal notranslate"><span class="pre">doit</span></code>), and it shows <strong>aggregates only</strong>: the
+firm-level CRSP panel is licensed and is never printed here, because this
+notebook is published on the project website.</p>
+<p><strong>1. The decomposition.</strong> For each stock-day,
+<span class="math notranslate nohighlight">\(r^{id}_s = P^{close}_s / P^{open}_s - 1\)</span> and
+<span class="math notranslate nohighlight">\(r^{on}_s = (1 + r_s)/(1 + r^{id}_s) - 1\)</span>, so dividends and splits land in the
+overnight leg and <span class="math notranslate nohighlight">\((1+r^{on})(1+r^{id}) = 1 + r\)</span> exactly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"src"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"src"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">candidate</span> <span class="o">/</span> <span class="s2">"settings.py"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">))</span>
+        <span class="k">break</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">return_decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">decompose_daily_returns</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">config</span><span class="p">(</span><span class="s2">"OUTPUT_DIR"</span><span class="p">))</span> <span class="o">/</span> <span class="s2">"results"</span>
+<span class="n">DATA</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">config</span><span class="p">(</span><span class="s2">"DATA_DIR"</span><span class="p">))</span>
+
+<span class="c1"># A worked example with made-up prices: a 2-for-1 split day. Yesterday's close</span>
+<span class="c1"># was 100 (pre-split). Today the stock opens at 50.5 and closes at 51.0</span>
+<span class="c1"># (post-split), so CRSP's split-adjusted return is 51 * 2 / 100 - 1 = 2%.</span>
+<span class="n">example</span> <span class="o">=</span> <span class="n">decompose_daily_returns</span><span class="p">(</span>
+    <span class="n">ret</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">0.02</span><span class="p">]),</span> <span class="n">open_price</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">50.5</span><span class="p">]),</span> <span class="n">close_price</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">51.0</span><span class="p">])</span>
+<span class="p">)</span>
+<span class="n">example</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ret_id</th>
+      <th>ret_on</th>
+      <th>open_missing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.009901</td>
+      <td>0.01</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>On a 2-for-1 split day the raw open looks like a 50% overnight crash. The
+CRSP return already includes the split factor, and the decomposition gives a
+small overnight return, as it should.</p>
+<section id="the-cleaned-monthly-panel-in-aggregate">
+<h2>2. The cleaned monthly panel, in aggregate<a class="headerlink" href="#the-cleaned-monthly-panel-in-aggregate" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">panel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span>
+    <span class="n">DATA</span> <span class="o">/</span> <span class="s2">"crsp_monthly_panel.parquet"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"month"</span><span class="p">,</span> <span class="s2">"ret"</span><span class="p">,</span> <span class="s2">"ret_on"</span><span class="p">,</span> <span class="s2">"ret_id"</span><span class="p">,</span> <span class="s2">"me"</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">panel</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">panel</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">stocks</span><span class="o">=</span><span class="p">(</span><span class="s2">"ret"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+        <span class="n">mean_ret</span><span class="o">=</span><span class="p">(</span><span class="s2">"ret"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">mean_on</span><span class="o">=</span><span class="p">(</span><span class="s2">"ret_on"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">mean_id</span><span class="o">=</span><span class="p">(</span><span class="s2">"ret_id"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">month_counts</span> <span class="o">=</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+<span class="n">summary</span><span class="p">[</span><span class="s2">"stocks"</span><span class="p">]</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"stocks"</span><span class="p">]</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">month_counts</span><span class="p">)</span>
+<span class="n">summary</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>stocks</th>
+      <th>mean_ret</th>
+      <th>mean_on</th>
+      <th>mean_id</th>
+    </tr>
+    <tr>
+      <th>year</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1991</th>
+      <td>5758.9167</td>
+      <td>0.0374</td>
+      <td>0.0374</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>1992</th>
+      <td>5904.1667</td>
+      <td>0.0222</td>
+      <td>0.0219</td>
+      <td>0.0330</td>
+    </tr>
+    <tr>
+      <th>1993</th>
+      <td>6161.8333</td>
+      <td>0.0187</td>
+      <td>0.0183</td>
+      <td>0.0387</td>
+    </tr>
+    <tr>
+      <th>1994</th>
+      <td>6688.0833</td>
+      <td>-0.0034</td>
+      <td>0.0090</td>
+      <td>0.0273</td>
+    </tr>
+    <tr>
+      <th>1995</th>
+      <td>6863.7500</td>
+      <td>0.0236</td>
+      <td>0.0110</td>
+      <td>0.0483</td>
+    </tr>
+    <tr>
+      <th>1996</th>
+      <td>7266.3333</td>
+      <td>0.0141</td>
+      <td>0.0117</td>
+      <td>0.0319</td>
+    </tr>
+    <tr>
+      <th>1997</th>
+      <td>7515.7500</td>
+      <td>0.0169</td>
+      <td>0.0214</td>
+      <td>0.0781</td>
+    </tr>
+    <tr>
+      <th>1998</th>
+      <td>7349.4167</td>
+      <td>-0.0003</td>
+      <td>0.0393</td>
+      <td>-0.0021</td>
+    </tr>
+    <tr>
+      <th>1999</th>
+      <td>6866.5000</td>
+      <td>0.0263</td>
+      <td>0.0542</td>
+      <td>-0.0001</td>
+    </tr>
+    <tr>
+      <th>2000</th>
+      <td>6637.8333</td>
+      <td>-0.0088</td>
+      <td>0.0484</td>
+      <td>-0.0189</td>
+    </tr>
+    <tr>
+      <th>2001</th>
+      <td>6033.3333</td>
+      <td>0.0239</td>
+      <td>0.0242</td>
+      <td>0.0346</td>
+    </tr>
+    <tr>
+      <th>2002</th>
+      <td>5468.6667</td>
+      <td>-0.0097</td>
+      <td>-0.0021</td>
+      <td>0.0234</td>
+    </tr>
+    <tr>
+      <th>2003</th>
+      <td>5054.1667</td>
+      <td>0.0483</td>
+      <td>0.0133</td>
+      <td>0.0501</td>
+    </tr>
+    <tr>
+      <th>2004</th>
+      <td>4886.0000</td>
+      <td>0.0171</td>
+      <td>0.0091</td>
+      <td>0.0194</td>
+    </tr>
+    <tr>
+      <th>2005</th>
+      <td>4831.7500</td>
+      <td>0.0036</td>
+      <td>0.0096</td>
+      <td>0.0031</td>
+    </tr>
+    <tr>
+      <th>2006</th>
+      <td>4755.5000</td>
+      <td>0.0134</td>
+      <td>0.0054</td>
+      <td>0.0138</td>
+    </tr>
+    <tr>
+      <th>2007</th>
+      <td>4689.3333</td>
+      <td>-0.0051</td>
+      <td>0.0072</td>
+      <td>-0.0055</td>
+    </tr>
+    <tr>
+      <th>2008</th>
+      <td>4522.9167</td>
+      <td>-0.0449</td>
+      <td>0.0203</td>
+      <td>-0.0085</td>
+    </tr>
+    <tr>
+      <th>2009</th>
+      <td>4217.2500</td>
+      <td>0.0463</td>
+      <td>0.0569</td>
+      <td>0.0343</td>
+    </tr>
+    <tr>
+      <th>2010</th>
+      <td>4050.2500</td>
+      <td>0.0223</td>
+      <td>0.0219</td>
+      <td>0.0083</td>
+    </tr>
+    <tr>
+      <th>2011</th>
+      <td>3891.4167</td>
+      <td>-0.0069</td>
+      <td>0.0157</td>
+      <td>-0.0142</td>
+    </tr>
+    <tr>
+      <th>2012</th>
+      <td>3764.1667</td>
+      <td>0.0154</td>
+      <td>0.0100</td>
+      <td>0.0122</td>
+    </tr>
+    <tr>
+      <th>2013</th>
+      <td>3674.9167</td>
+      <td>0.0319</td>
+      <td>0.0193</td>
+      <td>0.0168</td>
+    </tr>
+    <tr>
+      <th>2014</th>
+      <td>3761.8333</td>
+      <td>0.0039</td>
+      <td>0.0121</td>
+      <td>-0.0043</td>
+    </tr>
+    <tr>
+      <th>2015</th>
+      <td>3803.9167</td>
+      <td>-0.0052</td>
+      <td>0.0088</td>
+      <td>0.0979</td>
+    </tr>
+    <tr>
+      <th>2016</th>
+      <td>3707.0000</td>
+      <td>0.0145</td>
+      <td>0.0183</td>
+      <td>0.0040</td>
+    </tr>
+    <tr>
+      <th>2017</th>
+      <td>3635.7500</td>
+      <td>0.0131</td>
+      <td>0.0235</td>
+      <td>-0.0054</td>
+    </tr>
+    <tr>
+      <th>2018</th>
+      <td>3636.2500</td>
+      <td>-0.0120</td>
+      <td>0.0229</td>
+      <td>-0.0283</td>
+    </tr>
+    <tr>
+      <th>2019</th>
+      <td>3636.3333</td>
+      <td>0.0187</td>
+      <td>0.0264</td>
+      <td>-0.0011</td>
+    </tr>
+    <tr>
+      <th>2020</th>
+      <td>3652.5000</td>
+      <td>0.0333</td>
+      <td>0.0587</td>
+      <td>-0.0136</td>
+    </tr>
+    <tr>
+      <th>2021</th>
+      <td>4134.5000</td>
+      <td>0.0124</td>
+      <td>0.0309</td>
+      <td>-0.0149</td>
+    </tr>
+    <tr>
+      <th>2022</th>
+      <td>4453.4167</td>
+      <td>-0.0257</td>
+      <td>0.0067</td>
+      <td>-0.0232</td>
+    </tr>
+    <tr>
+      <th>2023</th>
+      <td>4227.6667</td>
+      <td>0.0081</td>
+      <td>0.0297</td>
+      <td>-0.0123</td>
+    </tr>
+    <tr>
+      <th>2024</th>
+      <td>3971.9167</td>
+      <td>0.0067</td>
+      <td>0.0382</td>
+      <td>-0.0226</td>
+    </tr>
+    <tr>
+      <th>2025</th>
+      <td>3775.1667</td>
+      <td>0.0057</td>
+      <td>0.0211</td>
+      <td>-0.0074</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="data-validation">
+<h2>3. Data validation<a class="headerlink" href="#data-validation" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"validation_checks.parquet"</span><span class="p">)[[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">,</span> <span class="s2">"passed"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>check</th>
+      <th>value</th>
+      <th>threshold</th>
+      <th>passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Decomposition identity, max abs error</td>
+      <td>1.731948e-13</td>
+      <td>&lt; 1e-08</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Daily compounding vs CRSP monthly return, shar...</td>
+      <td>9.990859e-01</td>
+      <td>&gt;= 0.99</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>VW market vs French Mkt, correlation</td>
+      <td>9.999906e-01</td>
+      <td>&gt;= 0.99</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>VW market vs French Mkt, mean abs diff</td>
+      <td>1.063177e-04</td>
+      <td>&lt;= 0.0025</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Size 10-1 vs French deciles, correlation</td>
+      <td>8.930694e-01</td>
+      <td>&gt;= 0.95</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Book-to-market 10-1 vs French deciles, correla...</td>
+      <td>8.587697e-01</td>
+      <td>&gt;= 0.95</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Momentum 10-1 vs French deciles, correlation</td>
+      <td>9.953119e-01</td>
+      <td>&gt;= 0.95</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Usable-open coverage (price &gt;= $5), worst year</td>
+      <td>9.043308e-01</td>
+      <td>&gt;= 0.95</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Screens keep share of stock-months, every year...</td>
+      <td>3.416347e-01</td>
+      <td>in [0.25, 0.75]</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Screens keep share of market cap, worst year</td>
+      <td>9.560567e-01</td>
+      <td>&gt;= 0.9</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>TAQ-to-CRSP symbol-date match coverage</td>
+      <td>9.707228e-01</td>
+      <td>coverage diagnostic</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>CRSP open vs TAQ 9:30-10:00 VWAP, median abs l...</td>
+      <td>3.938550e-03</td>
+      <td>&lt;= 0.005</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>TAQ vs CRSP daily share volume (NYSE), share w...</td>
+      <td>6.132588e-01</td>
+      <td>&gt;= 0.95</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="table-1-persistence-and-reversal-10-1-spreads">
+<h2>4. Table 1: persistence and reversal (10-1 spreads)<a class="headerlink" href="#table-1-persistence-and-reversal-10-1-spreads" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"table1_paper.parquet"</span><span class="p">)</span>
+<span class="n">t1</span><span class="p">[</span><span class="n">t1</span><span class="o">.</span><span class="n">leg</span> <span class="o">==</span> <span class="s2">"ls"</span><span class="p">]</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"panel"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"estimate"</span><span class="p">,</span> <span class="s2">"tstat"</span><span class="p">]</span>
+<span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+
+    .dataframe thead tr:last-of-type th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th></th>
+      <th colspan="3" halign="left">estimate</th>
+      <th colspan="3" halign="left">tstat</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>model</th>
+      <th>capm</th>
+      <th>excess</th>
+      <th>ff3</th>
+      <th>capm</th>
+      <th>excess</th>
+      <th>ff3</th>
+    </tr>
+    <tr>
+      <th>panel</th>
+      <th>component</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="2" valign="top">A</th>
+      <th>intraday</th>
+      <td>-0.0306</td>
+      <td>-0.0302</td>
+      <td>-0.0306</td>
+      <td>-8.5399</td>
+      <td>-8.3500</td>
+      <td>-8.1155</td>
+    </tr>
+    <tr>
+      <th>overnight</th>
+      <td>0.0305</td>
+      <td>0.0306</td>
+      <td>0.0311</td>
+      <td>7.2247</td>
+      <td>6.8480</td>
+      <td>7.0274</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">B</th>
+      <th>intraday</th>
+      <td>0.0298</td>
+      <td>0.0271</td>
+      <td>0.0297</td>
+      <td>8.5871</td>
+      <td>7.0278</td>
+      <td>8.6370</td>
+    </tr>
+    <tr>
+      <th>overnight</th>
+      <td>-0.0313</td>
+      <td>-0.0315</td>
+      <td>-0.0315</td>
+      <td>-6.8787</td>
+      <td>-7.0944</td>
+      <td>-6.9448</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="figure-2-does-it-last-for-years">
+<h2>5. Figure 2: does it last for years?<a class="headerlink" href="#figure-2-does-it-last-for-years" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"figure2_paper.parquet"</span><span class="p">)</span>
+<span class="n">f2</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"lag"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"tstat"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"t-statistics by lag"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 't-statistics by lag'}, xlabel='lag'&gt;
+</pre></div>
+</div>
+<img alt="../../../_images/e1f4b598375706acb77a9ba9aabd38d89fa82c9c8d1a2e4832441533d054f394.png" src="../../../_images/e1f4b598375706acb77a9ba9aabd38d89fa82c9c8d1a2e4832441533d054f394.png" />
+</div>
+</div>
+</section>
+<section id="table-2-and-the-factor-library-extension">
+<h2>6. Table 2 and the factor library (extension)<a class="headerlink" href="#table-2-and-the-factor-library-extension" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"table2_paper.parquet"</span><span class="p">)</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"strategy"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"component"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"estimate"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>component</th>
+      <th>close</th>
+      <th>intraday</th>
+      <th>overnight</th>
+    </tr>
+    <tr>
+      <th>strategy</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>ACCRUALS</th>
+      <td>0.0061</td>
+      <td>0.0061</td>
+      <td>-0.0007</td>
+    </tr>
+    <tr>
+      <th>BETA</th>
+      <td>0.0097</td>
+      <td>0.0285</td>
+      <td>-0.0209</td>
+    </tr>
+    <tr>
+      <th>BM</th>
+      <td>0.0029</td>
+      <td>0.0055</td>
+      <td>-0.0019</td>
+    </tr>
+    <tr>
+      <th>CRSP</th>
+      <td>0.0062</td>
+      <td>0.0004</td>
+      <td>0.0052</td>
+    </tr>
+    <tr>
+      <th>INDMOM</th>
+      <td>0.0068</td>
+      <td>-0.0049</td>
+      <td>0.0113</td>
+    </tr>
+    <tr>
+      <th>INV</th>
+      <td>0.0059</td>
+      <td>0.0133</td>
+      <td>-0.0077</td>
+    </tr>
+    <tr>
+      <th>ISSUE</th>
+      <td>0.0105</td>
+      <td>0.0196</td>
+      <td>-0.0105</td>
+    </tr>
+    <tr>
+      <th>IVOL</th>
+      <td>0.0085</td>
+      <td>0.0252</td>
+      <td>-0.0203</td>
+    </tr>
+    <tr>
+      <th>ME</th>
+      <td>0.0019</td>
+      <td>0.0034</td>
+      <td>0.0024</td>
+    </tr>
+    <tr>
+      <th>MOM</th>
+      <td>0.0123</td>
+      <td>-0.0021</td>
+      <td>0.0130</td>
+    </tr>
+    <tr>
+      <th>ROE</th>
+      <td>0.0040</td>
+      <td>0.0108</td>
+      <td>-0.0090</td>
+    </tr>
+    <tr>
+      <th>STR</th>
+      <td>-0.0015</td>
+      <td>-0.0138</td>
+      <td>0.0135</td>
+    </tr>
+    <tr>
+      <th>SUE</th>
+      <td>0.0033</td>
+      <td>0.0003</td>
+      <td>0.0024</td>
+    </tr>
+    <tr>
+      <th>TURNOVER</th>
+      <td>0.0039</td>
+      <td>0.0256</td>
+      <td>-0.0229</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lib</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"factor_library.parquet"</span><span class="p">)</span>
+<span class="n">cum</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"strategy"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"overnight"</span><span class="p">,</span> <span class="s2">"intraday"</span><span class="p">])</span>
+<span class="n">shown</span> <span class="o">=</span> <span class="n">cum</span><span class="p">[</span><span class="s2">"overnight"</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">intersection</span><span class="p">([</span><span class="s2">"MOM"</span><span class="p">,</span> <span class="s2">"IVOL"</span><span class="p">])</span>
+<span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">cum</span><span class="p">[</span><span class="s2">"overnight"</span><span class="p">][</span><span class="n">shown</span><span class="p">])</span><span class="o">.</span><span class="n">cumprod</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">logy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Overnight legs, growth of $1"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'Overnight legs, growth of $1'}, xlabel='month'&gt;
+</pre></div>
+</div>
+<img alt="../../../_images/50f81ba1c1cd9c3e397ec0890590a505d0f9950c155e84788d6b84a16c71165e.png" src="../../../_images/50f81ba1c1cd9c3e397ec0890590a505d0f9950c155e84788d6b84a16c71165e.png" />
+</div>
+</div>
+</section>
+<section id="the-monitor-which-half-of-the-day-is-each-factor-earning-now">
+<h2>7. The monitor: which half of the day is each factor earning now?<a class="headerlink" href="#the-monitor-which-half-of-the-day-is-each-factor-earning-now" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"ext_monitor.parquet"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>strategy</th>
+      <th>as_of</th>
+      <th>tugofwar</th>
+      <th>tugofwar_z</th>
+      <th>alpha_on_60m</th>
+      <th>alpha_id_60m</th>
+      <th>nobs</th>
+      <th>driver</th>
+      <th>paper_classification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>ACCRUALS</td>
+      <td>2025-12-31</td>
+      <td>-0.000855</td>
+      <td>-1.083469</td>
+      <td>0.003672</td>
+      <td>-0.004694</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>BETA</td>
+      <td>2025-12-31</td>
+      <td>0.022049</td>
+      <td>-1.668250</td>
+      <td>-0.003885</td>
+      <td>0.006487</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>BM</td>
+      <td>2025-12-31</td>
+      <td>-0.002275</td>
+      <td>-0.933059</td>
+      <td>0.004972</td>
+      <td>-0.000554</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>INDMOM</td>
+      <td>2025-12-31</td>
+      <td>0.011675</td>
+      <td>0.659354</td>
+      <td>0.008837</td>
+      <td>-0.009080</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>overnight</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>INV</td>
+      <td>2025-12-31</td>
+      <td>0.008725</td>
+      <td>-1.102011</td>
+      <td>-0.003786</td>
+      <td>0.005085</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>ISSUE</td>
+      <td>2025-12-31</td>
+      <td>0.015197</td>
+      <td>0.371711</td>
+      <td>-0.005289</td>
+      <td>0.009359</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>IVOL</td>
+      <td>2025-12-31</td>
+      <td>0.017693</td>
+      <td>-0.852859</td>
+      <td>0.002361</td>
+      <td>0.009555</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>ME</td>
+      <td>2025-12-31</td>
+      <td>-0.010846</td>
+      <td>-1.504803</td>
+      <td>0.003132</td>
+      <td>-0.014402</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>MOM</td>
+      <td>2025-12-31</td>
+      <td>0.019255</td>
+      <td>0.901950</td>
+      <td>0.020380</td>
+      <td>-0.013364</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>overnight</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>ROE</td>
+      <td>2025-12-31</td>
+      <td>0.010062</td>
+      <td>0.573997</td>
+      <td>0.000034</td>
+      <td>0.009398</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>STR</td>
+      <td>2025-12-31</td>
+      <td>0.003639</td>
+      <td>-1.371015</td>
+      <td>-0.009937</td>
+      <td>-0.002059</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>overnight</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>SUE</td>
+      <td>2025-12-31</td>
+      <td>-0.004622</td>
+      <td>0.508571</td>
+      <td>0.000700</td>
+      <td>0.001989</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>overnight</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>TURNOVER</td>
+      <td>2025-12-31</td>
+      <td>0.019989</td>
+      <td>-0.786578</td>
+      <td>-0.008661</td>
+      <td>0.005587</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>ON_REV</td>
+      <td>2025-12-31</td>
+      <td>0.027592</td>
+      <td>-0.496206</td>
+      <td>0.011572</td>
+      <td>-0.017518</td>
+      <td>60</td>
+      <td>overnight</td>
+      <td>overnight</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>ID_REV</td>
+      <td>2025-12-31</td>
+      <td>0.021499</td>
+      <td>-1.481057</td>
+      <td>0.002389</td>
+      <td>0.017363</td>
+      <td>60</td>
+      <td>intraday</td>
+      <td>intraday</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="replication-scorecard-tolerances-fixed-in-advance-in-src-tolerances-py">
+<h2>8. Replication scorecard (tolerances fixed in advance in <code class="docutils literal notranslate"><span class="pre">src/tolerances.py</span></code>)<a class="headerlink" href="#replication-scorecard-tolerances-fixed-in-advance-in-src-tolerances-py" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"replication_checks.parquet"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>exhibit</th>
+      <th>item</th>
+      <th>ours</th>
+      <th>ours_t</th>
+      <th>paper</th>
+      <th>paper_t</th>
+      <th>criterion</th>
+      <th>passed</th>
+      <th>binding</th>
+      <th>diagnostic_note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Table 1</td>
+      <td>A overnight 1 excess</td>
+      <td>-0.006346</td>
+      <td>-2.650940</td>
+      <td>-0.0151</td>
+      <td>-7.76</td>
+      <td>sign (informational)</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Table 1</td>
+      <td>A overnight 1 capm</td>
+      <td>-0.008498</td>
+      <td>-4.652627</td>
+      <td>-0.0170</td>
+      <td>-9.88</td>
+      <td>sign (informational)</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Table 1</td>
+      <td>A overnight 1 ff3</td>
+      <td>-0.008478</td>
+      <td>-4.519030</td>
+      <td>-0.0173</td>
+      <td>-9.77</td>
+      <td>sign (informational)</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Table 1</td>
+      <td>A overnight 10 excess</td>
+      <td>0.024302</td>
+      <td>5.458983</td>
+      <td>0.0196</td>
+      <td>8.17</td>
+      <td>sign (informational)</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Table 1</td>
+      <td>A overnight 10 capm</td>
+      <td>0.021976</td>
+      <td>5.383554</td>
+      <td>0.0173</td>
+      <td>8.60</td>
+      <td>sign (informational)</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>67</th>
+      <td>Table 2</td>
+      <td>STR intraday</td>
+      <td>-0.013781</td>
+      <td>-3.720891</td>
+      <td>-0.0105</td>
+      <td>-3.25</td>
+      <td>same side, within 2 SE</td>
+      <td>True</td>
+      <td>True</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>Figure 1</td>
+      <td>first half-hour share</td>
+      <td>0.125175</td>
+      <td>NaN</td>
+      <td>0.1425</td>
+      <td>NaN</td>
+      <td>partial window; comparison only</td>
+      <td>True</td>
+      <td>False</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>69</th>
+      <td>Figure 1</td>
+      <td>U-shape</td>
+      <td>0.066996</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>first and last windows exceed every midday window</td>
+      <td>True</td>
+      <td>True</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>Figure 1</td>
+      <td>complete original sample</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+      <td>1.0000</td>
+      <td>NaN</td>
+      <td>every original month has sampled trades</td>
+      <td>False</td>
+      <td>True</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>Figure 3</td>
+      <td>1993-2000 trade-size coverage</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>historical TAQ required</td>
+      <td>False</td>
+      <td>True</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<p>72 rows × 10 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="what-can-taq-establish">
+<h2>9. What can TAQ establish?<a class="headerlink" href="#what-can-taq-establish" title="Link to this heading">#</a></h2>
+<p>The historical comparison begins in the first covered full month. Count
+the covered months before comparing the half-hour profile with the paper.
+The separate regime profiles describe trading volume and do not identify
+the effect of commission changes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">coverage</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"volume_coverage_paper.parquet"</span><span class="p">)</span>
+<span class="n">months</span> <span class="o">=</span> <span class="n">coverage</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">coverage</span><span class="p">[</span><span class="s2">"sampled_days"</span><span class="p">]</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"month"</span><span class="p">]</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"first observed month"</span><span class="p">:</span> <span class="n">months</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span>
+        <span class="s2">"last observed month"</span><span class="p">:</span> <span class="n">months</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
+        <span class="s2">"covered months"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">months</span><span class="p">),</span>
+        <span class="s2">"requested months"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">coverage</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>first observed month    2003-10-31 00:00:00
+last observed month     2013-12-31 00:00:00
+covered months                          123
+requested months                        252
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"taq_regimes.parquet"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>period</th>
+      <th>first month</th>
+      <th>last month</th>
+      <th>months</th>
+      <th>opening percent</th>
+      <th>closing percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Before Oct 2019</td>
+      <td>2003-10</td>
+      <td>2019-09</td>
+      <td>192</td>
+      <td>12.155</td>
+      <td>22.061</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Oct 2019 onward</td>
+      <td>2019-10</td>
+      <td>2025-12</td>
+      <td>75</td>
+      <td>12.086</td>
+      <td>34.727</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Retail episode 2020-21</td>
+      <td>2020-01</td>
+      <td>2021-12</td>
+      <td>24</td>
+      <td>13.338</td>
+      <td>30.792</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="did-the-factor-forecast-add-information">
+<h2>10. Did the factor forecast add information?<a class="headerlink" href="#did-the-factor-forecast-add-information" title="Link to this heading">#</a></h2>
+<p>The full and controls-only forecasting models use the same training months.
+Out-of-sample R² is positive when the full model makes smaller squared errors
+than a benchmark. The timing portfolio is a separate, gross-return test.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"ext_oos.parquet"</span><span class="p">)[</span>
+    <span class="p">[</span><span class="s2">"strategy"</span><span class="p">,</span> <span class="s2">"n_oos"</span><span class="p">,</span> <span class="s2">"oos_r2"</span><span class="p">,</span> <span class="s2">"oos_r2_vs_controls"</span><span class="p">,</span> <span class="s2">"cw_t"</span><span class="p">]</span>
+<span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>strategy</th>
+      <th>n_oos</th>
+      <th>oos_r2</th>
+      <th>oos_r2_vs_controls</th>
+      <th>cw_t</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>MOM</td>
+      <td>144</td>
+      <td>-0.005</td>
+      <td>0.006</td>
+      <td>1.425</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>ME</td>
+      <td>144</td>
+      <td>-1.668</td>
+      <td>-1.658</td>
+      <td>-2.428</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>BM</td>
+      <td>144</td>
+      <td>0.022</td>
+      <td>0.019</td>
+      <td>1.377</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>ROE</td>
+      <td>144</td>
+      <td>-0.177</td>
+      <td>-0.098</td>
+      <td>-0.237</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>INV</td>
+      <td>144</td>
+      <td>-0.142</td>
+      <td>-0.105</td>
+      <td>-1.404</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>BETA</td>
+      <td>144</td>
+      <td>-0.001</td>
+      <td>-0.005</td>
+      <td>0.186</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>IVOL</td>
+      <td>144</td>
+      <td>-0.017</td>
+      <td>-0.013</td>
+      <td>0.735</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>ISSUE</td>
+      <td>144</td>
+      <td>-0.223</td>
+      <td>-0.232</td>
+      <td>0.749</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>ACCRUALS</td>
+      <td>144</td>
+      <td>-0.186</td>
+      <td>-0.064</td>
+      <td>-0.276</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>TURNOVER</td>
+      <td>144</td>
+      <td>-0.166</td>
+      <td>-0.120</td>
+      <td>-1.214</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>STR</td>
+      <td>144</td>
+      <td>-0.358</td>
+      <td>-0.331</td>
+      <td>1.362</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">timing</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"ext_timing.parquet"</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">timing</span><span class="p">)</span><span class="o">.</span><span class="n">cumprod</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Out-of-sample factor timing"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'Out-of-sample factor timing'}, xlabel='month'&gt;
+</pre></div>
+</div>
+<img alt="../../../_images/2c5ea81f18fc4541d6662f0e76e0f4ddfc493501cf95b1e125dab85e1c1e806c.png" src="../../../_images/2c5ea81f18fc4541d6662f0e76e0f4ddfc493501cf95b1e125dab85e1c1e806c.png" />
+</div>
+</div>
+</section>
+</section>
+
+<div class="section ablog__blog_comments">
+   
+</div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../../project_overview/lineage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How each exhibit is built</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../charts.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chart List</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cleaned-monthly-panel-in-aggregate">2. The cleaned monthly panel, in aggregate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation">3. Data validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-persistence-and-reversal-10-1-spreads">4. Table 1: persistence and reversal (10-1 spreads)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-2-does-it-last-for-years">5. Figure 2: does it last for years?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-2-and-the-factor-library-extension">6. Table 2 and the factor library (extension)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-monitor-which-half-of-the-day-is-each-factor-earning-now">7. The monitor: which half of the day is each factor earning now?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replication-scorecard-tolerances-fixed-in-advance-in-src-tolerances-py">8. Replication scorecard (tolerances fixed in advance in <code class="docutils literal notranslate"><span class="pre">src/tolerances.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-taq-establish">9. What can TAQ establish?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-the-factor-forecast-add-information">10. Did the factor forecast add information?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FINM 32800 Group p05
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, FINM 32800 Group p05.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
