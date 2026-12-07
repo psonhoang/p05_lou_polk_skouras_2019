@@ -157,7 +157,11 @@ def check_macros(m: dict) -> None:
     else:
         m["RepPassed"] = m["RepTotal"] = NA
     vc = load("validation_checks")
+    m["FirstCRSPOpenYear"] = NA
     if vc is not None:
+        years = vc.loc[vc["check"].eq("First year with a usable CRSP open"), "value"]
+        if not years.empty:
+            m["FirstCRSPOpenYear"] = num(years.iloc[0], 0)
         binding = vc[vc["binding"]] if "binding" in vc else vc
         m["ValPassed"], m["ValTotal"] = str(int(binding.passed.sum())), str(len(binding))
         for key, pat in (

@@ -78,6 +78,8 @@ def clean_daily_year(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
             "siccd": df.get("siccd", pd.NA),
         }
     )
+    eligible = out["prc"].ge(config("MIN_PRICE"))
+    unusable_open = out["open_missing"] | out["ret_id"].isna()
     log = {
         "stock_days": int((~delist).sum()),
         "delisting_rows": int(delist.sum()),
@@ -86,10 +88,8 @@ def clean_daily_year(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "open_raw_missing": int((raw_open.isna() & ~delist).sum()),
         "open_rejected_range": int((raw_open.notna() & opn.isna() & ~delist).sum()),
         "open_missing_used": int(out["open_missing"].sum()),
-        "stock_days_price_ge5": int((out["prc"] >= config("MIN_PRICE")).sum()),
-        "open_missing_price_ge5": int(
-            (out["open_missing"] & (out["prc"] >= config("MIN_PRICE"))).sum()
-        ),
+        "stock_days_price_ge5": int(eligible.sum()),
+        "open_missing_price_ge5": int((eligible & unusable_open).sum()),
     }
     return out, log
 
@@ -135,7 +135,9 @@ def main() -> None:
         regular_permnos.update(comp.loc[~comp["is_delist"], "permno"].astype(int))
         comp.to_parquet(components_path(year), index=False)
         monthly.append(monthly_from_components(comp))
-        exchange = comp[comp["prc"].ge(config("MIN_PRICE"))].groupby("primaryexch")["open_missing"]
+        eligible = comp.loc[comp["prc"].ge(config("MIN_PRICE"))]
+        unusable_open = eligible["open_missing"] | eligible["ret_id"].isna()
+        exchange = unusable_open.groupby(eligible["primaryexch"])
         exch_logs.append(
             exchange.agg(stock_days="size", missing_open="sum").assign(year=year).reset_index()
         )

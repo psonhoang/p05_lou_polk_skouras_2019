@@ -181,7 +181,7 @@ providers = ["WRDS"]
 provider_links = ["https://wrds-www.wharton.upenn.edu/"]
 docs = "One row per calendar year and primary listing exchange. The denominator is recorded stock-days priced at least five dollars. Missing, invalid, or unusable opens are counted."
 name = "Usable CRSP opens by listing exchange"
-description = "Annual coverage for stock-days priced at least five dollars."
+description = "Annual coverage for stock-days priced at least five dollars, including the pre-analysis lookback years."
 sources = ["clean_crsp_daily"]
 path = "./_output/results/exchange_open_coverage.parquet"
 

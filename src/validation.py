@@ -310,7 +310,6 @@ def main() -> None:
 
     exchange = pd.read_parquet(DATA_DIR / "crsp_exchange_coverage.parquet")
     exchange["open_coverage"] = 1 - exchange["missing_open"] / exchange["stock_days"]
-    exchange = exchange[exchange["year"] >= start.year]
     exchange.to_parquet(RESULTS_DIR / "exchange_open_coverage.parquet", index=False)
     plot_lines(
         exchange.pivot(index="year", columns="primaryexch", values="open_coverage"),
@@ -324,6 +323,17 @@ def main() -> None:
         RESULTS_DIR / "delisting_coverage.parquet", index=False
     )
     cov = coverage_by_year(log)
+    first_open_year = cov.loc[cov["open_coverage"].gt(0), "year"].min()
+    rows.append(
+        row(
+            "First year with a usable CRSP open",
+            first_open_year,
+            "coverage diagnostic",
+            pd.notna(first_open_year),
+            "Based on the price-screened CIZ pull, including the pre-analysis years.",
+            binding=False,
+        )
+    )
     cov = cov[cov["year"] >= start.year]
     worst = cov["open_coverage"].min()
     rows.append(

@@ -8,7 +8,7 @@ PyDoit pipeline on the ChartBook cookiecutter template.
 
 | Exhibit | What it shows | Windows |
 |---|---|---|
-| Decomposition | Daily and monthly overnight/intraday returns for every CRSP common stock | 1991-2025 |
+| Decomposition | Daily and monthly overnight/intraday returns for CRSP common stocks | 1993-2025 analysis; raw pull begins in 1991 |
 | Table 1 | Overnight/intraday persistence and reversal (deciles, excess/CAPM/FF3, NW-12) | paper, full, post |
 | Figure 2 | 4 tests x 60 lags = 240 t-statistics | paper, full, post |
 | Table 2 | Overnight/intraday CAPM alphas of CRSP + 13 strategies | paper, full, post |
