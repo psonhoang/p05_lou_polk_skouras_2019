@@ -198,7 +198,8 @@ slope is positive for \stat{ExtOosPositiveSlope}.}
 \gentable{ext_oos}\end{table}
 \begin{table}[H]\centering
 \caption{\textbf{Factor timing with frozen coefficients.} Each sleeve takes the sign of
-its forecast relative to the training mean. The static benchmark holds the same
+its forecast relative to the training mean, so long and short positions have equal
+absolute weights. The static benchmark holds the same
 factor universe with equal budgets. Returns are gross of costs. Takeaway: over
 \stat{ExtTimingMonths} out-of-sample months the annualized Sharpe ratio is
 \stat{ExtTimingSharpeFull} with TugOfWar timing, \stat{ExtTimingSharpeControls} with
@@ -234,9 +235,9 @@ classification; for those factors, the paper's open-or-close trading advice is o
 \gentable{ext_monitor}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_tugofwar_history}
 \caption{Smoothed factor-level TugOfWar signal through time, standardized for display.
-Forecasts use the unstandardized signal along with the controls. Each sleeve takes the
-sign of its forecast relative to the training mean, with equal absolute weights for long
-and short positions.}
+Forecasts use the unstandardized signal along with the controls. Takeaway: the signal is
+a long-half-life moving average, so it moves slowly and the out-of-sample period holds few
+independent swings in it, which limits the power of the out-of-sample test.}
 \end{figure}
 \begin{figure}[H]\centering\genfigure{ext_rolling_on_minus_id}
 \caption{\textbf{Raw-return context for the factor monitor.} The plot shows the trailing
