@@ -136,6 +136,10 @@ def test_table2_dominant_legs_agree_with_paper_classification():
     assert {s for s, leg in derived.items() if leg == "overnight"} == OVERNIGHT_STRATEGIES
 
 
+def test_table2_equal_alphas_are_a_tie():
+    assert dominant_leg(0.0, 0.0) == "tie"
+
+
 def test_table2_dominant_check_catches_swapped_legs_within_se_band():
     """ME legs inside both 2-SE bands but with overnight > intraday fail the dominant check."""
     res = pd.DataFrame(

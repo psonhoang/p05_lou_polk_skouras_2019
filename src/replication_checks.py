@@ -40,13 +40,15 @@ def table2_cell_ok(est: float, p_est: float, p_t: float) -> bool:
 
 
 def dominant_leg(overnight: float, intraday: float) -> str | None:
-    """Which leg carries the larger premium: 'overnight', 'intraday' or None if unknown.
+    """Return the larger premium's leg, "tie" for equality, or None if unknown.
 
     >>> dominant_leg(0.0098, -0.0002), dominant_leg(-0.0010, 0.0048), dominant_leg(np.nan, 0.01)
     ('overnight', 'intraday', None)
     """
     if not np.isfinite([overnight, intraday]).all():
         return None
+    if overnight == intraday:
+        return "tie"
     return "overnight" if overnight > intraday else "intraday"
 
 
@@ -157,6 +159,9 @@ def table2_dominant_checks(res: pd.DataFrame) -> list[dict]:
         }
         on, idr = (float(e.iloc[0]) if len(e) == 1 else np.nan for e in est.values())
         ours, paper = dominant_leg(on, idr), dominant_leg(paper_on, paper_id)
+        criterion = f"{paper} leg dominates"
+        if ours == "tie":
+            criterion += " (our alphas tie)"
         rows.append(
             {
                 "exhibit": "Table 2",
@@ -165,7 +170,7 @@ def table2_dominant_checks(res: pd.DataFrame) -> list[dict]:
                 "ours_t": np.nan,
                 "paper": paper_id - paper_on,
                 "paper_t": np.nan,
-                "criterion": f"{paper} leg dominates",
+                "criterion": criterion,
                 "passed": ours == paper,
                 "binding": True,
             }
