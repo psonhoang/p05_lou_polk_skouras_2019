@@ -143,7 +143,7 @@ to \stat{VolFullTo}. The final half hour accounts for \stat{VolFullLast} of samp
 \caption{Opening and closing shares by regime. The retail episode is a subset of the post-October 2019 window.}
 \gentable{taq_regimes}\end{table}
 \begin{figure}[H]\centering\genfigure{figure1_regimes}
-\caption{Half-hour volume profiles by regime. These differences are descriptive and may also reflect venue mix, sampling, or reporting changes.}
+\caption{Half-hour volume profiles by regime. The earliest regime starts in \stat{TaqStart}, when our Daily TAQ access begins. Takeaway: compare the last-half-hour bars across regimes to see the shift toward the close. These differences are descriptive and may also reflect venue mix, sampling, or reporting changes.}
 \end{figure}
 
 \begin{figure}[H]\centering\genfigure{trade_size_modern}
@@ -171,12 +171,16 @@ The cleaning pass retained \stat{DelistingReturns} available CIZ delisting-retur
 \end{figure}
 
 \section{Extension: an overnight/intraday factor library and TugOfWar out of sample}
-\textit{The scope follows the group pitch. Instructor approval is pending in this build.} The pipeline exports monthly close-to-close, overnight and intraday returns for every
+The extension is the one recorded in the README's Extension section. The pipeline exports monthly close-to-close, overnight and intraday returns for every
 strategy as \texttt{factor\_library.csv}. We then (i) re-estimate the paper's Table~5
 forecasting regressions in-sample, (ii) freeze those coefficients and forecast
 \stat{PostStart}--\stat{EndDate}, (iii) test for shifts around zero commissions
 (\stat{ZeroCommission}) and the 2020--21 retail episode, and (iv) report a monitor of each
 factor's current reading.
+
+\paragraph{Headline.} \stat{ExtOosSentence}. We report this result as it came out: a
+forecast that fit 1993--2013 and does not carry into later years is a finding about the
+signal, not a failure of the pipeline.
 
 \begin{table}[H]\centering
 \caption{\textbf{In-sample TugOfWar regressions} (paper sample). Takeaway: the TugOfWar
@@ -188,33 +192,51 @@ significant for \stat{ExtInsSig}; joint p-value \stat{ExtJointPIns}.}
 mean \citep{campbell2008predicting}, return forecasts from a controls-only model, and
 Clark--West t-statistics against the controls-only model
 \citep{clark2007approximately}. Takeaway: the median OOS $R^2$ is \stat{ExtOosRsqMedian},
-\stat{ExtOosPositiveRsq} of \stat{ExtN} strategies beat the historical mean, and the OOS
+\stat{ExtOosPositiveRsq} of \stat{ExtN} strategies beat the historical mean,
+\stat{ExtOosBeatControls} beat the controls-only forecast, and the OOS
 slope is positive for \stat{ExtOosPositiveSlope}.}
 \gentable{ext_oos}\end{table}
 \begin{table}[H]\centering
 \caption{\textbf{Factor timing with frozen coefficients.} Each sleeve takes the sign of
 its forecast relative to the training mean. The static benchmark holds the same
-factor universe with equal budgets. Returns are gross of costs.}
+factor universe with equal budgets. Returns are gross of costs. Takeaway: over
+\stat{ExtTimingMonths} out-of-sample months the annualized Sharpe ratio is
+\stat{ExtTimingSharpeFull} with TugOfWar timing, \stat{ExtTimingSharpeControls} with
+controls-only timing and \stat{ExtTimingSharpeStatic} for the static allocation, so timing
+adds value only if the first number exceeds the last.}
 \gentable{ext_timing}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_factor_timing}
 \caption{Cumulative gross portfolio value from the same out-of-sample months.
-The static allocation gives the return to holding the factors without a timing rule.}
+The static allocation gives the return to holding the factors without a timing rule.
+Takeaway: the gap between the TugOfWar line and the static line is the cumulative
+value of timing before costs; a gap that opens only in a few months rests on few bets.}
 \end{figure}
 
 \begin{table}[H]\centering
 \caption{\textbf{Regime shifts in the overnight/intraday split.} t-statistics of the
 change in CAPM alpha of each leg after \stat{ZeroCommission} and during 2020--21.
-Takeaway: shifts with large t-statistics flag strategies whose timing of returns changed
-with retail participation.}
+Takeaway: \stat{ExtShiftPostSig} of \stat{ExtShiftPostN} overnight or intraday alpha
+shifts after \stat{ZeroCommission} have $|t| > 1.96$. Those strategies are the ones whose
+timing of returns changed with retail participation.}
 \gentable{ext_regime_shift}\end{table}
 \begin{table}[H]\centering
-\caption{Interaction of TugOfWar with the post-October 2019 period. The interactions measure associations, with a short post-change sample.}
+\caption{Interaction of TugOfWar with the post-October 2019 period. The interactions
+measure associations. Takeaway: the TugOfWar slope changes with $|t| > 1.96$ after
+\stat{ZeroCommission} for \stat{ExtRegTowSig} of \stat{ExtRegTowN} strategies. The
+post-change sample has only \stat{ZeroCommissionMonths} months, so an insignificant
+interaction is weak evidence that nothing changed.}
 \gentable{ext_regime_tow}\end{table}
 \begin{table}[H]\centering
-\caption{Current factor monitor. Driver is the higher CAPM alpha over the latest complete sixty-month window.}
+\caption{Current factor monitor. Driver is the higher CAPM alpha over the latest complete
+sixty-month window. Takeaway: as of \stat{ExtMonitorAsOf}, \stat{ExtMonitorFlipped} of
+\stat{ExtMonitorN} factors earn their recent alpha on the opposite leg from the paper's
+classification; for those factors, the paper's open-or-close trading advice is out of date.}
 \gentable{ext_monitor}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_tugofwar_history}
-\caption{Smoothed factor-level TugOfWar signal through time, standardized for display. Forecasts use the unstandardized signal.}
+\caption{Smoothed factor-level TugOfWar signal through time, standardized for display.
+Forecasts use the unstandardized signal. Takeaway: the frozen model bets hardest when a
+factor's line is far from zero, so the months where lines spike are where the
+out-of-sample results above are decided.}
 \end{figure}
 \begin{figure}[H]\centering\genfigure{ext_rolling_on_minus_id}
 \caption{\textbf{Raw-return context for the factor monitor.} The plot shows the trailing
@@ -247,6 +269,19 @@ sampled days per month, aggregated inside WRDS, rather than every day.
 the volatility control and omit the characteristic-spread and short-interest controls.
 \item \textbf{CRSP format.} The update requires CRSP's CIZ format; legacy files stop in
 2024.
+\item \textbf{Where the extension stops being reliable.}
+  \begin{itemize}
+  \item The regime volume profiles start in \stat{TaqStart}, when our Daily TAQ access
+  begins, so the earliest regime covers \stat{TaqStart}--\stat{PaperEnd} rather than the
+  paper's full sample, and every profile uses sampled days.
+  \item The post-\stat{ZeroCommission} window has \stat{ZeroCommissionMonths} months.
+  Regime tests on so short a sample have little power.
+  \item TugOfWar coefficients are frozen at their 1993--2013 values by design. If the
+  relation drifts, the forecasts and timing weights drift away from it with no warning.
+  \item Timing returns are gross of trading costs, which would reduce any timing gain.
+  \item The monitor reflects data through \stat{EndDate}. It refreshes only when the
+  pipeline is rerun with a later \texttt{END\_DATE}.
+  \end{itemize}
 \end{itemize}
 
 

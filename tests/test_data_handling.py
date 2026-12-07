@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from generate_report_stats import macro_name
+from generate_report_stats import NA, extension_result_macros, macro_name
 from pull_fama_french import parse_french_csv, standardize_factor_names
 from pull_taq import bucket_sql, sample_trading_days, table_and_columns
 from volume_shares import average_shares, monthly_shares
@@ -92,6 +92,36 @@ def test_macro_names_are_latex_safe():
     """Macro names contain letters only."""
     name = macro_name("FigTwo", "paper", "overnight->intraday", "sigshare")
     assert name.isalpha() and name == "FigTwoPaperOvernightIntradaySigshare"
+
+
+def test_extension_caption_macros_count_the_right_rows():
+    """Caption takeaways count wins, significant shifts and Sharpe ratios correctly."""
+    oos = pd.DataFrame({"oos_r2_vs_controls": [0.01, -0.02, 0.0]})
+    timing = pd.DataFrame(
+        {"full": [0.01, 0.03], "controls": [0.02, 0.02 + 1e-9], "static": [-0.01, 0.01]}
+    )
+    rtow = pd.DataFrame({"t_tow_x_post": [2.5, -2.0, 1.0]})
+    rshift = pd.DataFrame(
+        {
+            "regime": ["post_oct2019"] * 3 + ["retail_2020_21"],
+            "component": ["overnight", "intraday", "close", "overnight"],
+            "t_shift": [3.0, 0.5, 9.0, 9.0],
+        }
+    )
+    m = extension_result_macros(oos, timing, rtow, rshift)
+    assert m["ExtOosBeatControls"] == "1"  # a tie with the benchmark is not a win
+    assert m["ExtTimingMonths"] == "2"
+    assert m["ExtTimingSharpeFull"] == f"{np.sqrt(12) * 0.02 / np.std([0.01, 0.03], ddof=1):.2f}"
+    assert m["ExtTimingSharpeStatic"] == "0.00"
+    assert (m["ExtRegTowSig"], m["ExtRegTowN"]) == ("2", "3")
+    # only post-Oct-2019 overnight and intraday legs count; the close leg is excluded
+    assert (m["ExtShiftPostSig"], m["ExtShiftPostN"]) == ("1", "2")
+
+
+def test_extension_caption_macros_are_na_before_the_extension_runs():
+    """Missing results print n/a instead of failing the report build."""
+    m = extension_result_macros(None, None, None, None)
+    assert set(m.values()) == {NA}
 
 
 def test_analysis_dates_cannot_be_overridden_by_environment(monkeypatch):
