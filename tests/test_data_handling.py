@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from generate_report_stats import macro_name
+import pull_taq
+from generate_report_stats import NA, extension_result_macros, macro_name
 from pull_fama_french import parse_french_csv, standardize_factor_names
 from pull_taq import bucket_sql, sample_trading_days, table_and_columns
 from volume_shares import average_shares, monthly_shares
@@ -94,6 +95,36 @@ def test_macro_names_are_latex_safe():
     assert name.isalpha() and name == "FigTwoPaperOvernightIntradaySigshare"
 
 
+def test_extension_caption_macros_count_the_right_rows():
+    """Caption takeaways count wins, significant shifts and Sharpe ratios correctly."""
+    oos = pd.DataFrame({"oos_r2_vs_controls": [0.01, -0.02, 0.0]})
+    timing = pd.DataFrame(
+        {"full": [0.01, 0.03], "controls": [0.02, 0.02 + 1e-9], "static": [-0.01, 0.01]}
+    )
+    rtow = pd.DataFrame({"t_tow_x_post": [2.5, -2.0, 1.0]})
+    rshift = pd.DataFrame(
+        {
+            "regime": ["post_oct2019"] * 3 + ["retail_2020_21"],
+            "component": ["overnight", "intraday", "close", "overnight"],
+            "t_shift": [3.0, 0.5, 9.0, 9.0],
+        }
+    )
+    m = extension_result_macros(oos, timing, rtow, rshift)
+    assert m["ExtOosBeatControls"] == "1"  # a tie with the benchmark is not a win
+    assert m["ExtTimingMonths"] == "2"
+    assert m["ExtTimingSharpeFull"] == f"{np.sqrt(12) * 0.02 / np.std([0.01, 0.03], ddof=1):.2f}"
+    assert m["ExtTimingSharpeStatic"] == "0.00"
+    assert (m["ExtRegTowSig"], m["ExtRegTowN"]) == ("2", "3")
+    # only post-Oct-2019 overnight and intraday legs count; the close leg is excluded
+    assert (m["ExtShiftPostSig"], m["ExtShiftPostN"]) == ("1", "2")
+
+
+def test_extension_caption_macros_are_na_before_the_extension_runs():
+    """Missing results print n/a instead of failing the report build."""
+    m = extension_result_macros(None, None, None, None)
+    assert set(m.values()) == {NA}
+
+
 def test_analysis_dates_cannot_be_overridden_by_environment(monkeypatch):
     """START/END dates are committed constants, immune to .env or env vars."""
     import settings
@@ -101,3 +132,80 @@ def test_analysis_dates_cannot_be_overridden_by_environment(monkeypatch):
     monkeypatch.setenv("END_DATE", "2099-01-01")
     assert settings.config("END_DATE") == settings.ANALYSIS_DATES["END_DATE"]
     assert settings.config("START_DATE").year == 1993
+
+
+class _FakeWrds:
+    """Stands in for a WRDS connection: ``fail`` picks an error to raise per query,
+    and ``empty_days`` are days whose TAQ query returns no rows."""
+
+    def __init__(self, fail=None, empty_days=()):
+        self.fail = fail or (lambda query: None)
+        self.empty_days = set(empty_days)
+        self.closed = False
+
+    def raw_sql(self, query, params=None):
+        error = self.fail(query)
+        if error is not None:
+            raise error
+        if "DISTINCT ticker" in query:
+            self.day = params["day"]
+            return pd.DataFrame({"ticker": ["AAA"]})
+        if self.day in self.empty_days:
+            return pd.DataFrame()
+        return pd.DataFrame(
+            {"bucket": [0], "size_class": ["small"], "dollar_volume": [1.0], "n_trades": [1]}
+        )
+
+    def close(self):
+        self.closed = True
+
+
+def _dropped_connection():
+    from sqlalchemy import exc as sa_exc
+
+    return sa_exc.OperationalError("SELECT", {}, Exception("server closed the connection"))
+
+
+def test_taq_pull_reconnects_after_a_dropped_connection(tmp_path):
+    """A dropped connection is replaced and the same day succeeds on retry."""
+    day = pd.Timestamp("2020-01-02")
+    first = _FakeWrds(lambda q: None if "DISTINCT" in q else _dropped_connection())
+    second = _FakeWrds()
+    connections, waits = iter([first, second]), []
+    errors = pull_taq.pull_one_batch(
+        [day], set(), tmp_path, False, connect=lambda: next(connections), wait=waits.append
+    )
+    assert errors == []
+    assert (tmp_path / "buckets_20200102.parquet").is_file()
+    assert first.closed and second.closed
+    assert waits == [pull_taq.RETRY_WAIT_SECONDS]
+
+
+def test_taq_pull_stops_cleanly_when_wrds_stays_down(tmp_path):
+    """After MAX_ATTEMPTS failed logins the batch reports every remaining day."""
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    waits = []
+
+    def refuse():
+        raise EOFError  # what wrds raises when login fails and it cannot prompt
+
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=refuse, wait=waits.append
+    )
+    assert [e["date"] for e in errors] == days
+    assert "not attempted" in errors[1]["error"]
+    assert len(waits) == pull_taq.MAX_ATTEMPTS - 1
+
+
+def test_taq_pull_does_not_retry_data_errors(tmp_path):
+    """An empty result is recorded once, and the next day reuses the same connection."""
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    db = _FakeWrds(empty_days={days[0].date()})
+    connects, waits = [], []
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=lambda: connects.append(1) or db, wait=waits.append
+    )
+    assert [e["date"] for e in errors] == [days[0]]
+    assert "No matching trades" in errors[0]["error"]
+    assert (tmp_path / "buckets_20200103.parquet").is_file()
+    assert len(connects) == 1 and waits == []

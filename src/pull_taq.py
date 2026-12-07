@@ -20,12 +20,20 @@ the CRSP trading calendar with a fixed seed (TAQ_SEED). This is a documented
 approximation to the paper's all-days aggregation. Each day is cached as its
 own parquet file, so the pull is resumable.
 
+WRDS connections sometimes drop mid-pull. TCP keepalives and a per-query
+timeout turn a dead connection into an error instead of a hang; the day is
+then retried on a fresh connection, up to MAX_ATTEMPTS times. If WRDS stays
+unreachable, the batch stops, the remaining days are reported as failed, and
+rerunning `doit` resumes from the cached days.
+
 Trades with correction codes other than "regular" are dropped. Sale
 conditions are not filtered (documented limitation).
 """
 
 from __future__ import annotations
 
+import contextlib
+import time
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
@@ -48,6 +56,17 @@ from wrds_sources import (
 DATA_DIR = Path(config("DATA_DIR"))
 TAQ_DIR = DATA_DIR / "taq_daily_agg"
 OPEN_SECONDS = 9 * 3600 + 30 * 60  # 34200
+MAX_ATTEMPTS = 4  # one try plus three retries per day
+RETRY_WAIT_SECONDS = 20  # waits grow linearly: 20 s, 40 s, 60 s
+# Keepalives notice a dead link (e.g. after the machine sleeps) within about
+# two minutes; the server cancels any single query after 15 minutes.
+TAQ_CONNECT_ARGS = {
+    "keepalives": 1,
+    "keepalives_idle": 60,
+    "keepalives_interval": 15,
+    "keepalives_count": 4,
+    "options": "-c statement_timeout=900000",
+}
 
 
 def sample_trading_days(
@@ -149,62 +168,150 @@ def cache_version() -> str:
     return version.hexdigest()[:12]
 
 
+def taq_connection():
+    """WRDS connection for the TAQ pull, with keepalives and a query timeout."""
+    return get_wrds_connection(connect_args=TAQ_CONNECT_ARGS)
+
+
+def is_connection_error(exc: BaseException) -> bool:
+    """True when ``exc`` means the WRDS link failed, so a fresh connection may succeed.
+
+    >>> is_connection_error(EOFError())  # wrds asks for a password when login fails
+    True
+    >>> is_connection_error(ValueError("No matching trades"))
+    False
+    """
+    if getattr(exc, "connection_invalidated", False):
+        return True
+    from sqlalchemy import exc as sa_exc
+
+    transient = (
+        sa_exc.OperationalError,  # includes server disconnects and query timeouts
+        sa_exc.InterfaceError,
+        sa_exc.PendingRollbackError,  # a session left unusable by a disconnect
+        EOFError,
+        ConnectionError,
+        TimeoutError,
+    )
+    return isinstance(exc, transient)
+
+
+def close_quietly(db) -> None:
+    """Close a connection that may already be broken; returns None for reassignment."""
+    if db is not None:
+        # a dead connection can fail to close; it is discarded either way
+        with contextlib.suppress(Exception):
+            db.close()
+
+
+def connect_with_retries(connect=taq_connection, wait=time.sleep):
+    """Open a connection, retrying transient failures like the per-day pulls do."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return connect()
+        except Exception as exc:
+            if not is_connection_error(exc) or attempt == MAX_ATTEMPTS:
+                raise
+            print(f"WRDS connection failed ({type(exc).__name__}); retrying", flush=True)
+            wait(RETRY_WAIT_SECONDS * attempt)
+
+
+def day_outputs(day, cache: Path, validation_days, force: bool) -> tuple[Path | None, ...]:
+    """Cache files still to be written for ``day`` (None where nothing is needed)."""
+    out_b = cache / f"buckets_{day:%Y%m%d}.parquet"
+    out_s = cache / f"symbols_{day:%Y%m%d}.parquet"
+    need_buckets = force or not out_b.exists()
+    need_symbols = day in validation_days and (force or not out_s.exists())
+    return (out_b if need_buckets else None, out_s if need_symbols else None)
+
+
+def pull_day(db, day: pd.Timestamp, out_b: Path | None, out_s: Path | None) -> list[str]:
+    """Run the bucket and/or symbol query for one day and cache each result."""
+    table, cols = table_and_columns(day)
+    tickers = db.raw_sql(
+        f"""
+        SELECT DISTINCT ticker FROM {CRSP_DAILY_TABLE}
+        WHERE dlycaldt = %(day)s AND ticker IS NOT NULL
+          AND ({CRSP_COMMON_STOCK_FILTER})
+        """,
+        params={"day": day.date()},
+    )
+    params = {"syms": sorted(tickers["ticker"].tolist())}
+    grace = config("TAQ_CLOSE_GRACE_SECONDS")
+    jobs = []
+    if out_b is not None:
+        small, large = config("TAQ_SMALL_TRADE_USD"), config("TAQ_LARGE_TRADE_USD")
+        jobs.append((out_b, bucket_sql(table, cols, grace, small, large)))
+    if out_s is not None:
+        jobs.append((out_s, symbol_sql(table, cols, grace)))
+    counts = []
+    for out, query in jobs:
+        data = db.raw_sql(query, params=params)
+        if data.empty:
+            raise ValueError(f"No matching trades for {out.stem}")
+        tmp = out.with_suffix(".tmp")
+        data.assign(date=day).to_parquet(tmp, index=False)
+        tmp.replace(out)
+        counts.append(f"{len(data)} {out.name.split('_')[0]}")
+    return counts
+
+
 def pull_one_batch(
-    days: list[pd.Timestamp], validation_days: set[pd.Timestamp], cache: Path, force: bool
+    days: list[pd.Timestamp],
+    validation_days: set[pd.Timestamp],
+    cache: Path,
+    force: bool,
+    connect=taq_connection,
+    wait=time.sleep,
 ) -> list[dict]:
-    """Pull each required aggregate; symbol diagnostics use fixed quarterly dates."""
-    db = get_wrds_connection()
-    errors = []
+    """Pull each required aggregate, reconnecting after a dropped WRDS connection.
+
+    A day that still fails with a connection error after MAX_ATTEMPTS ends the
+    batch: it and the batch's remaining days are reported as failed, so a
+    rerun resumes from the cache. Other errors are recorded and the batch
+    moves on to the next day.
+    """
+    db, errors = None, []
     try:
-        for day in days:
-            out_b = cache / f"buckets_{day:%Y%m%d}.parquet"
-            out_s = cache / f"symbols_{day:%Y%m%d}.parquet"
-            need_buckets = force or not out_b.exists()
-            need_symbols = day in validation_days and (force or not out_s.exists())
-            if not (need_buckets or need_symbols):
+        for i, day in enumerate(days):
+            out_b, out_s = day_outputs(day, cache, validation_days, force)
+            if out_b is None and out_s is None:
                 continue
-            table, cols = table_and_columns(day)
-            try:
-                tickers = db.raw_sql(
-                    f"""
-                    SELECT DISTINCT ticker FROM {CRSP_DAILY_TABLE}
-                    WHERE dlycaldt = %(day)s AND ticker IS NOT NULL
-                      AND ({CRSP_COMMON_STOCK_FILTER})
-                    """,
-                    params={"day": day.date()},
-                )
-                params = {"syms": sorted(tickers["ticker"].tolist())}
-                grace = config("TAQ_CLOSE_GRACE_SECONDS")
-                jobs = []
-                if need_buckets:
-                    jobs.append(
-                        (
-                            out_b,
-                            bucket_sql(
-                                table,
-                                cols,
-                                grace,
-                                config("TAQ_SMALL_TRADE_USD"),
-                                config("TAQ_LARGE_TRADE_USD"),
-                            ),
+            for attempt in range(1, MAX_ATTEMPTS + 1):
+                try:
+                    if db is None:
+                        db = connect()
+                    counts = pull_day(db, day, out_b, out_s)
+                    print(f"{day:%Y-%m-%d}: {', '.join(counts)}", flush=True)
+                    break
+                except Exception as exc:  # every failure is recorded, not raised
+                    lost = is_connection_error(exc)
+                    if not isinstance(exc, ValueError):  # discard a possibly broken session
+                        db = close_quietly(db)
+                    if lost and attempt < MAX_ATTEMPTS:
+                        print(
+                            f"{day:%Y-%m-%d}: connection lost ({type(exc).__name__}); "
+                            f"reconnecting, retry {attempt} of {MAX_ATTEMPTS - 1}",
+                            flush=True,
                         )
-                    )
-                if need_symbols:
-                    jobs.append((out_s, symbol_sql(table, cols, grace)))
-                counts = []
-                for out, query in jobs:
-                    data = db.raw_sql(query, params=params)
-                    if data.empty:
-                        raise ValueError(f"No matching trades for {out.stem}")
-                    tmp = out.with_suffix(".tmp")
-                    data.assign(date=day).to_parquet(tmp, index=False)
-                    tmp.replace(out)
-                    counts.append(f"{len(data)} {out.name.split('_')[0]}")
-                print(f"{day:%Y-%m-%d}: {', '.join(counts)}", flush=True)
-            except Exception as exc:
-                errors.append({"date": day, "table": table, "error": str(exc)[:220]})
+                        wait(RETRY_WAIT_SECONDS * attempt)
+                        continue
+                    table = table_and_columns(day)[0]
+                    errors.append({"date": day, "table": table, "error": str(exc)[:220]})
+                    if lost:
+                        errors += [
+                            {
+                                "date": later,
+                                "table": table_and_columns(later)[0],
+                                "error": "not attempted: WRDS connection kept failing",
+                            }
+                            for later in days[i + 1 :]
+                            if day_outputs(later, cache, validation_days, force) != (None, None)
+                        ]
+                        return errors
+                    break
     finally:
-        db.close()
+        close_quietly(db)
     return errors
 
 
@@ -213,7 +320,7 @@ def pull_taq(force: bool = False) -> None:
     cache = TAQ_DIR / cache_version()
     cache.mkdir(parents=True, exist_ok=True)
     start, end = (pd.Timestamp(config(key)) for key in ("TAQ_START_DATE", "END_DATE"))
-    db = get_wrds_connection()
+    db = connect_with_retries()
     try:
         calendar = available_trade_dates(db)
     finally:

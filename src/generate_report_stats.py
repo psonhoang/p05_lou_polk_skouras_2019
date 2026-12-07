@@ -204,6 +204,55 @@ def extension_macros(m: dict) -> None:
         m["ExtMonitorN"] = str(len(available))
     else:
         m["ExtMonitorAsOf"] = m["ExtMonitorFlipped"] = m["ExtMonitorN"] = NA
+    m.update(
+        extension_result_macros(
+            oos, load("ext_timing"), load("ext_regime_tow"), load("ext_regime_shift")
+        )
+    )
+
+
+def extension_result_macros(
+    oos: pd.DataFrame | None,
+    timing: pd.DataFrame | None,
+    rtow: pd.DataFrame | None,
+    rshift: pd.DataFrame | None,
+) -> dict[str, str]:
+    """Counts and Sharpe ratios quoted as takeaways in the extension captions.
+
+    A missing input gives ``n/a`` for its macros, as elsewhere in this module.
+    """
+    m = {}
+    m["ExtOosBeatControls"] = (
+        str(int((oos.oos_r2_vs_controls > 0).sum())) if oos is not None else NA
+    )
+    for col, label in (("full", "Full"), ("controls", "Controls"), ("static", "Static")):
+        if timing is not None and col in timing:
+            r = timing[col]
+            m[f"ExtTimingSharpe{label}"] = num(np.sqrt(12) * r.mean() / r.std())
+        else:
+            m[f"ExtTimingSharpe{label}"] = NA
+    m["ExtTimingMonths"] = str(len(timing)) if timing is not None else NA
+    if rtow is not None:
+        m["ExtRegTowSig"] = str(int((rtow.t_tow_x_post.abs() > 1.96).sum()))
+        m["ExtRegTowN"] = str(len(rtow))
+    else:
+        m["ExtRegTowSig"] = m["ExtRegTowN"] = NA
+    if rshift is not None:
+        post = rshift[(rshift.regime == "post_oct2019") & (rshift.component != "close")]
+        m["ExtShiftPostSig"] = str(int((post.t_shift.abs() > 1.96).sum()))
+        m["ExtShiftPostN"] = str(len(post))
+    else:
+        m["ExtShiftPostSig"] = m["ExtShiftPostN"] = NA
+    return m
+
+
+def months_inclusive(start: pd.Timestamp, end: pd.Timestamp) -> int:
+    """Number of calendar months from ``start`` to ``end``, both included.
+
+    >>> months_inclusive(pd.Timestamp("2019-10-01"), pd.Timestamp("2025-12-31"))
+    75
+    """
+    return (end.year - start.year) * 12 + end.month - start.month + 1
 
 
 def paper_macros(m: dict) -> None:
@@ -233,6 +282,33 @@ def sentence_macros(m: dict) -> None:
         )
     else:
         m["UpdateSentence"] = "The update has not been run yet"
+    m["ExtOosSentence"] = oos_sentence(
+        m.get("ExtOosPositiveRsq", NA), m.get("ExtOosBeatControls", NA), m.get("ExtN", NA)
+    )
+
+
+def oos_sentence(beat_mean: str, beat_controls: str, n: str) -> str:
+    """Plain-language verdict on the frozen out-of-sample test.
+
+    >>> oos_sentence("1", "2", "11")
+    'The out-of-sample test is negative for most strategies: the frozen TugOfWar forecast beats the in-sample mean for 1 of 11 strategies and the controls-only forecast for 2 of 11'
+    >>> oos_sentence("n/a", "n/a", "n/a")
+    'The out-of-sample test has not been run yet'
+    """
+    if NA in (beat_mean, beat_controls, n):
+        return "The out-of-sample test has not been run yet"
+    k, total = int(beat_mean), int(n)
+    if 2 * k < total:
+        lead = "negative for most strategies"
+    elif 2 * k == total:
+        lead = "split evenly across strategies"
+    else:
+        lead = "positive for most strategies"
+    return (
+        f"The out-of-sample test is {lead}: the frozen TugOfWar forecast beats the "
+        f"in-sample mean for {beat_mean} of {n} strategies and the controls-only "
+        f"forecast for {beat_controls} of {n}"
+    )
 
 
 def main() -> None:
@@ -247,6 +323,12 @@ def main() -> None:
         "MinPrice": f"\\${config('MIN_PRICE'):.0f}",
         "TaqDaysPerMonth": str(config("TAQ_DAYS_PER_MONTH")),
         "ZeroCommission": f"{config('ZERO_COMMISSION_DATE'):%B %Y}",
+        "ZeroCommissionMonths": str(
+            months_inclusive(
+                pd.Timestamp(config("ZERO_COMMISSION_DATE")), pd.Timestamp(config("END_DATE"))
+            )
+        ),
+        "TaqStart": f"{config('TAQ_START_DATE'):%B %Y}",
     }
     for fn in (
         paper_macros,

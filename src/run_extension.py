@@ -1,7 +1,7 @@
 """Extension: overnight/intraday factor library, OOS TugOfWar test, regimes, monitor.
 
-Scope follows context/pitch.md. The README's Extension section records what
-was agreed with the instructor; the scope below is PROVISIONAL until then.
+Scope is the README's Extension section, which records what was agreed with
+the instructor and how it departs from context/pitch.md.
 
 Usage: python src/run_extension.py
 
