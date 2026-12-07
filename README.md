@@ -165,7 +165,7 @@ the report. They do not stop the build.
 
 ## Extension
 
-**Agreed with the instructor at the consultation on [DATE].** The proposal is
+**Agreed with the instructor at the consultation on November 13, 2026.** The proposal is
 `context/pitch.md` (November 11, 2026). "Changes from the pitch" below lists every
 departure from it.
 
