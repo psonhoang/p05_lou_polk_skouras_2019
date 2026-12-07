@@ -209,3 +209,26 @@ def test_taq_pull_does_not_retry_data_errors(tmp_path):
     assert "No matching trades" in errors[0]["error"]
     assert (tmp_path / "buckets_20200103.parquet").is_file()
     assert len(connects) == 1 and waits == []
+
+
+def test_taq_query_timeout_does_not_stop_later_dates(tmp_path):
+    from sqlalchemy import exc as sa_exc
+
+    class QueryCanceled(Exception):
+        pgcode = "57014"
+
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    waits = []
+
+    def fail(query):
+        if "ctm_20200102" in query:
+            return sa_exc.OperationalError("SELECT", {}, QueryCanceled("statement timeout"))
+        return None
+
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=lambda: _FakeWrds(fail=fail), wait=waits.append
+    )
+    assert [error["date"] for error in errors] == [days[0]]
+    assert "statement timeout" in errors[0]["error"]
+    assert len(waits) == pull_taq.MAX_ATTEMPTS - 1
+    assert (tmp_path / "buckets_20200103.parquet").is_file()
