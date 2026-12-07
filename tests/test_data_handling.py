@@ -119,6 +119,19 @@ def test_extension_caption_macros_count_the_right_rows():
     assert (m["ExtShiftPostSig"], m["ExtShiftPostN"]) == ("1", "2")
 
 
+def test_extension_caption_sharpe_is_na_for_undefined_values():
+    """A constant return, a single observation, and an infinite return give no Sharpe."""
+    timing = pd.DataFrame(
+        {"full": [0.01, 0.01, 0.01], "controls": [0.01, np.nan, np.nan], "static": [np.inf, 0, 1]}
+    )
+    macros = extension_result_macros(None, timing, None, None)
+    assert [macros[f"ExtTimingSharpe{label}"] for label in ("Full", "Controls", "Static")] == [
+        NA,
+        NA,
+        NA,
+    ]
+
+
 def test_extension_caption_macros_are_na_before_the_extension_runs():
     """Missing results print n/a instead of failing the report build."""
     m = extension_result_macros(None, None, None, None)

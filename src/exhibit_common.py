@@ -11,6 +11,7 @@ A window restricts HOLDING months. Signals may come from earlier months
 
 from __future__ import annotations
 
+from math import isfinite, sqrt
 from pathlib import Path
 
 import pandas as pd
@@ -59,6 +60,21 @@ def window_from_argv(argv: list[str]) -> str:
                 raise ValueError(f"unknown window {w}")
             return w
     return "paper"
+
+
+def annualized_sharpe(returns: pd.Series) -> float:
+    """Annualized Sharpe for monthly returns with finite mean and positive volatility."""
+    observed = returns.dropna()
+    if observed.empty:
+        return float("nan")
+    low, high = observed.min(), observed.max()
+    if not (isfinite(low) and isfinite(high) and low < high):
+        return float("nan")
+    mean, volatility = observed.mean(), observed.std()
+    if not (isfinite(mean) and isfinite(volatility) and volatility > 0):
+        return float("nan")
+    ratio = sqrt(12) * float(mean) / float(volatility)
+    return ratio if isfinite(ratio) else float("nan")
 
 
 def fmt_pct(x: float, digits: int = 2) -> str:

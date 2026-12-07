@@ -216,8 +216,8 @@ value of timing before costs; a gap that opens only in a few months rests on few
 \caption{\textbf{Regime shifts in the overnight/intraday split.} t-statistics of the
 change in CAPM alpha of each leg after \stat{ZeroCommission} and during 2020--21.
 Takeaway: \stat{ExtShiftPostSig} of \stat{ExtShiftPostN} overnight or intraday alpha
-shifts after \stat{ZeroCommission} have $|t| > 1.96$. Those strategies are the ones whose
-timing of returns changed with retail participation.}
+shifts after \stat{ZeroCommission} have $|t| > 1.96$. The comparison measures
+differences across periods and does not isolate the effect of retail participation.}
 \gentable{ext_regime_shift}\end{table}
 \begin{table}[H]\centering
 \caption{Interaction of TugOfWar with the post-October 2019 period. The interactions
@@ -234,9 +234,9 @@ classification; for those factors, the paper's open-or-close trading advice is o
 \gentable{ext_monitor}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_tugofwar_history}
 \caption{Smoothed factor-level TugOfWar signal through time, standardized for display.
-Forecasts use the unstandardized signal. Takeaway: the frozen model bets hardest when a
-factor's line is far from zero, so the months where lines spike are where the
-out-of-sample results above are decided.}
+Forecasts use the unstandardized signal along with the controls. Each sleeve takes the
+sign of its forecast relative to the training mean, with equal absolute weights for long
+and short positions.}
 \end{figure}
 \begin{figure}[H]\centering\genfigure{ext_rolling_on_minus_id}
 \caption{\textbf{Raw-return context for the factor monitor.} The plot shows the trailing

@@ -601,6 +601,9 @@ REPORT_INPUTS = [
             "ext_oos",
             "ext_joint_tests",
             "ext_table5_insample",
+            "ext_timing",
+            "ext_regime_tow",
+            "ext_regime_shift",
             *[f"table1_{w}" for w in WINDOWS],
             *[f"table2_{w}" for w in WINDOWS],
             *[f"figure2_{w}" for w in WINDOWS],
@@ -615,7 +618,7 @@ def task_report_stats():
     """Write every report statistic as a LaTeX macro (_output/stats.tex)."""
     return {
         "actions": ["python ./src/generate_report_stats.py"],
-        "file_dep": [*src("generate_report_stats.py", "tolerances.py"), *REPORT_INPUTS],
+        "file_dep": [*src("generate_report_stats.py", "exhibit_common.py", "tolerances.py"), *REPORT_INPUTS],
         "targets": [OUTPUT_DIR / "stats.tex"],
         "clean": True,
     }
