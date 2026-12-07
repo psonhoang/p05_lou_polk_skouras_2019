@@ -618,7 +618,10 @@ def task_report_stats():
     """Write every report statistic as a LaTeX macro (_output/stats.tex)."""
     return {
         "actions": ["python ./src/generate_report_stats.py"],
-        "file_dep": [*src("generate_report_stats.py", "exhibit_common.py", "tolerances.py"), *REPORT_INPUTS],
+        "file_dep": [
+            *src("generate_report_stats.py", "exhibit_common.py", "tolerances.py"),
+            *REPORT_INPUTS,
+        ],
         "targets": [OUTPUT_DIR / "stats.tex"],
         "clean": True,
     }
