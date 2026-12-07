@@ -24,7 +24,8 @@ WRDS connections sometimes drop mid-pull. TCP keepalives and a per-query
 timeout turn a dead connection into an error instead of a hang; the day is
 then retried on a fresh connection, up to MAX_ATTEMPTS times. If WRDS stays
 unreachable, the batch stops, the remaining days are reported as failed, and
-rerunning `doit` resumes from the cached days.
+rerunning `doit` resumes from the cached days. A canceled query can also be
+retried, but repeated cancellations fail only that date.
 
 Trades with correction codes other than "regular" are dropped. Sale
 conditions are not filtered (documented limitation).
@@ -173,6 +174,13 @@ def taq_connection():
     return get_wrds_connection(connect_args=TAQ_CONNECT_ARGS)
 
 
+def is_query_canceled(exc: BaseException) -> bool:
+    """Recognize PostgreSQL query cancellation, including statement timeouts."""
+    original = getattr(exc, "orig", exc)
+    # psycopg2 exposes pgcode and psycopg exposes sqlstate.
+    return (getattr(original, "pgcode", None) or getattr(original, "sqlstate", None)) == "57014"
+
+
 def is_connection_error(exc: BaseException) -> bool:
     """True when ``exc`` means the WRDS link failed, so a fresh connection may succeed.
 
@@ -183,10 +191,12 @@ def is_connection_error(exc: BaseException) -> bool:
     """
     if getattr(exc, "connection_invalidated", False):
         return True
+    if is_query_canceled(exc):
+        return False
     from sqlalchemy import exc as sa_exc
 
     transient = (
-        sa_exc.OperationalError,  # includes server disconnects and query timeouts
+        sa_exc.OperationalError,
         sa_exc.InterfaceError,
         sa_exc.PendingRollbackError,  # a session left unusable by a disconnect
         EOFError,
@@ -288,10 +298,11 @@ def pull_one_batch(
                     lost = is_connection_error(exc)
                     if not isinstance(exc, ValueError):  # discard a possibly broken session
                         db = close_quietly(db)
-                    if lost and attempt < MAX_ATTEMPTS:
+                    if (lost or is_query_canceled(exc)) and attempt < MAX_ATTEMPTS:
+                        reason = "connection lost" if lost else "query canceled"
                         print(
-                            f"{day:%Y-%m-%d}: connection lost ({type(exc).__name__}); "
-                            f"reconnecting, retry {attempt} of {MAX_ATTEMPTS - 1}",
+                            f"{day:%Y-%m-%d}: {reason} ({type(exc).__name__}); "
+                            f"retry {attempt} of {MAX_ATTEMPTS - 1}",
                             flush=True,
                         )
                         wait(RETRY_WAIT_SECONDS * attempt)

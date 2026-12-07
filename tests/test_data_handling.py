@@ -119,6 +119,19 @@ def test_extension_caption_macros_count_the_right_rows():
     assert (m["ExtShiftPostSig"], m["ExtShiftPostN"]) == ("1", "2")
 
 
+def test_extension_caption_sharpe_is_na_for_undefined_values():
+    """A constant return, a single observation, and an infinite return give no Sharpe."""
+    timing = pd.DataFrame(
+        {"full": [0.01, 0.01, 0.01], "controls": [0.01, np.nan, np.nan], "static": [np.inf, 0, 1]}
+    )
+    macros = extension_result_macros(None, timing, None, None)
+    assert [macros[f"ExtTimingSharpe{label}"] for label in ("Full", "Controls", "Static")] == [
+        NA,
+        NA,
+        NA,
+    ]
+
+
 def test_extension_caption_macros_are_na_before_the_extension_runs():
     """Missing results print n/a instead of failing the report build."""
     m = extension_result_macros(None, None, None, None)
@@ -209,3 +222,26 @@ def test_taq_pull_does_not_retry_data_errors(tmp_path):
     assert "No matching trades" in errors[0]["error"]
     assert (tmp_path / "buckets_20200103.parquet").is_file()
     assert len(connects) == 1 and waits == []
+
+
+def test_taq_query_timeout_does_not_stop_later_dates(tmp_path):
+    from sqlalchemy import exc as sa_exc
+
+    class QueryCanceled(Exception):
+        pgcode = "57014"
+
+    days = [pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-03")]
+    waits = []
+
+    def fail(query):
+        if "ctm_20200102" in query:
+            return sa_exc.OperationalError("SELECT", {}, QueryCanceled("statement timeout"))
+        return None
+
+    errors = pull_taq.pull_one_batch(
+        days, set(), tmp_path, False, connect=lambda: _FakeWrds(fail=fail), wait=waits.append
+    )
+    assert [error["date"] for error in errors] == [days[0]]
+    assert "statement timeout" in errors[0]["error"]
+    assert len(waits) == pull_taq.MAX_ATTEMPTS - 1
+    assert (tmp_path / "buckets_20200103.parquet").is_file()

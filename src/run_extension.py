@@ -31,6 +31,7 @@ from exhibit_common import (
     OUTPUT_DIR,
     RESULTS_DIR,
     WINDOWS,
+    annualized_sharpe,
     ensure_dirs,
     in_window,
     load_monthly_factors,
@@ -143,12 +144,13 @@ def main(series: dict[str, pd.DataFrame] | None = None, out_dir: Path | None = N
     timing.to_csv(out_dir / "factor_timing.csv", index_label="month")
     timing.to_parquet(results / "ext_timing.parquet")
     plot_timing(timing, figures)
+    sharpe = timing.apply(annualized_sharpe)
     timing_summary = pd.DataFrame(
         {
             "series": timing.columns,
             "months": len(timing),
             "mean monthly percent": timing.mean().to_numpy() * 100,
-            "annualized Sharpe": np.sqrt(12) * timing.mean().to_numpy() / timing.std().to_numpy(),
+            "annualized Sharpe": sharpe.astype(object).where(sharpe.notna(), "n/a").to_numpy(),
         }
     )
     (tables / "ext_timing.tex").write_text(generic_latex(timing_summary))

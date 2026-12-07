@@ -198,7 +198,8 @@ slope is positive for \stat{ExtOosPositiveSlope}.}
 \gentable{ext_oos}\end{table}
 \begin{table}[H]\centering
 \caption{\textbf{Factor timing with frozen coefficients.} Each sleeve takes the sign of
-its forecast relative to the training mean. The static benchmark holds the same
+its forecast relative to the training mean, so long and short positions have equal
+absolute weights. The static benchmark holds the same
 factor universe with equal budgets. Returns are gross of costs. Takeaway: over
 \stat{ExtTimingMonths} out-of-sample months the annualized Sharpe ratio is
 \stat{ExtTimingSharpeFull} with TugOfWar timing, \stat{ExtTimingSharpeControls} with
@@ -216,8 +217,8 @@ value of timing before costs; a gap that opens only in a few months rests on few
 \caption{\textbf{Regime shifts in the overnight/intraday split.} t-statistics of the
 change in CAPM alpha of each leg after \stat{ZeroCommission} and during 2020--21.
 Takeaway: \stat{ExtShiftPostSig} of \stat{ExtShiftPostN} overnight or intraday alpha
-shifts after \stat{ZeroCommission} have $|t| > 1.96$. Those strategies are the ones whose
-timing of returns changed with retail participation.}
+shifts after \stat{ZeroCommission} have $|t| > 1.96$. The comparison measures
+differences across periods and does not isolate the effect of retail participation.}
 \gentable{ext_regime_shift}\end{table}
 \begin{table}[H]\centering
 \caption{Interaction of TugOfWar with the post-October 2019 period. The interactions
@@ -234,9 +235,9 @@ classification; for those factors, the paper's open-or-close trading advice is o
 \gentable{ext_monitor}\end{table}
 \begin{figure}[H]\centering\genfigure{ext_tugofwar_history}
 \caption{Smoothed factor-level TugOfWar signal through time, standardized for display.
-Forecasts use the unstandardized signal. Takeaway: the frozen model bets hardest when a
-factor's line is far from zero, so the months where lines spike are where the
-out-of-sample results above are decided.}
+Forecasts use the unstandardized signal along with the controls. Takeaway: the signal is
+a long-half-life moving average, so it moves slowly and the out-of-sample period holds few
+independent swings in it, which limits the power of the out-of-sample test.}
 \end{figure}
 \begin{figure}[H]\centering\genfigure{ext_rolling_on_minus_id}
 \caption{\textbf{Raw-return context for the factor monitor.} The plot shows the trailing

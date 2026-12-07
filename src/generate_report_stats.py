@@ -12,7 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from exhibit_common import OUTPUT_DIR, RESULTS_DIR, fmt_pct
+from exhibit_common import OUTPUT_DIR, RESULTS_DIR, annualized_sharpe, fmt_pct
 from settings import config
 
 NA = "n/a"
@@ -227,8 +227,7 @@ def extension_result_macros(
     )
     for col, label in (("full", "Full"), ("controls", "Controls"), ("static", "Static")):
         if timing is not None and col in timing:
-            r = timing[col]
-            m[f"ExtTimingSharpe{label}"] = num(np.sqrt(12) * r.mean() / r.std())
+            m[f"ExtTimingSharpe{label}"] = num(annualized_sharpe(timing[col]))
         else:
             m[f"ExtTimingSharpe{label}"] = NA
     m["ExtTimingMonths"] = str(len(timing)) if timing is not None else NA
