@@ -170,6 +170,4 @@ def test_zero_training_scale_keeps_pooled_months():
     preds["A"]["full"] = 0.01
     pooled = timing_portfolio({"A": preds["A"]})
     assert pooled["full_zscore"].eq(0.0).all()
-    pd.testing.assert_series_equal(
-        pooled["full_sign"], preds["A"]["realized"], check_names=False
-    )
+    pd.testing.assert_series_equal(pooled["full_sign"], preds["A"]["realized"], check_names=False)
